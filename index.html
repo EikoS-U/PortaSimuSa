@@ -343,7 +343,7 @@
           <input
             type="text"
             id="searchInput"
-            placeholder="Cari topik simulasi, misi eksplorasi (misal: Maxwell, Genetika, Fluida, Sel)..."
+            placeholder="Cari topik simulasi, misi eksplorasi (misal: Maxwell, Genetika, Koordinasi, Sel)..."
             class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-amber-50/60 dark:bg-stone-800/90 border border-amber-200/80 dark:border-stone-700 text-sm sm:text-base text-stone-800 dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white dark:focus:bg-stone-800 transition"
           />
           <button
@@ -797,7 +797,7 @@
           <button id="spotlightPrevBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-xs sm:text-sm font-bold text-stone-700 dark:text-stone-200 transition cursor-pointer">
             ← Topik Sebelumnya
           </button>
-          <span id="spotlightCounter" class="text-xs font-bold text-stone-400">1 / 33</span>
+          <span id="spotlightCounter" class="text-xs font-bold text-stone-400">1 / 34</span>
           <button id="spotlightNextBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-xs sm:text-sm font-bold text-stone-700 dark:text-stone-200 transition cursor-pointer">
             Topik Berikutnya →
           </button>
@@ -886,7 +886,7 @@
           <input
             id="glossarySearchInput"
             type="text"
-            placeholder="Cari istilah (misal: Entropi, Tilakoid, Nefron)..."
+            placeholder="Cari istilah (misal: Entropi, Sinapsis, Nefron)..."
             class="px-3.5 py-2 rounded-xl bg-white dark:bg-stone-800 border border-amber-300/80 dark:border-stone-700 text-xs sm:text-sm text-stone-800 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-500 w-56 sm:w-64"
           />
           <button id="closeGlossaryBtn" type="button" class="p-2 rounded-xl text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-amber-100/70 dark:hover:bg-stone-800 cursor-pointer">
@@ -1437,9 +1437,26 @@
         ]
       },
       {
+        judul: "Sistem Koordinasi",
+        kategori: "Biologi",
+        tahapAlur: "Level 13 • Sistem Saraf, Endokrin & Gerak Refleks",
+        misi: "Bagaimana sel neuron menghantarkan potensial aksi melintasi celah sinapsis dalam milidetik, serta bagaimana sistem endokrin bekerja sama mengatur homeostasis tubuh?",
+        deskripsi: "Simulasi penghantaran impuls saraf (potensial aksi & sinapsis), jalur lengkung refleks vs gerak sadar, regulasi kelenjar hormon endokrin, serta koordinasi saraf-hormon.",
+        tokoh: { nama: "Santiago Ramón y Cajal & Ernest Starling", tahun: "1894 & 1905", kontribusi: "Memetakan struktur sel neuron serta menemukan mekanisme kerja hormon sebagai pembawa pesan kimiawi tubuh." },
+        bridgeJudul: "Hukum Gauss, Medan Listrik, Hukum Biot-Savart",
+        warna: "from-indigo-600 via-purple-600 to-emerald-500",
+        aksenBg: "bg-indigo-50/45 dark:bg-indigo-950/20 border-indigo-200/80 dark:border-indigo-800/50",
+        aksenTeks: "text-indigo-600 dark:text-indigo-400",
+        btnKelas: "bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-500 hover:from-indigo-700 hover:to-emerald-600 text-white shadow-sm shadow-indigo-200 dark:shadow-none",
+        ikon: "neuron",
+        links: [
+          { label: "Buka Simulasi", url: "https://eikos-u.github.io/Sistem-Koordinasi/" }
+        ]
+      },
+      {
         judul: "Sistem Sensori",
         kategori: "Biologi",
-        tahapAlur: "Level 13 • Reseptor Indera & Transduksi Sinyal Saraf",
+        tahapAlur: "Level 14 • Reseptor Indera & Transduksi Sinyal Saraf",
         misi: "Bagaimana sel fotoreseptor di retina dan sel rambut di koklea mengubah gelombang cahaya maupun getaran suara menjadi impuls listrik menuju otak?",
         deskripsi: "Visualisasi mekanisme kerja alat indera (penglihatan, pendengaran, penciuman, pengecap, dan peraba) serta jalur transduksi sinyal saraf sensori.",
         tokoh: { nama: "Hermann von Helmholtz & Santiago Ramón y Cajal", tahun: "1856 & 1894", kontribusi: "Memetakan fisiologi penglihatan-pendengaran serta struktur jaringan neuron yang menghantarkan impuls indera ke otak." },
@@ -1456,7 +1473,7 @@
       {
         judul: "Fisiologi Tumbuhan",
         kategori: "Biologi",
-        tahapAlur: "Level 14 • Organisme Tumbuhan Terpadu",
+        tahapAlur: "Level 15 • Organisme Tumbuhan Terpadu",
         misi: "Bagaimana air dari dalam tanah dapat naik hingga puluhan meter ke pucuk daun melalui pembuluh xilem tanpa pompa mekanis?",
         deskripsi: "Simulasi transportasi air melalui xilem, translokasi floem, pembukaan stomata, fotosintesis, dan respons hormon tumbuhan.",
         tokoh: { nama: "Stephen Hales & Ernst Münch", tahun: "1727 & 1930", kontribusi: "Meneliti tekanan akar, transpirasi tumbuhan, serta hipotesis aliran tekanan pada floem." },
@@ -1473,7 +1490,7 @@
       {
         judul: "Fotosintesis & Reproduksi Tumbuhan",
         kategori: "Biologi",
-        tahapAlur: "Level 15 • Konversi Energi & Regenerasi Tumbuhan",
+        tahapAlur: "Level 16 • Konversi Energi & Regenerasi Tumbuhan",
         misi: "Bagaimana energi foton cahaya matahari diubah menjadi energi kimia ATP dan glukosa di dalam membran tilakoid dan stroma?",
         deskripsi: "Visualisasi reaksi terang dan siklus Calvin pada kloroplas serta proses penyerbukan, pembuahan ganda, dan siklus hidup tumbuhan.",
         tokoh: { nama: "Jan Ingenhousz & Melvin Calvin", tahun: "1779 & 1950", kontribusi: "Membuktikan cahaya dibutuhkan untuk menghasilkan oksigen dan memetakan siklus fiksasi karbon." },
@@ -1490,7 +1507,7 @@
       {
         judul: "Tumbuhan Berbiji & Tak Berbiji",
         kategori: "Biologi",
-        tahapAlur: "Level 16 • Evolusi & Keanekaragaman Tumbuhan",
+        tahapAlur: "Level 17 • Evolusi & Keanekaragaman Tumbuhan",
         misi: "Apa inovasi evolusioner pada struktur biji dan pembuluh angkut yang membuat tumbuhan berbiji mendominasi daratan?",
         deskripsi: "Perbandingan klasifikasi dan siklus hidup tumbuhan lumut, paku (berspora), serta tumbuhan berbiji terbuka dan tertutup.",
         tokoh: { nama: "Wilhelm Hofmeister", tahun: "1851", kontribusi: "Menemukan pergiliran keturunan (metagenesis) antara fase gametofit dan sporofit pada tumbuhan." },
@@ -1507,7 +1524,7 @@
       {
         judul: "Ekologi Komunitas",
         kategori: "Biologi",
-        tahapAlur: "Level 17 • Interaksi Populasi & Ekosistem",
+        tahapAlur: "Level 18 • Interaksi Populasi & Ekosistem",
         misi: "Apa yang terjadi pada keseimbangan seluruh populasi dalam jaring-jaring makanan jika satu predator puncak berkurang drastis?",
         deskripsi: "Dinamika interaksi antarspesies (predasi, kompetisi, simbiosis), jaring-jaring makanan, dan suksesi ekosistem.",
         tokoh: { nama: "Charles Elton & Robert Paine", tahun: "1927 & 1969", kontribusi: "Merumuskan piramida ekologi, relung makanan, serta konsep spesies kunci (keystone species)." },
@@ -1545,6 +1562,7 @@
       { istilah: "Alveolus", bidang: "Biologi", arti: "Kantung udara mikroskopis berdinding tipis di ujung bronkiolus tempat berlangsungnya difusi O₂ dan CO₂." },
       { istilah: "Nefron", bidang: "Biologi", arti: "Unit fungsional terkecil pada ginjal yang melakukan filtrasi darah, reabsorpsi zat berguna, dan augmentasi urine." },
       { istilah: "Gametogenesis & Fertilisasi", bidang: "Biologi", arti: "Proses pembentukan sel kelamin haploid (sperma dan ovum) melalui meiosis yang berujung pada peleburan inti membentuk zigot diploid." },
+      { istilah: "Potensial Aksi & Sinapsis", bidang: "Biologi", arti: "Lonjakan tegangan listrik sementara di sepanjang akson neuron yang memicu pelepasan neurotransmiter di celah sinapsis untuk meneruskan impuls." },
       { istilah: "Transduksi Sensori", bidang: "Biologi", arti: "Proses pengubahan energi stimulus fisik atau kimia (seperti cahaya, suara, atau tekanan) oleh sel reseptor menjadi potensial aksi saraf." },
       { istilah: "Tilakoid & Stroma", bidang: "Biologi", arti: "Membran tempat reaksi terang fotosintesis berlangsung (tilakoid) dan cairan tempat siklus Calvin terjadi (stroma)." },
       { istilah: "Keystone Species", bidang: "Biologi", arti: "Spesies kunci yang memiliki pengaruh sangat besar terhadap struktur dan keseimbangan suatu ekosistem." }
@@ -1564,6 +1582,7 @@
       { fenomena: "Pertukaran O₂ dan CO₂ terjadi secara difusi di kantung paru", konsep: "Sistem Pertukaran Gas (2D & 3D)" },
       { fenomena: "Penyaringan darah di glomerulus & penyerapan ulang glukosa", konsep: "Osmoregulasi dan Ekskresi" },
       { fenomena: "Lonjakan hormon LH memicu ovulasi dan peleburan sel gamet membentuk zigot", konsep: "Sistem Reproduksi" },
+      { fenomena: "Impuls listrik melompati nodus Ranvier dan melepaskan neurotransmiter di sinapsis", konsep: "Sistem Koordinasi" },
       { fenomena: "Sel kerucut retina dan koklea telinga mengubah cahaya serta bunyi menjadi impuls saraf", konsep: "Sistem Sensori" },
       { fenomena: "Air tanah naik ke pucuk pohon tinggi lewat pembuluh xilem", konsep: "Fisiologi Tumbuhan" },
       { fenomena: "Foton cahaya memecah air dan membentuk glukosa di kloroplas", konsep: "Fotosintesis & Reproduksi Tumbuhan" }
@@ -1599,6 +1618,7 @@
         heart: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.57L12 20l-7.5-7.43A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.57z"/><path d="M7 13h3l1.5-3 2 5 1.5-2h2"/></svg>`,
         kidney: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4c-4.5 0-8 3.5-8 8s3.5 8 8 8c2.5 0 4-1.5 4-3.5 0-1.5-1.5-2.2-1.5-4.5S18 9 18 7.5C18 5.5 16.5 4 14 4z"/><path d="M15 12h5"/></svg>`,
         reproduction: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="11.5" r="6.5"/><circle cx="13.5" cy="11.5" r="2.2" fill="currentColor"/><path d="M3 19c2.5-1.5 3.5-4 5.5-5.5"/><circle cx="8.5" cy="13.5" r="1.3" fill="currentColor"/><path d="M17.5 4.5l2.5-2.5M17.5 2h2.5v2.5"/></svg>`,
+        neuron: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="3"/><circle cx="7" cy="8" r="1" fill="currentColor"/><path d="M4.5 6L2 4M4.5 10L2 12M7 5V2M9.5 6L12 4"/><path d="M9.5 9.8C12 12 14 13 17.5 16.5"/><path d="M17.5 16.5L21 15.5M17.5 16.5L19 20M17.5 16.5L15 19.5"/></svg>`,
         sensory: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M19.5 4.5a6 6 0 0 1 2 4.5M4.5 19.5a6 6 0 0 1-2-4.5"/></svg>`,
         leaf: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
         flower: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="10" r="2.5" fill="currentColor"/><path d="M12 4a2.5 2.5 0 0 1 2.5 2.5M12 4a2.5 2.5 0 0 0-2.5 2.5M17.5 8.5a2.5 2.5 0 0 1-1.5 3.5M6.5 8.5A2.5 2.5 0 0 0 8 12M15.5 14a2.5 2.5 0 0 1-3.5.5M8.5 14a2.5 2.5 0 0 0 3.5.5"/><path d="M12 13v8"/></svg>`,
@@ -1640,14 +1660,14 @@
         warna: "from-emerald-600 via-green-600 to-teal-700"
       },
       {
-        startIdx: 21,
+        startIdx: 22,
         badge: "ZONA IV • PESISIR PANTAI & EVOLUSI HAYATI",
         judul: "Pantai Keanekaragaman Hayati & Sandi Genetik",
         sub: "Menyusuri garis pantai evolusi tumbuhan, fauna laut-darat, virus, hingga pewarisan sifat DNA",
         warna: "from-amber-500 via-sky-500 to-cyan-600"
       },
       {
-        startIdx: 27,
+        startIdx: 28,
         badge: "ZONA V • LUAR ANGKASA KUANTUM & RELATIVITAS",
         judul: "Antariksa Gelombang Cahaya, Kuantum & Ruang-Waktu",
         sub: "Meluncur ke luar angkasa menjelajahi gelombang elektromagnetik, dunia kuantum, relativitas, dan biosfer",
@@ -1671,23 +1691,24 @@
       "Hukum I Termodinamika & Teori Kinetik",
       "Sistem Pencernaan dan Nutrisi",
       "Hukum II Termodinamika",
-      // Zona III: Hutan Tropis (13-20)
+      // Zona III: Hutan Tropis (13-21)
       "Osmoregulasi dan Ekskresi",
       "Sistem Gerak (2D & 3D)",
       "Sistem Reproduksi",
+      "Sistem Koordinasi",
       "Sistem Sensori",
       "Hukum Gauss, Medan Listrik, Hukum Biot-Savart",
       "Kemagnetan",
       "Hukum Ampere, Faraday, dan Persamaan Maxwell",
       "Fotosintesis & Reproduksi Tumbuhan",
-      // Zona IV: Pantai (21-26)
+      // Zona IV: Pantai (22-27)
       "Fisiologi Tumbuhan",
       "Tumbuhan Berbiji & Tak Berbiji",
       "Kingdom Animalia",
       "Virus",
       "Genetika Dasar",
       "Genetika Lanjut",
-      // Zona V: Luar Angkasa (27-32)
+      // Zona V: Luar Angkasa (28-33)
       "Gelombang Elektromagnetik",
       "Principle of Least Action",
       "Bilangan Imajiner dalam Fisika",
@@ -2435,7 +2456,7 @@
         if (showZones) {
           const zone = ADVENTURE_ZONES.find(z => z.startIdx === idx);
           if (zone) {
-            const zoneIcons = { 6: '🏝️', 13: '🌴', 21: '🏖️', 27: '🚀' };
+            const zoneIcons = { 6: '🏝️', 13: '🌴', 22: '🏖️', 28: '🚀' };
             const zoneIcon = zoneIcons[idx] || '🧭';
             html += `
               <div class="my-3 relative">
@@ -2460,7 +2481,7 @@
         const safeTitle = item.judul.replace(/'/g, "\\'");
         const safeBridge = item.bridgeJudul.replace(/'/g, "\\'");
         const posNum = String(idx + 1).padStart(2, '0');
-        const trailColor = idx >= 26
+        const trailColor = idx >= 27
           ? 'text-amber-300/80'
           : 'text-stone-600/65 dark:text-emerald-300/60';
 
@@ -2767,28 +2788,23 @@
       if (keyword || currentFilter !== 'Semua') {
         statusText.innerHTML = `Menampilkan <strong class="text-stone-800 dark:text-amber-300">${filtered.length}</strong> dari ${DATA_SIMULASI.length} topik simulasi (${viewModeLabel})`;
       } else {
-        statusText.innerHTML = `Menampilkan seluruh <strong class="text-stone-800 dark:text-amber-300">${DATA_SIMULASI.length}</strong> topik simulasi Fisika &amp; Biologi (${viewModeLabel})`;
+        statusText.innerHTML = `Menampilkan seluruh <strong class="text-stone-800 dark:text-amber-300">${DATA_SIMULASI.length}</strong> topik simulasi interaktif (${viewModeLabel})`;
       }
 
       if (filtered.length === 0) {
-        cardsGrid.className = 'grid grid-cols-1';
+        cardsGrid.className = 'block';
         cardsGrid.innerHTML = `
-          <div class="col-span-full bg-[#FFFDF9] dark:bg-[#231F1D] rounded-3xl border border-dashed border-amber-300 dark:border-stone-700 p-12 text-center">
-            <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-100/80 dark:bg-stone-800 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+          <div class="text-center py-16 px-4 bg-[#FFFDF9] dark:bg-[#231F1D] rounded-3xl border border-dashed border-amber-300 dark:border-stone-700">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-100/70 dark:bg-stone-800 flex items-center justify-center text-amber-500">
               <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
             </div>
-            <h3 class="font-display text-lg font-bold text-stone-800 dark:text-stone-100 mb-1">Simulasi tidak ditemukan</h3>
-            <p class="text-sm text-stone-500 dark:text-stone-400 mb-5">Coba gunakan kata kunci lain atau kembalikan filter ke semua topik.</p>
-            <button
-              type="button"
-              onclick="resetFilters()"
-              class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold transition cursor-pointer"
-            >
-              Reset Pencarian &amp; Filter
-            </button>
+            <h3 class="font-display text-lg font-bold text-stone-800 dark:text-stone-100 mb-1">Topik simulasi tidak ditemukan</h3>
+            <p class="text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto">
+              Tidak ada materi yang cocok dengan kata kunci "<span class="font-semibold text-stone-700 dark:text-stone-200">${currentSearch}</span>". Coba kata kunci lain atau pilih filter "Semua Topik".
+            </p>
           </div>
         `;
         return;
@@ -2799,81 +2815,105 @@
         return;
       }
 
-      if (currentViewMode === 'path') {
-        cardsGrid.className = 'max-w-4xl mx-auto relative timeline-line space-y-5 pl-11 sm:pl-14';
-        cardsGrid.innerHTML = filtered.map((item, idx) => {
-          const isFisika = item.kategori === 'Fisika';
-          const nodeColor = isFisika ? 'bg-blue-600 ring-blue-200 dark:ring-blue-900' : 'bg-emerald-600 ring-emerald-200 dark:ring-emerald-900';
-          return `
-            <div class="relative">
-              <div class="absolute -left-11 sm:-left-14 top-5 w-8 h-8 rounded-full ${nodeColor} ring-4 text-white font-display font-bold text-xs flex items-center justify-center shadow-md z-10">
-                ${idx + 1}
-              </div>
-              <article data-judul="${item.judul}" class="group relative bg-[#FFFDF9] dark:bg-[#231F1D] rounded-2xl border ${item.aksenBg} shadow-sm hover:shadow-xl hover:shadow-amber-950/10 dark:hover:shadow-black/40 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                ${buildCardInnerHTML(item, true)}
-              </article>
-            </div>
-          `;
-        }).join('');
-      } else {
-        const gridSorted = [...filtered].sort((a, b) => {
-          if (a.kategori !== b.kategori) {
-            return a.kategori === 'Fisika' ? -1 : 1;
-          }
-          return a.judul.localeCompare(b.judul, 'id');
-        });
-        cardsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5';
-        cardsGrid.innerHTML = gridSorted.map((item) => `
-          <article data-judul="${item.judul}" class="group relative bg-[#FFFDF9] dark:bg-[#231F1D] rounded-2xl border ${item.aksenBg} shadow-sm hover:shadow-xl hover:shadow-amber-950/10 dark:hover:shadow-black/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+      if (currentViewMode === 'grid') {
+        const fisikaSorted = filtered
+          .filter(item => item.kategori === 'Fisika')
+          .sort((a, b) => a.judul.localeCompare(b.judul, 'id', { sensitivity: 'base' }));
+        const biologiSorted = filtered
+          .filter(item => item.kategori === 'Biologi')
+          .sort((a, b) => a.judul.localeCompare(b.judul, 'id', { sensitivity: 'base' }));
+
+        const renderGridGroup = (items) => items.map(item => `
+          <article data-judul="${item.judul}" class="group relative bg-[#FFFDF9] dark:bg-[#231F1D] rounded-3xl border-2 ${item.aksenBg} shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden">
             ${buildCardInnerHTML(item, false)}
           </article>
+        `).join('');
+
+        if (currentFilter === 'Semua') {
+          cardsGrid.className = 'space-y-9';
+          let sectionsHTML = '';
+
+          if (fisikaSorted.length > 0) {
+            sectionsHTML += `
+              <section>
+                <div class="flex items-center justify-between gap-3 mb-4 pb-2.5 border-b-2 border-blue-200/80 dark:border-blue-900/60">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center justify-center text-base font-bold border border-blue-200 dark:border-blue-800">⚡</span>
+                    <div>
+                      <h2 class="font-display text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100 leading-tight">Kelompok Fisika</h2>
+                      <p class="text-xs text-stone-500 dark:text-stone-400">Diurutkan sesuai abjad (A – Z)</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-blue-100/90 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 text-xs font-extrabold border border-blue-200 dark:border-blue-800">
+                    ${fisikaSorted.length} Topik
+                  </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                  ${renderGridGroup(fisikaSorted)}
+                </div>
+              </section>
+            `;
+          }
+
+          if (biologiSorted.length > 0) {
+            sectionsHTML += `
+              <section>
+                <div class="flex items-center justify-between gap-3 mb-4 pb-2.5 border-b-2 border-emerald-200/80 dark:border-emerald-900/60">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-base font-bold border border-emerald-200 dark:border-emerald-800">🧬</span>
+                    <div>
+                      <h2 class="font-display text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100 leading-tight">Kelompok Biologi</h2>
+                      <p class="text-xs text-stone-500 dark:text-stone-400">Diurutkan sesuai abjad (A – Z)</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-emerald-100/90 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold border border-emerald-200 dark:border-emerald-800">
+                    ${biologiSorted.length} Topik
+                  </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                  ${renderGridGroup(biologiSorted)}
+                </div>
+              </section>
+            `;
+          }
+
+          cardsGrid.innerHTML = sectionsHTML;
+        } else {
+          const singleSorted = [...filtered].sort((a, b) =>
+            a.judul.localeCompare(b.judul, 'id', { sensitivity: 'base' })
+          );
+          cardsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5';
+          cardsGrid.innerHTML = renderGridGroup(singleSorted);
+        }
+      } else {
+        cardsGrid.className = 'relative timeline-line space-y-5 max-w-4xl mx-auto';
+        cardsGrid.innerHTML = filtered.map((item, idx) => `
+          <div class="relative pl-12 sm:pl-14">
+            <div class="absolute left-0 top-5 w-11 h-11 rounded-2xl bg-gradient-to-br ${item.warna} text-white font-display font-bold text-sm flex items-center justify-center shadow-md ring-4 ring-[#FAF6F0] dark:ring-[#191614]">
+              ${idx + 1}
+            </div>
+            <article data-judul="${item.judul}" class="group relative bg-[#FFFDF9] dark:bg-[#231F1D] rounded-3xl border-2 ${item.aksenBg} shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden">
+              ${buildCardInnerHTML(item, true)}
+            </article>
+          </div>
         `).join('');
       }
     }
 
-    function resetFilters() {
-      currentFilter = 'Semua';
-      currentSearch = '';
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      updateFilterButtonStyles();
-      renderCards();
-    }
-    window.resetFilters = resetFilters;
-
     function updateFilterButtonStyles() {
-      filterButtons.forEach(btn => {
-        const filterVal = btn.getAttribute('data-filter');
-        const isActive = filterVal === currentFilter;
-
-        btn.className = 'filter-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ';
-        if (isActive) {
-          if (filterVal === 'Fisika') {
-            btn.className += 'bg-blue-600 text-white shadow-sm shadow-blue-200 dark:shadow-none';
-          } else if (filterVal === 'Biologi') {
-            btn.className += 'bg-emerald-600 text-white shadow-sm shadow-emerald-200 dark:shadow-none';
-          } else {
-            btn.className += 'bg-slate-900 dark:bg-amber-500 text-white dark:text-stone-950 shadow-sm';
-          }
+      filterButtons.forEach(b => {
+        const cat = b.getAttribute('data-filter');
+        if (cat === currentFilter) {
+          b.className = 'filter-btn active flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-900 dark:bg-amber-500 text-white dark:text-stone-950 shadow-sm';
+        } else if (cat === 'Fisika') {
+          b.className = 'filter-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200/70 dark:border-blue-800/70';
+        } else if (cat === 'Biologi') {
+          b.className = 'filter-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200/70 dark:border-emerald-800/70';
         } else {
-          if (filterVal === 'Fisika') {
-            btn.className += 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200/70 dark:border-blue-800/70';
-          } else if (filterVal === 'Biologi') {
-            btn.className += 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200/70 dark:border-emerald-800/70';
-          } else {
-            btn.className += 'bg-amber-100/70 dark:bg-stone-800 text-stone-700 dark:text-stone-200 hover:bg-amber-200/70 dark:hover:bg-stone-700';
-          }
+          b.className = 'filter-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-amber-100/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-amber-200/70 dark:hover:bg-stone-700';
         }
       });
     }
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentFilter = btn.getAttribute('data-filter');
-        updateFilterButtonStyles();
-        renderCards();
-      });
-    });
 
     searchInput.addEventListener('input', (e) => {
       currentSearch = e.target.value;
@@ -2882,6 +2922,7 @@
     });
 
     clearSearchBtn.addEventListener('click', () => {
+      playSfx('click');
       currentSearch = '';
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
@@ -2889,13 +2930,24 @@
       renderCards();
     });
 
-    // Modal Panduan Tambah Media
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSfx('click');
+        currentFilter = btn.getAttribute('data-filter');
+        updateFilterButtonStyles();
+        renderCards();
+      });
+    });
+
+    // ============================================================================
+    // LOGIKA MODAL PANDUAN
+    // ============================================================================
     const guideModal = document.getElementById('guideModal');
     const openGuideBtn = document.getElementById('openGuideBtn');
     const closeGuideBtn = document.getElementById('closeGuideBtn');
     const okGuideBtn = document.getElementById('okGuideBtn');
 
-    function toggleModal(show) {
+    function toggleGuide(show) {
       if (show) {
         guideModal.classList.remove('hidden');
         guideModal.classList.add('flex');
@@ -2905,252 +2957,225 @@
       }
     }
 
-    openGuideBtn.addEventListener('click', () => toggleModal(true));
-    closeGuideBtn.addEventListener('click', () => toggleModal(false));
-    okGuideBtn.addEventListener('click', () => toggleModal(false));
+    openGuideBtn.addEventListener('click', () => { playSfx('click'); toggleGuide(true); });
+    closeGuideBtn.addEventListener('click', () => toggleGuide(false));
+    okGuideBtn.addEventListener('click', () => toggleGuide(false));
     guideModal.addEventListener('click', (e) => {
-      if (e.target === guideModal) toggleModal(false);
+      if (e.target === guideModal) toggleGuide(false);
     });
 
     // ============================================================================
-    // INTERAKSI ASISTEN ANIMASI SAINS — FAKTA KHUSUS PER KARAKTER
+    // ASISTEN ANIMASI SAINS MULTI-KARAKTER (BOT, SAPI, DAUN, ILMUWAN)
     // ============================================================================
+    const ASSISTANT_PROFILES = {
+      bot: {
+        name: "BioFis-Bot",
+        greeting: "Bip-bop! Klik aku untuk fakta seru seputar hukum dan fenomena Fisika!",
+        avatarSVG: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <line x1="50" y1="8" x2="50" y2="20" stroke="#FCD34D" stroke-width="4" stroke-linecap="round" />
+            <circle cx="50" cy="7" r="5" fill="#FBBF24" />
+            <rect x="26" y="20" width="48" height="34" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" />
+            <rect x="33" y="27" width="34" height="18" rx="8" fill="#1E1B4B" />
+            <g class="bot-blink">
+              <circle cx="42" cy="36" r="3.8" fill="#38BDF8" />
+              <circle cx="58" cy="36" r="3.8" fill="#34D399" />
+              <circle cx="43" cy="34.8" r="1.2" fill="#FFFFFF" />
+              <circle cx="59" cy="34.8" r="1.2" fill="#FFFFFF" />
+            </g>
+            <path d="M45 41 Q50 45 55 41" stroke="#FBBF24" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <rect x="31" y="56" width="38" height="26" rx="11" fill="#E2E8F0" />
+            <circle cx="50" cy="69" r="7" fill="#312E81" />
+            <ellipse cx="50" cy="69" rx="5.5" ry="2.2" transform="rotate(-30 50 69)" stroke="#38BDF8" stroke-width="1.2" fill="none" />
+            <ellipse cx="50" cy="69" rx="5.5" ry="2.2" transform="rotate(30 50 69)" stroke="#34D399" stroke-width="1.2" fill="none" />
+            <g class="bot-wave">
+              <rect x="13" y="54" width="14" height="7" rx="3.5" fill="#FBBF24" />
+            </g>
+            <rect x="73" y="58" width="14" height="7" rx="3.5" fill="#FBBF24" />
+          </svg>
+        `
+      },
+      sapi: {
+        name: "Mooo-Bio",
+        greeting: "Mooo~! Klik aku untuk fakta unik dari Dunia Hewan (Animalia)!",
+        avatarSVG: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <path d="M30 24 Q22 14 28 10 Q34 15 36 22 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.5" />
+            <path d="M70 24 Q78 14 72 10 Q66 15 64 22 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.5" />
+            <ellipse cx="20" cy="34" rx="9" ry="5" transform="rotate(-20 20 34)" fill="#F8FAFC" stroke="#334155" stroke-width="2" />
+            <ellipse cx="80" cy="34" rx="9" ry="5" transform="rotate(20 80 34)" fill="#F8FAFC" stroke="#334155" stroke-width="2" />
+            <ellipse cx="20" cy="34" rx="5" ry="2.5" transform="rotate(-20 20 34)" fill="#FBCFE8" />
+            <ellipse cx="80" cy="34" rx="5" ry="2.5" transform="rotate(20 80 34)" fill="#FBCFE8" />
+            <rect x="25" y="21" width="50" height="44" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+            <path d="M27 28 Q39 24 41 35 Q35 42 26 38 Z" fill="#1E293B" />
+            <path d="M62 24 Q73 25 74 36 Q66 40 60 33 Z" fill="#1E293B" />
+            <g class="bot-blink">
+              <circle cx="38" cy="40" r="4.2" fill="#0F172A" />
+              <circle cx="62" cy="40" r="4.2" fill="#0F172A" />
+              <circle cx="39.5" cy="38.5" r="1.4" fill="#FFFFFF" />
+              <circle cx="63.5" cy="38.5" r="1.4" fill="#FFFFFF" />
+            </g>
+            <ellipse cx="50" cy="54" rx="18" ry="12" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.8" />
+            <circle cx="43" cy="53" r="2.3" fill="#9D174D" />
+            <circle cx="57" cy="53" r="2.3" fill="#9D174D" />
+            <path d="M45 59 Q50 63 55 59" stroke="#9D174D" stroke-width="2" fill="none" stroke-linecap="round" />
+            <path d="M32 66 Q50 74 68 66 L72 86 L28 86 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" />
+            <circle cx="50" cy="74" r="5" fill="#FBBF24" stroke="#B45309" stroke-width="1.5" />
+            <g class="bot-wave">
+              <rect x="13" y="62" width="14" height="8" rx="4" fill="#1E293B" />
+            </g>
+          </svg>
+        `
+      },
+      daun: {
+        name: "Flora-Leaf",
+        greeting: "Swoosh~! Klik aku untuk rahasia menakjubkan dari Dunia Tumbuhan!",
+        avatarSVG: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <path d="M50 22 Q44 10 34 12 Q40 20 50 22 Z" fill="#4ADE80" />
+            <path d="M50 22 Q56 10 66 12 Q60 20 50 22 Z" fill="#22C55E" />
+            <path d="M50 18 C24 22 20 52 50 72 C80 52 76 22 50 18 Z" fill="#34D399" stroke="#059669" stroke-width="2.5" />
+            <path d="M50 22 L50 68" stroke="#065F46" stroke-width="2" stroke-linecap="round" />
+            <path d="M50 36 L38 30 M50 48 L62 41 M50 56 L39 50" stroke="#065F46" stroke-width="1.5" stroke-linecap="round" />
+            <g class="bot-blink">
+              <circle cx="41" cy="42" r="3.8" fill="#064E3B" />
+              <circle cx="59" cy="42" r="3.8" fill="#064E3B" />
+              <circle cx="42.2" cy="40.8" r="1.3" fill="#FFFFFF" />
+              <circle cx="60.2" cy="40.8" r="1.3" fill="#FFFFFF" />
+            </g>
+            <circle cx="35" cy="48" r="3" fill="#F472B6" opacity="0.65" />
+            <circle cx="65" cy="48" r="3" fill="#F472B6" opacity="0.65" />
+            <path d="M44 51 Q50 57 56 51" stroke="#064E3B" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <path d="M36 72 L64 72 L60 88 L40 88 Z" fill="#D97706" stroke="#92400E" stroke-width="2" />
+            <rect x="33" y="69" width="34" height="5" rx="2.5" fill="#F59E0B" />
+            <g class="bot-wave">
+              <ellipse cx="22" cy="54" rx="7" ry="4" transform="rotate(-25 22 54)" fill="#10B981" />
+            </g>
+          </svg>
+        `
+      },
+      ilmuwan: {
+        name: "Prof. Einstein-Z",
+        greeting: "Aha! Klik aku untuk kisah penemuan para Tokoh & Ilmuwan Sains!",
+        avatarSVG: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle cx="26" cy="30" r="11" fill="#F1F5F9" />
+            <circle cx="74" cy="30" r="11" fill="#F1F5F9" />
+            <circle cx="24" cy="42" r="9" fill="#E2E8F0" />
+            <circle cx="76" cy="42" r="9" fill="#E2E8F0" />
+            <path d="M32 22 Q50 10 68 22" stroke="#F8FAFC" stroke-width="8" stroke-linecap="round" fill="none" />
+            <circle cx="50" cy="42" r="21" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.5" />
+            <g class="bot-blink">
+              <circle cx="42" cy="39" r="6" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+              <circle cx="58" cy="39" r="6" fill="#FFFFFF" stroke="#334155" stroke-width="2" />
+              <line x1="48" y1="39" x2="52" y2="39" stroke="#334155" stroke-width="2" />
+              <circle cx="42" cy="39" r="2.3" fill="#0F172A" />
+              <circle cx="58" cy="39" r="2.3" fill="#0F172A" />
+            </g>
+            <path d="M38 51 Q44 47 50 51 Q56 47 62 51 Q56 56 50 53 Q44 56 38 51 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+            <path d="M29 66 L71 66 L75 88 L25 88 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+            <polygon points="50,66 44,74 56,74" fill="#6366F1" />
+            <text x="50" y="83" text-anchor="middle" font-size="8" font-weight="bold" fill="#4338CA">E=mc²</text>
+            <g class="bot-wave">
+              <circle cx="20" cy="64" r="5.5" fill="#FDE68A" />
+            </g>
+          </svg>
+        `
+      }
+    };
+
     const SCIENCE_TIPS_BY_CHAR = {
       bot: [
-        "Rotasi Benda Tegar: Semakin dekat distribusi massa suatu benda ke sumbu putarnya, semakin kecil momen inersianya dan semakin mudah benda tersebut dipercepat secara rotasi!",
-        "Momentum Sudut: Saat penari es menarik kedua lengannya ke arah badan, momen inersianya mengecil sehingga kecepatan sudutnya melonjak drastis agar momentum sudut tetap kekal!",
-        "Kesetimbangan Benda Tegar: Sebuah benda baru benar-benar setimbang statis jika resultan gaya (ΣF = 0) sekaligus resultan torsi terhadap titik poros mana pun (Στ = 0) bernilai nol!",
-        "Mekanika Fluida: Tekanan fluida yang mengalir cepat justru lebih kecil daripada fluida yang diam—prinsip Bernoulli yang mengangkat sayap pesawat!",
-        "Molekul dan Zat Padat: Atom-atom dalam zat padat tidak diam membeku, melainkan terus bergetar di sekitar titik setimbang kisi kristalnya sesuai suhu benda!",
-        "Principle of Least Action: Alam selalu memilih lintasan dengan aksi stasioner (aksi terkecil), prinsip tunggal yang menurunkan seluruh hukum mekanika hingga optika!",
-        "Gelombang & Bunyi: Efek Doppler membuat frekuensi sirene terdengar lebih tinggi saat mendekat karena muka gelombang merapat di depan sumber suara.",
-        "Hukum I Termodinamika & Teori Kinetik: Suhu gas ideal sebenarnya adalah ukuran langsung dari energi kinetik translasi rata-rata molekul-molekulnya.",
-        "Hukum II Termodinamika: Entropi alam semesta selalu cenderung meningkat, memberi 'panah waktu' mengapa panas mengalir spontan dari benda panas ke dingin.",
-        "Hukum Gauss & Biot-Savart: Fluks listrik total yang menembus permukaan tertutup hanya bergantung pada total muatan di dalamnya, bukan bentuk permukaannya!",
-        "Kemagnetan: Gaya Lorentz selalu tegak lurus terhadap arah kecepatan partikel bermuatan dan medan magnet sehingga membelokkan lintasan muatan tanpa mengubah kelajuannya.",
-        "Hukum Ampere & Faraday: Perubahan fluks magnetik di dalam kumparan melahirkan gaya gerak listrik induksi—dasar kerja pembangkit listrik modern!",
-        "Gelombang Elektromagnetik: Persamaan Maxwell membuktikan medan listrik (E) dan medan magnet (B) saling membangkitkan hingga merambat dengan kelajuan cahaya c!",
-        "Relativitas: Semakin cepat sebuah jam bergerak mendekati kelajuan cahaya, semakin lambat detak waktunya menurut pengamat yang diam (dilatasi waktu).",
-        "Bilangan Imajiner dalam Fisika: Tanpa bilangan imajiner i, persamaan gelombang kuantum Schrödinger tidak dapat menggambarkan fase dan interferensi partikel!",
-        "Fenomena Kuantum: Pada skala subatomik, partikel seperti elektron mampu menembus penghalang energi yang mustahil dilewati secara klasik (quantum tunneling)."
+        "Fisika (Rotasi Benda Tegar): Silinder pejal selalu mengalahkan cincin berongga saat menuruni bidang miring karena momen inersianya (1/2 mR²) lebih kecil dari cincin (mR²)!",
+        "Fisika (Momentum Sudut): Saat penari es menarik tangannya ke dada, momen inersianya mengecil sehingga kecepatan sudutnya melonjak drastis agar momentum sudut tetap kekal!",
+        "Fisika (Zat Padat): Intan dan grafit sama-sama tersusun murni dari atom karbon, tetapi perbedaan susunan kisi kristalnya membuat intan sangat keras dan grafit licin!",
+        "Fisika (Fluida): Sayap pesawat melengkung di bagian atas sehingga udara mengalir lebih cepat dan tekanannya turun sesuai Prinsip Bernoulli!",
+        "Fisika (Gelombang): Efek Doppler membuat suara sirene ambulans terdengar lebih tinggi saat mendekat karena muka gelombangnya merapat!",
+        "Fisika (Termodinamika): Entropi alam semesta selalu meningkat pada proses spontan—itulah sebabnya panas mengalir alami dari benda panas ke dingin!",
+        "Fisika (Elektromagnetik): Perubahan fluks magnetik di dalam kumparan menginduksi gaya gerak listrik (GGL)—prinsip dasar pembangkit listrik!",
+        "Fisika (Relativitas): Jam atom yang dibawa terbang mengelilingi Bumi berdetak sedikit lebih lambat daripada jam di darat akibat dilatasi waktu Einstein!",
+        "Fisika (Kuantum): Dalam fenomena quantum tunneling, partikel subatomik dapat menembus penghalang energi yang mustahil dilewati benda klasik!"
       ],
       sapi: [
-        "Dunia Hewan (Gajah): Gajah mampu mendeteksi getaran infrasonik langkah kawanan lain dari jarak berkilo-kilometer melalui bantalan sensitif di telapak kakinya!",
-        "Dunia Hewan (Kelelawar): Kelelawar menggunakan ekolokasi ultrasonik dengan ketepatan tinggi untuk memetakan posisi serangga kecil di kegelapan total!",
-        "Dunia Hewan (Lumba-lumba): Lumba-lumba tidur dengan mengistirahatkan hanya separuh otaknya secara bergantian agar tetap bisa naik ke permukaan untuk bernapas!",
-        "Dunia Hewan (Burung Kolibri): Jantung burung kolibri dapat berdetak lebih dari 1.200 kali per menit saat terbang melayang di tempat mengisap nektar!",
-        "Dunia Hewan (Gurita): Gurita memiliki tiga jantung, sembilan pusat saraf (otak), dan darah berwarna biru karena memakai hemosianin berbasis tembaga!",
-        "Dunia Hewan (Paus Biru): Jantung paus biru berukuran sebesar mobil kecil dan detaknya dapat terdengar lewat sonar dari jarak lebih dari 3 kilometer di bawah laut!",
-        "Dunia Hewan (Ubur-ubur Turritopsis): Ubur-ubur abadi (Turritopsis dohrnii) mampu membalikkan siklus hidupnya kembali ke fase polip muda saat mengalami stres atau cedera!",
-        "Dunia Hewan (Bunglon): Perubahan warna kulit bunglon bukan sekadar pigmen, melainkan pengaturan jarak nanokristal guanina yang memantulkan panjang gelombang cahaya berbeda!",
-        "Dunia Hewan (Lebah Madu): Lebah madu berkomunikasi melalui 'tarian goyang' (waggle dance) yang mengodekan sudut arah matahari serta jarak menuju sumber nektar!",
+        "Dunia Hewan (Sapi & Ruminansia): Lambung sapi terbagi menjadi 4 ruang (rumen, retikulum, omasum, abomasum) berisi miliaran mikroba pemecah selulosa rumput!",
+        "Dunia Hewan (Jantung Burung & Mamalia): Jantung memiliki 4 ruang sempurna dengan sekat rapat sehingga darah kaya O₂ dan kaya CO₂ tidak pernah bercampur!",
+        "Dunia Hewan (Kelelawar & Lumba-Lumba): Mereka bernavigasi di kegelapan lewat ekolokasi—memancarkan gelombang ultrasonik dan menangkap pantulannya!",
+        "Dunia Hewan (Unta Gurun): Ginjal unta memiliki lengkung Henle yang sangat panjang sehingga mampu menyerap kembali hampir seluruh air dan menghasilkan urine super pekat!",
+        "Dunia Hewan (Cheetah): Tulang belakang cheetah sangat lentur seperti pegas sehingga langkah larinya bisa menjangkau hingga 7 meter dalam sekali lompatan!",
+        "Dunia Hewan (Ikan & Insang): Aliran darah di lamela insang ikan berlawanan arah dengan aliran air (countercurrent exchange) untuk menyerap hingga 80% oksigen terlarut!",
         "Dunia Hewan (Axolotl): Salamander Meksiko (Axolotl) mampu meregenerasi anggota tubuh, ekor, bahkan sebagian jaringan jantung dan otaknya tanpa bekas luka!",
+        "Dunia Hewan (Sistem Koordinasi): Selubung mielin pada akson neuron memungkinkan impuls saraf melompat dari satu nodus Ranvier ke nodus berikutnya (konduksi saltatori) hingga kecepatan lebih dari 100 meter per detik!",
         "Dunia Hewan (Kingdom Animalia): Pada kelompok Deuterostomia (termasuk bintang laut dan vertebrata), lubang blastopori embrio berkembang menjadi anus terlebih dahulu, berbeda dari Protostomia!"
       ],
       daun: [
-        "Dunia Tumbuhan (Transpirasi): Tarikan transpirasi dari daun dan kohesi antarmolekul air memungkinkan pembuluh xilem mengangkat air puluhan meter ke puncak pohon tanpa pompa mekanis!",
-        "Dunia Tumbuhan (Fotosintesis): Klorofil menyerap foton cahaya merah dan biru untuk memecah air menghasilkan oksigen, sementara memantulkan cahaya hijau sehingga daun tampak hijau!",
-        "Dunia Tumbuhan (Putri Malu): Gerak menutupnya daun putri malu (seismonasti) dipicu oleh perubahan cepat tekanan turgor air di pangkal tangkai daun (pulvinus)!",
-        "Dunia Tumbuhan (Jaringan Mikoriza): Akar pohon di hutan saling terhubung lewat jaringan jamur mikoriza bawah tanah untuk bertukar nutrisi dan sinyal peringatan hama!",
-        "Dunia Tumbuhan (Bunga Rafflesia): Rafflesia arnoldii merupakan bunga tunggal terbesar di dunia tanpa daun dan akar sejati, mengeluarkan aroma khas untuk menarik lalat penyerbuk!",
-        "Dunia Tumbuhan (Stomata): Sel penjaga stomata membuka dan menutup pori-pori daun dengan memompa ion kalium (K⁺) untuk mengatur masuknya CO₂ dan penguapan air!",
-        "Dunia Tumbuhan (Tumbuhan Karnivora): Kantong semar dan Venus flytrap tumbuh di tanah miskin nitrogen sehingga berevolusi menangkap serangga untuk melengkapi kebutuhan mineralnya!",
-        "Dunia Tumbuhan (Biji Teratai): Biji teratai (Nelumbo nucifera) memiliki kulit pelindung super kuat hingga pernah berhasil berkecambah setelah tertidur lebih dari 1.000 tahun!",
-        "Dunia Tumbuhan (Evolusi Biji): Tumbuhan lumut dan paku masih bergantung pada air untuk berenangnya sperma berflagel, sedangkan tumbuhan berbiji menggunakan serbuk sari!"
+        "Dunia Tumbuhan (Xilem & Transpirasi): Satu pohon ek besar dapat menguapkan lebih dari 150 liter air per hari lewat stomata daun, menarik air dari akar tanpa pompa mekanis!",
+        "Dunia Tumbuhan (Kloroplas): Klorofil menyerap cahaya merah dan biru paling kuat untuk fotosintesis, sementara cahaya hijau dipantulkan sehingga daun tampak hijau!",
+        "Dunia Tumbuhan (Bunga & Pembuahan Ganda): Tumbuhan berbiji tertutup (Angiospermae) melakukan pembuahan ganda—satu inti sperma membentuk zigot, dan satu lagi membentuk endosperma cadangan makanan!",
+        "Dunia Tumbuhan (Putri Malu): Daun Mimosa pudica menutup cepat saat disentuh akibat perubahan tekanan turgor air secara mendadak di sel pulvinus pangkal tangkai daun!",
+        "Dunia Tumbuhan (Tumbuhan Karnivora): Kantong semar dan Venus flytrap tumbuh di tanah miskin nitrogen sehingga menjebak serangga sebagai sumber mineral tambahan!",
+        "Dunia Tumbuhan (Lumut & Paku): Tumbuhan lumut dan paku mengalami metagenesis—pergiliran keturunan antara fase gametofit haploid dan sporofit diploid!",
+        "Dunia Tumbuhan (Hormon Auksin): Cahaya matahari menghambat hormon auksin di sisi terang batang sehingga sisi teduh tumbuh lebih cepat dan batang membelok ke arah cahaya!",
+        "Dunia Tumbuhan (Stomata): Sel penjaga stomata membuka dan menutup pori daun dengan memompa ion kalium (K⁺) untuk mengatur masuknya CO₂ dan keluarnya uap air!"
       ],
       ilmuwan: [
-        "Tokoh Fisika (James Clerk Maxwell): Pada 1865, Maxwell menyatukan listrik dan magnetisme dalam 4 persamaan elegan serta membuktikan bahwa cahaya adalah gelombang elektromagnetik!",
-        "Tokoh Fisika & Kimia (Marie Curie): Marie Curie menjadi orang pertama yang meraih dua Hadiah Nobel di dua bidang sains berbeda—Fisika (1903) dan Kimia (1911)—berkat riset radioaktivitas!",
-        "Tokoh Fisika (Albert Einstein): Pada tahun ajaib 1905, Einstein menerbitkan empat makalah revolusioner sekaligus: efek fotolistrik, gerak Brown, relativitas khusus, dan E = mc²!",
-        "Tokoh Biologi (Gregor Mendel): Melalui persilangan ribuan tanaman kacang kapri di kebun biara, Mendel merumuskan Hukum Segregasi dan Asortasi Bebas sebagai fondasi genetika!",
-        "Tokoh Kimia (Dmitri Mendeleev): Mendeleev menyusun Tabel Periodik Unsur berdasarkan massa atom dan dengan berani menyisakan ruang kosong bagi unsur yang belum ditemukan saat itu!",
-        "Tokoh Biologi & Kimia (Rosalind Franklin): Foto difraksi sinar-X 'Photo 51' karya Rosalind Franklin menjadi kunci utama terungkapnya struktur heliks ganda molekul DNA pada 1953!",
-        "Tokoh Fisika (Michael Faraday): Tanpa latar belakang matematika formal yang tinggi, Faraday menemukan induksi elektromagnetik yang melahirkan prinsip generator dan motor listrik modern!",
-        "Tokoh Kimia & Biologi (Louis Pasteur): Pasteur mematahkan teori generatio spontanea lewat labu leher angsa serta menciptakan teknik pasteurisasi dan vaksin rabies!",
+        "Tokoh Sains (Albert Einstein): Pada tahun ajaib 1905, Einstein menerbitkan 4 makalah revolusioner sekaligus: efek fotolistrik, gerak Brown, relativitas khusus, dan E = mc²!",
+        "Tokoh Biologi (Gregor Mendel): Lewat persilangan lebih dari 28.000 tanaman kacang kapri di kebun biara, Mendel menemukan hukum dasar pewarisan sifat!",
+        "Tokoh Fisika (Michael Faraday): Tanpa latar belakang matematika formal, Faraday menemukan induksi elektromagnetik dan garis-garis medan gaya dengan intuisi eksperimennya!",
+        "Tokoh Biologi (Rosalind Franklin): Foto difraksi sinar-X 'Photo 51' karya Rosalind Franklin menjadi bukti kunci yang mengungkap struktur heliks ganda DNA!",
+        "Tokoh Sains (Archimedes): Saat berendam di bak mandi, Archimedes menyadari volume air yang tumpah sama dengan volume tubuhnya—melahirkan Hukum Gaya Apung!",
+        "Tokoh Kedokteran (William Harvey): Pada tahun 1628, Harvey membuktikan bahwa darah mengalir dalam sirkuit tertutup yang dipompa berulang kali oleh jantung!",
         "Tokoh Fisika (Richard Feynman): Feynman mempopulerkan diagram Feynman untuk memvisualisasikan interaksi partikel kuantum serta merumuskan formulasi integral lintasan mekanika kuantum!",
+        "Tokoh Biologi & Kedokteran (Santiago Ramón y Cajal): Melalui pewarnaan perak Golgi, Cajal membuktikan bahwa sistem saraf tersusun atas sel-sel neuron terpisah yang berkomunikasi lewat celah sinapsis!",
         "Tokoh Kimia (Antoine Lavoisier): Dikenal sebagai Bapak Kimia Modern, Lavoisier merumuskan Hukum Kekekalan Massa dan membuktikan peran oksigen dalam pembakaran serta respirasi!"
       ]
     };
 
     const assistantAvatarBtn = document.getElementById('assistantAvatarBtn');
     const assistantAvatarSvgWrap = document.getElementById('assistantAvatarSvgWrap');
+    const assistantNameEl = document.getElementById('assistantName');
     const assistantBubble = document.getElementById('assistantBubble');
-    const assistantName = document.getElementById('assistantName');
     const assistantText = document.getElementById('assistantText');
     const closeBubbleBtn = document.getElementById('closeBubbleBtn');
-    const charSelectButtons = document.querySelectorAll('.char-select-btn');
-    let lastTipIndex = -1;
-    let currentAssistantChar = 'bot';
+    const charSelectBtns = document.querySelectorAll('.char-select-btn');
 
-    const ASSISTANT_CHARACTERS = {
-      bot: {
-        nama: "BioFis-Bot",
-        sapaan: "Bip-bop! Klik aku untuk fakta seru seputar hukum dan fenomena Fisika!",
-        bgKelas: "from-indigo-900 via-purple-800 to-emerald-700",
-        svg: `
-          <svg class="w-full h-full overflow-visible" viewBox="0 0 80 80" fill="none">
-            <line x1="28" y1="18" x2="22" y2="8" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="21" cy="7" r="3.5" fill="#38BDF8" class="animate-pulse" />
-            <ellipse cx="21" cy="7" rx="7" ry="2.5" transform="rotate(-25 21 7)" stroke="#BAE6FD" stroke-width="1" />
-            <path d="M50 18 Q52 9 61 7 Q59 16 50 18 Z" fill="#34D399" stroke="#A7F3D0" stroke-width="1" />
-            <path d="M50 18 Q47 11 41 11 Q44 17 50 18 Z" fill="#10B981" />
-            <g class="bot-wave">
-              <rect x="8" y="46" width="9" height="16" rx="4.5" fill="#60A5FA" stroke="#DBEAFE" stroke-width="1.2" />
-            </g>
-            <rect x="63" y="46" width="9" height="16" rx="4.5" fill="#34D399" stroke="#D1FAE5" stroke-width="1.2" />
-            <rect x="20" y="44" width="40" height="24" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
-            <circle cx="33" cy="55" r="5" fill="#DBEAFE" />
-            <path d="M33.5 51.5L31 55.5H33.5L32.5 58.5L35.5 54.5H33L33.5 51.5Z" fill="#2563EB" />
-            <circle cx="47" cy="55" r="5" fill="#D1FAE5" />
-            <path d="M45 53C46.5 54.5 47.5 55.5 49 57M49 53C47.5 54.5 46.5 55.5 45 57" stroke="#059669" stroke-width="1.5" stroke-linecap="round" />
-            <rect x="17" y="17" width="46" height="30" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
-            <rect x="22" y="22" width="36" height="20" rx="9" fill="#0F172A" />
-            <g class="bot-blink">
-              <circle cx="32" cy="31" r="3.5" fill="#38BDF8" />
-              <circle cx="33" cy="30" r="1.2" fill="#FFFFFF" />
-              <circle cx="48" cy="31" r="3.5" fill="#34D399" />
-              <circle cx="49" cy="30" r="1.2" fill="#FFFFFF" />
-            </g>
-            <path d="M36 36.5Q40 40 44 36.5" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        `
-      },
-      sapi: {
-        nama: "Sapi Fauna",
-        sapaan: "Mooo~! Klik aku untuk fakta unik dan menakjubkan dari Dunia Hewan!",
-        bgKelas: "from-amber-600 via-orange-500 to-emerald-700",
-        svg: `
-          <svg class="w-full h-full overflow-visible" viewBox="0 0 80 80" fill="none">
-            <path d="M25 22 Q20 12 27 10 Q28 16 30 20 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.2" />
-            <path d="M55 22 Q60 12 53 10 Q52 16 50 20 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.2" />
-            <g class="bot-wave">
-              <ellipse cx="14" cy="29" rx="7" ry="4" transform="rotate(-18 14 29)" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
-              <ellipse cx="14" cy="29" rx="4" ry="2" transform="rotate(-18 14 29)" fill="#F9A8D4" />
-            </g>
-            <ellipse cx="66" cy="29" rx="7" ry="4" transform="rotate(18 66 29)" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
-            <ellipse cx="66" cy="29" rx="4" ry="2" transform="rotate(18 66 29)" fill="#F9A8D4" />
-            <rect x="22" y="48" width="36" height="21" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <circle cx="31" cy="57" r="4.5" fill="#1E293B" />
-            <circle cx="49" cy="60" r="3.5" fill="#1E293B" />
-            <path d="M30 49 Q40 53 50 49" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" />
-            <circle cx="40" cy="53" r="3.5" fill="#FBBF24" stroke="#B45309" stroke-width="1" />
-            <rect x="19" y="18" width="42" height="33" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <path d="M44 19 C52 19 59 24 58 31 C53 32 46 28 44 19 Z" fill="#1E293B" />
-            <g class="bot-blink">
-              <circle cx="31" cy="30" r="3.2" fill="#0F172A" />
-              <circle cx="32" cy="29" r="1.1" fill="#FFFFFF" />
-              <circle cx="49" cy="30" r="3.2" fill="#0F172A" />
-              <circle cx="50" cy="29" r="1.1" fill="#FFFFFF" />
-            </g>
-            <rect x="24" y="35" width="32" height="14" rx="7" fill="#FBCFE8" stroke="#F472B6" stroke-width="1.2" />
-            <circle cx="33" cy="41.5" r="2" fill="#BE185D" />
-            <circle cx="47" cy="41.5" r="2" fill="#BE185D" />
-            <path d="M37 45 Q40 47.5 43 45" stroke="#BE185D" stroke-width="1.6" stroke-linecap="round" />
-          </svg>
-        `
-      },
-      daun: {
-        nama: "Si Daun Klorofil",
-        sapaan: "Segar sekali! Klik aku untuk fakta menarik tentang Dunia Tumbuhan & Flora!",
-        bgKelas: "from-emerald-600 via-green-600 to-teal-700",
-        svg: `
-          <svg class="w-full h-full overflow-visible" viewBox="0 0 80 80" fill="none">
-            <path d="M40 62 Q38 70 33 73" stroke="#15803D" stroke-width="3.5" stroke-linecap="round" />
-            <g class="bot-wave">
-              <path d="M18 45 Q9 40 11 34 Q17 36 18 45 Z" fill="#86EFAC" stroke="#16A34A" stroke-width="1.2" />
-            </g>
-            <path d="M62 45 Q71 40 69 34 Q63 36 62 45 Z" fill="#86EFAC" stroke="#16A34A" stroke-width="1.2" />
-            <path d="M40 10 C60 18 65 42 54 57 C47 64 33 64 26 57 C15 42 20 18 40 10 Z" fill="#4ADE80" stroke="#15803D" stroke-width="2" />
-            <path d="M40 15 V59" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M40 26 L30 21 M40 26 L50 21 M40 48 L29 44 M40 48 L51 44" stroke="#22C55E" stroke-width="1.4" stroke-linecap="round" />
-            <circle cx="51" cy="24" r="2.2" fill="#E0F2FE" />
-            <g class="bot-blink">
-              <circle cx="33" cy="36" r="3.2" fill="#064E3B" />
-              <circle cx="34" cy="35" r="1.1" fill="#FFFFFF" />
-              <circle cx="47" cy="36" r="3.2" fill="#064E3B" />
-              <circle cx="48" cy="35" r="1.1" fill="#FFFFFF" />
-            </g>
-            <circle cx="28" cy="40" r="2.4" fill="#FCA5A5" opacity="0.7" />
-            <circle cx="52" cy="40" r="2.4" fill="#FCA5A5" opacity="0.7" />
-            <path d="M36 42 Q40 46 44 42" stroke="#064E3B" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        `
-      },
-      ilmuwan: {
-        nama: "Prof.",
-        sapaan: "Eureka! Klik aku untuk mengenal kisah dan penemuan Tokoh Fisika, Biologi & Kimia terkenal!",
-        bgKelas: "from-slate-800 via-indigo-900 to-amber-700",
-        svg: `
-          <svg class="w-full h-full overflow-visible" viewBox="0 0 80 80" fill="none">
-            <circle cx="22" cy="26" r="8" fill="#F1F5F9" />
-            <circle cx="58" cy="26" r="8" fill="#F1F5F9" />
-            <circle cx="27" cy="18" r="7" fill="#E2E8F0" />
-            <circle cx="53" cy="18" r="7" fill="#E2E8F0" />
-            <circle cx="40" cy="15" r="8" fill="#F8FAFC" />
-            <path d="M21 50 C21 45 59 45 59 50 L62 68 H18 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <path d="M34 47 L40 56 L46 47" stroke="#94A3B8" stroke-width="1.5" fill="#E0F2FE" />
-            <polygon points="35,48 40,51 35,54" fill="#EF4444" />
-            <polygon points="45,48 40,51 45,54" fill="#EF4444" />
-            <circle cx="40" cy="51" r="1.8" fill="#B91C1C" />
-            <g class="bot-wave">
-              <path d="M13 44 L10 54 H20 L17 44 Z" fill="#34D399" stroke="#FFFFFF" stroke-width="1.2" />
-              <rect x="13.5" y="40" width="3" height="4" fill="#E2E8F0" />
-              <circle cx="15" cy="37" r="1.5" fill="#A7F3D0" class="animate-ping" />
-            </g>
-            <rect x="23" y="20" width="34" height="27" rx="13" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.2" />
-            <circle cx="33" cy="32" r="6" fill="#FFFFFF" fill-opacity="0.65" stroke="#1E293B" stroke-width="1.8" />
-            <circle cx="47" cy="32" r="6" fill="#FFFFFF" fill-opacity="0.65" stroke="#1E293B" stroke-width="1.8" />
-            <line x1="39" y1="32" x2="41" y2="32" stroke="#1E293B" stroke-width="1.8" />
-            <g class="bot-blink">
-              <circle cx="33" cy="32" r="2.2" fill="#0F172A" />
-              <circle cx="47" cy="32" r="2.2" fill="#0F172A" />
-            </g>
-            <path d="M33 40 Q40 37 47 40 Q43 42.5 40 41 Q37 42.5 33 40 Z" fill="#F8FAFC" />
-            <path d="M37 43.5 Q40 45.5 43 43.5" stroke="#92400E" stroke-width="1.5" stroke-linecap="round" />
-          </svg>
-        `
-      }
-    };
+    let currentCharacter = 'bot';
+    let lastTipIndexByChar = { bot: -1, sapi: -1, daun: -1, ilmuwan: -1 };
 
-    function setAssistantCharacter(charKey, announce = true) {
-      const cfg = ASSISTANT_CHARACTERS[charKey] || ASSISTANT_CHARACTERS.bot;
-      currentAssistantChar = charKey;
-      lastTipIndex = -1;
-      assistantName.textContent = cfg.nama;
-      assistantAvatarSvgWrap.innerHTML = cfg.svg;
-      assistantAvatarBtn.className = `group relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br ${cfg.bgKelas} p-1 shadow-xl shadow-indigo-950/30 border-2 border-amber-300 hover:scale-105 active:scale-95 transition-all cursor-pointer animate-float-slow focus:outline-none`;
+    function setAssistantCharacter(charKey) {
+      const profile = ASSISTANT_PROFILES[charKey] || ASSISTANT_PROFILES.bot;
+      currentCharacter = charKey;
+      assistantNameEl.textContent = profile.name;
+      assistantAvatarSvgWrap.innerHTML = profile.avatarSVG;
+      assistantText.textContent = profile.greeting;
 
-      charSelectButtons.forEach(btn => {
-        const isSelected = btn.getAttribute('data-char') === charKey;
-        btn.className = isSelected
-          ? 'char-select-btn active flex-1 py-1 px-1.5 rounded-lg text-[10px] font-bold bg-amber-200/90 dark:bg-amber-500/30 text-amber-950 dark:text-amber-200 border border-amber-400/80 transition cursor-pointer'
-          : 'char-select-btn flex-1 py-1 px-1.5 rounded-lg text-[10px] font-bold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-amber-100 dark:hover:bg-stone-700 border border-transparent transition cursor-pointer';
+      charSelectBtns.forEach(btn => {
+        const key = btn.getAttribute('data-char');
+        if (key === charKey) {
+          btn.className = 'char-select-btn active flex-1 py-1 px-1.5 rounded-lg text-[10px] font-bold bg-amber-200/90 dark:bg-amber-500/30 text-amber-950 dark:text-amber-200 border border-amber-400/80 transition cursor-pointer';
+        } else {
+          btn.className = 'char-select-btn flex-1 py-1 px-1.5 rounded-lg text-[10px] font-bold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-amber-100 dark:hover:bg-stone-700 border border-transparent transition cursor-pointer';
+        }
       });
-
-      if (announce) {
-        playSfx('click');
-        assistantBubble.classList.remove('hidden');
-        assistantText.textContent = cfg.sapaan;
-      }
     }
 
-    charSelectButtons.forEach(btn => {
+    charSelectBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        setAssistantCharacter(btn.getAttribute('data-char'), true);
+        playSfx('click');
+        setAssistantCharacter(btn.getAttribute('data-char'));
       });
     });
 
     assistantAvatarBtn.addEventListener('click', () => {
       playSfx('click');
-      const tipsList = SCIENCE_TIPS_BY_CHAR[currentAssistantChar] || SCIENCE_TIPS_BY_CHAR.bot;
-      let randomIndex;
-      do {
-        randomIndex = Math.floor(Math.random() * tipsList.length);
-      } while (randomIndex === lastTipIndex && tipsList.length > 1);
-      lastTipIndex = randomIndex;
       assistantBubble.classList.remove('hidden');
-      assistantText.textContent = tipsList[randomIndex];
+      const tipsList = SCIENCE_TIPS_BY_CHAR[currentCharacter] || SCIENCE_TIPS_BY_CHAR.bot;
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * tipsList.length);
+      } while (nextIdx === lastTipIndexByChar[currentCharacter] && tipsList.length > 1);
+      lastTipIndexByChar[currentCharacter] = nextIdx;
+      assistantText.textContent = tipsList[nextIdx];
     });
 
     closeBubbleBtn.addEventListener('click', (e) => {
@@ -3159,7 +3184,7 @@
     });
 
     // ============================================================================
-    // BACKSOUND MULTI-GENRE SINTESIS (TONE.JS)
+    // MESIN BACKSOUND MULTI-GENRE INTERAKTIF (TONE.JS - 100% SINTESIS LOKAL)
     // ============================================================================
     const bgmToggleBtn = document.getElementById('bgmToggleBtn');
     const bgmGenreSelect = document.getElementById('bgmGenreSelect');
@@ -3168,784 +3193,298 @@
     const bgmEqualizer = document.getElementById('bgmEqualizer');
 
     let isBgmPlaying = false;
-    let audioInitialized = false;
-    let currentGenre = bgmGenreSelect.value;
-    let activeDisposables = [];
-    let synthLastTimes = new WeakMap();
-
-    function safeAttackRelease(synth, noteOrDur, durOrTime, maybeTime) {
-      if (!synth || synth.disposed) return;
-      try {
-        if (maybeTime !== undefined) {
-          const prev = synthLastTimes.get(synth) || 0;
-          const safeTime = Math.max(maybeTime, prev + 0.002);
-          synthLastTimes.set(synth, safeTime);
-          synth.triggerAttackRelease(noteOrDur, durOrTime, safeTime);
-        } else {
-          const prev = synthLastTimes.get(synth) || 0;
-          const safeTime = Math.max(durOrTime, prev + 0.002);
-          synthLastTimes.set(synth, safeTime);
-          synth.triggerAttackRelease(noteOrDur, safeTime);
-        }
-      } catch (e) {}
-    }
-
-    const PLAY_SVG = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>`;
-    const PAUSE_SVG = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>`;
-
-    function clearCurrentArrangement() {
-      Tone.Transport.stop();
-      Tone.Transport.cancel(0);
-      synthLastTimes = new WeakMap();
-      activeDisposables.forEach(node => {
-        try {
-          if (node && typeof node.stop === 'function') node.stop();
-          if (node && typeof node.dispose === 'function') node.dispose();
-        } catch (err) {}
-      });
-      activeDisposables = [];
-    }
-
-    function buildGenreArrangement(genre) {
-      clearCurrentArrangement();
-
-      const hall = new Tone.Reverb({ decay: 2.2, wet: 0.25 }).toDestination();
-      const delay = new Tone.FeedbackDelay("8n", 0.16).connect(hall);
-      activeDisposables.push(hall, delay);
-
-      if (genre === 'epic-adventure') {
-        Tone.Transport.bpm.value = 128;
-        const brass = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "sawtooth" },
-          envelope: { attack: 0.08, decay: 0.28, sustain: 0.55, release: 0.8 },
-          volume: -14
-        }).connect(hall);
-
-        const strings = new Tone.Synth({
-          oscillator: { type: "fatsawtooth", count: 3, spread: 18 },
-          envelope: { attack: 0.015, decay: 0.12, sustain: 0.08, release: 0.2 },
-          volume: -17
-        }).connect(delay);
-
-        const timpani = new Tone.MembraneSynth({
-          pitchDecay: 0.06,
-          octaves: 3,
-          envelope: { attack: 0.005, decay: 0.35, sustain: 0, release: 0.3 },
-          volume: -11
-        }).connect(hall);
-
-        const bass = new Tone.MonoSynth({
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.03, decay: 0.2, sustain: 0.7, release: 0.5 },
-          volume: -12
-        }).connect(hall);
-
-        const heroSeq = new Tone.Sequence((time, item) => {
-          if (item) safeAttackRelease(brass, item.n, item.d, time);
-        }, [
-          { n: "D4", d: "4n" }, null, { n: "A4", d: "8n" }, { n: "G4", d: "8n" },
-          { n: "F4", d: "2n" }, null, null, null,
-          { n: "Bb3", d: "4n" }, null, { n: "F4", d: "8n" }, { n: "G4", d: "8n" },
-          { n: "A4", d: "2n" }, null, null, null,
-          { n: "F4", d: "4n" }, null, { n: "C5", d: "8n" }, { n: "Bb4", d: "8n" },
-          { n: "A4", d: "4n." }, { n: "G4", d: "8n" }, { n: "F4", d: "4n" }, null,
-          { n: "G4", d: "4n" }, { n: "A4", d: "4n" }, { n: "E4", d: "2n" }, null,
-          { n: "D4", d: "2n." }, null, null, null
-        ], "8n").start(0);
-
-        const ostinatoNotes = [
-          "D3","A3","F3","A3","D3","A3","F3","A3",
-          "Bb2","F3","D3","F3","Bb2","F3","D3","F3",
-          "F3","C4","A3","C4","F3","C4","A3","C4",
-          "C3","G3","E3","G3","C3","G3","E3","G3"
-        ];
-        let oIdx = 0;
-        const stringLoop = new Tone.Loop((time) => {
-          safeAttackRelease(strings, ostinatoNotes[oIdx % ostinatoNotes.length], "16n", time);
-          oIdx++;
-        }, "8n").start(0);
-
-        const bassRoots = ["D2", "Bb1", "F2", "C2"];
-        let bIdx = 0;
-        const bassLoop = new Tone.Loop((time) => {
-          const root = bassRoots[bIdx % bassRoots.length];
-          safeAttackRelease(bass, root, "2n.", time);
-          safeAttackRelease(timpani, root, "4n", time);
-          safeAttackRelease(timpani, root, "8n", time + Tone.Time("2n.").toSeconds());
-          bIdx++;
-        }, "1m").start(0);
-
-        activeDisposables.push(brass, strings, timpani, bass, heroSeq, stringLoop, bassLoop);
-
-      } else if (genre === 'fun-adventure') {
-        Tone.Transport.bpm.value = 122;
-        const horn = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.05, decay: 0.25, sustain: 0.45, release: 0.7 },
-          volume: -13
-        }).connect(hall);
-
-        const harp = new Tone.Synth({
-          oscillator: { type: "sine" },
-          envelope: { attack: 0.01, decay: 0.28, sustain: 0.05, release: 0.4 },
-          volume: -14
-        }).connect(delay);
-
-        const pulse = new Tone.MembraneSynth({ volume: -15 }).connect(hall);
-
-        const melody = [
-          { n: "C4", d: "4n" }, { n: "G4", d: "4n" }, { n: "F#4", d: "8n" }, { n: "G4", d: "8n" }, { n: "E4", d: "4n" },
-          { n: "D4", d: "4n" }, { n: "A4", d: "4n" }, { n: "G4", d: "2n" },
-          { n: "E4", d: "4n" }, { n: "B4", d: "4n" }, { n: "A4", d: "8n" }, { n: "B4", d: "8n" }, { n: "C5", d: "4n" },
-          { n: "G4", d: "2n" }, { n: "E4", d: "2n" }
-        ];
-        const seq = new Tone.Sequence((time, item) => {
-          if (item) safeAttackRelease(horn, item.n, item.d, time);
-        }, melody, "4n").start(0);
-
-        const arp = ["C4","E4","G4","B4","D5","B4","G4","E4", "D4","F#4","A4","C5","D5","C5","A4","F#4"];
-        let idx = 0;
-        const arpLoop = new Tone.Loop((time) => {
-          safeAttackRelease(harp, arp[idx % arp.length], "16n", time);
-          if (idx % 4 === 0) safeAttackRelease(pulse, "C2", "8n", time);
-          idx++;
-        }, "8n").start(0);
-
-        activeDisposables.push(horn, harp, pulse, seq, arpLoop);
-
-      } else if (genre === 'epic-fun') {
-        Tone.Transport.bpm.value = 132;
-        const anthem = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "fatsawtooth", count: 3, spread: 20 },
-          envelope: { attack: 0.03, decay: 0.2, sustain: 0.5, release: 0.5 },
-          volume: -14
-        }).connect(delay);
-
-        const pluck = new Tone.Synth({
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.008, decay: 0.14, sustain: 0.05, release: 0.2 },
-          volume: -14
-        }).connect(hall);
-
-        const kick = new Tone.MembraneSynth({ volume: -10 }).connect(hall);
-        const snare = new Tone.NoiseSynth({
-          noise: { type: "white" },
-          envelope: { attack: 0.005, decay: 0.14, sustain: 0 },
-          volume: -18
-        }).connect(hall);
-
-        const chords = [
-          ["F3", "A3", "C4", "E4"],
-          ["G3", "B3", "D4", "F#4"],
-          ["E3", "G3", "B3", "D4"],
-          ["A3", "C4", "E4", "G4"]
-        ];
-        let cIdx = 0;
-        const chordLoop = new Tone.Loop((time) => {
-          safeAttackRelease(anthem, chords[cIdx % chords.length], "2n.", time);
-          cIdx++;
-        }, "1m").start(0);
-
-        const riff = ["C5","B4","G4","E4","A4","B4","C5","D5", "B4","A4","G4","D4","E4","G4","A4","B4"];
-        let rIdx = 0;
-        const beatLoop = new Tone.Loop((time) => {
-          safeAttackRelease(pluck, riff[rIdx % riff.length], "16n", time);
-          if (rIdx % 2 === 0) safeAttackRelease(kick, "C1", "8n", time);
-          if (rIdx % 4 === 2) safeAttackRelease(snare, "16n", time);
-          rIdx++;
-        }, "8n").start(0);
-
-        activeDisposables.push(anthem, pluck, kick, snare, chordLoop, beatLoop);
-
-      } else if (genre === 'inception-like') {
-        Tone.Transport.bpm.value = 84;
-        const lowPass = new Tone.Filter(680, "lowpass").connect(hall);
-        const braaamBrass = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "fatsawtooth", count: 4, spread: 24 },
-          envelope: { attack: 0.14, decay: 0.45, sustain: 0.85, release: 1.4 },
-          volume: -11
-        }).connect(lowPass);
-
-        const subBraaam = new Tone.MonoSynth({
-          oscillator: { type: "sawtooth" },
-          filter: { type: "lowpass", frequency: 240 },
-          envelope: { attack: 0.1, decay: 0.4, sustain: 0.85, release: 1.3 },
-          volume: -9
-        }).connect(hall);
-
-        const ostinatoStrings = new Tone.Synth({
-          oscillator: { type: "sawtooth" },
-          envelope: { attack: 0.01, decay: 0.14, sustain: 0.08, release: 0.2 },
-          volume: -17
-        }).connect(delay);
-
-        const anvilHit = new Tone.MembraneSynth({
-          pitchDecay: 0.08,
-          octaves: 3.2,
-          envelope: { attack: 0.005, decay: 0.5, sustain: 0, release: 0.4 },
-          volume: -9
-        }).connect(hall);
-
-        const dreamChords = [
-          ["A1", "E2", "A2", "C3", "E3"],
-          ["E1", "B1", "E2", "G2", "B2"],
-          ["G1", "D2", "G2", "B2", "D3"],
-          ["D1", "A1", "D2", "F#2", "A2"]
-        ];
-        const subNotes = ["A0", "E1", "G1", "D1"];
-        const ostinatoPatterns = [
-          ["A3","E4","C4","E4","A3","E4","C4","E4"],
-          ["G3","E4","B3","E4","G3","E4","B3","E4"],
-          ["G3","D4","B3","D4","G3","D4","B3","D4"],
-          ["F#3","D4","A3","D4","F#3","D4","A3","D4"]
-        ];
-
-        let iBar = 0;
-        const braaamLoop = new Tone.Loop((time) => {
-          const idx = iBar % dreamChords.length;
-          safeAttackRelease(braaamBrass, dreamChords[idx], "2n.", time);
-          safeAttackRelease(subBraaam, subNotes[idx], "2n.", time);
-          safeAttackRelease(anvilHit, "C1", "4n", time);
-          iBar++;
-        }, "1m").start(0);
-
-        let iStep = 0;
-        const stringOstinatoLoop = new Tone.Loop((time) => {
-          const barIdx = Math.floor(iStep / 8) % ostinatoPatterns.length;
-          safeAttackRelease(ostinatoStrings, ostinatoPatterns[barIdx][iStep % 8], "16n", time);
-          iStep++;
-        }, "8n").start(0);
-
-        activeDisposables.push(lowPass, braaamBrass, subBraaam, ostinatoStrings, anvilHit, braaamLoop, stringOstinatoLoop);
-
-      } else if (genre === 'batman-like') {
-        Tone.Transport.bpm.value = 92;
-        const darkFilter = new Tone.Filter(740, "lowpass").connect(hall);
-        const darkBrass = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "fatsawtooth", count: 3, spread: 20 },
-          envelope: { attack: 0.1, decay: 0.35, sustain: 0.8, release: 1.1 },
-          volume: -12
-        }).connect(darkFilter);
-
-        const broodingCello = new Tone.MonoSynth({
-          oscillator: { type: "sawtooth" },
-          filter: { type: "lowpass", frequency: 460 },
-          envelope: { attack: 0.02, decay: 0.18, sustain: 0.65, release: 0.3 },
-          volume: -11
-        }).connect(hall);
-
-        const gothamTimpani = new Tone.MembraneSynth({
-          pitchDecay: 0.07,
-          octaves: 3.0,
-          envelope: { attack: 0.005, decay: 0.45, sustain: 0, release: 0.35 },
-          volume: -9
-        }).connect(hall);
-
-        const batTheme = [
-          { n: ["C2", "C3", "G3"], d: "4n" }, { n: ["C2", "C3", "G3"], d: "4n" },
-          { n: ["D2", "D3", "Ab3"], d: "4n" }, { n: ["Eb2", "Eb3", "G3"], d: "2n." },
-          null, null, null,
-          { n: ["C2", "C3", "G3"], d: "4n" }, { n: ["C2", "C3", "G3"], d: "4n" },
-          { n: ["Bb1", "Bb2", "F3"], d: "4n" }, { n: ["G1", "G2", "D3"], d: "2n." },
-          null, null, null
-        ];
-
-        const batSeq = new Tone.Sequence((time, item) => {
-          if (item) {
-            safeAttackRelease(darkBrass, item.n, item.d, time);
-            safeAttackRelease(gothamTimpani, "C1", "4n", time);
-          }
-        }, batTheme, "4n").start(0);
-
-        const celloOstinato = ["C2", "C2", "G2", "C2", "Eb2", "D2", "C2", "G1"];
-        let bStep = 0;
-        const celloLoop = new Tone.Loop((time) => {
-          safeAttackRelease(broodingCello, celloOstinato[bStep % celloOstinato.length], "8n", time);
-          if (bStep % 8 === 0 || bStep % 8 === 3) {
-            safeAttackRelease(gothamTimpani, "G1", "8n", time);
-          }
-          bStep++;
-        }, "8n").start(0);
-
-        activeDisposables.push(darkFilter, darkBrass, broodingCello, gothamTimpani, batSeq, celloLoop);
-
-      } else if (genre === 'dune-like') {
-        Tone.Transport.bpm.value = 88;
-        const desertVerb = new Tone.Reverb({ decay: 3.8, wet: 0.45 }).toDestination();
-        const desertDelay = new Tone.FeedbackDelay("4n.", 0.28).connect(desertVerb);
-
-        const mysticVoice = new Tone.MonoSynth({
-          oscillator: { type: "sawtooth" },
-          portamento: 0.14,
-          filter: { type: "bandpass", frequency: 920, Q: 2.4 },
-          envelope: { attack: 0.22, decay: 0.4, sustain: 0.8, release: 1.4 },
-          volume: -10
-        }).connect(desertDelay);
-
-        const throatDrone = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "fatsawtooth", count: 3, spread: 16 },
-          filter: { type: "lowpass", frequency: 320 },
-          envelope: { attack: 0.5, decay: 0.6, sustain: 0.9, release: 1.8 },
-          volume: -13
-        }).connect(desertVerb);
-
-        const frameDrum = new Tone.MembraneSynth({
-          pitchDecay: 0.08,
-          octaves: 2.8,
-          envelope: { attack: 0.006, decay: 0.38, sustain: 0, release: 0.3 },
-          volume: -9
-        }).connect(desertVerb);
-
-        const sandShaker = new Tone.NoiseSynth({
-          noise: { type: "pink" },
-          envelope: { attack: 0.01, decay: 0.09, sustain: 0 },
-          volume: -21
-        }).connect(desertVerb);
-
-        const duneMelody = [
-          { n: "A4", d: "2n" }, { n: "Bb4", d: "4n" }, { n: "D5", d: "4n" },
-          { n: "C5", d: "4n" }, { n: "Bb4", d: "4n" }, { n: "A4", d: "2n" },
-          { n: "G4", d: "4n" }, { n: "F#4", d: "4n" }, { n: "Eb4", d: "4n" }, { n: "F#4", d: "4n" },
-          { n: "D4", d: "1m" }, null, null, null
-        ];
-
-        const duneSeq = new Tone.Sequence((time, item) => {
-          if (item) safeAttackRelease(mysticVoice, item.n, item.d, time);
-        }, duneMelody, "4n").start(0);
-
-        let dStep = 0;
-        const arrakisLoop = new Tone.Loop((time) => {
-          if (dStep % 16 === 0) {
-            safeAttackRelease(throatDrone, ["D1", "A1", "D2"], "2m", time);
-          }
-          if (dStep % 8 === 0 || dStep % 8 === 3 || dStep % 8 === 6) {
-            safeAttackRelease(frameDrum, "D1", "8n", time);
-          }
-          if (dStep % 2 === 1) {
-            safeAttackRelease(sandShaker, "16n", time);
-          }
-          dStep++;
-        }, "8n").start(0);
-
-        activeDisposables.push(desertVerb, desertDelay, mysticVoice, throatDrone, frameDrum, sandShaker, duneSeq, arrakisLoop);
-
-      } else if (genre === 'pirates-like') {
-        Tone.Transport.bpm.value = 138;
-        const pirateBrass = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "fatsawtooth", count: 3, spread: 18 },
-          envelope: { attack: 0.03, decay: 0.2, sustain: 0.6, release: 0.45 },
-          volume: -12
-        }).connect(hall);
-
-        const gallopStrings = new Tone.Synth({
-          oscillator: { type: "sawtooth" },
-          envelope: { attack: 0.008, decay: 0.11, sustain: 0.05, release: 0.15 },
-          volume: -15
-        }).connect(delay);
-
-        const pirateBass = new Tone.MonoSynth({
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.015, decay: 0.2, sustain: 0.6, release: 0.3 },
-          volume: -11
-        }).connect(hall);
-
-        const cannonDrum = new Tone.MembraneSynth({
-          pitchDecay: 0.05,
-          octaves: 2.8,
-          envelope: { attack: 0.004, decay: 0.25, sustain: 0, release: 0.2 },
-          volume: -9
-        }).connect(hall);
-
-        const pirateMelody = [
-          "A3", "C4", "D4", null, "D4", null,
-          "D4", "E4", "F4", null, "F4", null,
-          "F4", "G4", "E4", null, "E4", null,
-          "D4", "C4", "C4", "D4", null, null,
-
-          "A3", "C4", "D4", null, "D4", null,
-          "D4", "F4", "G4", null, "G4", null,
-          "G4", "A4", "Bb4", null, "Bb4", null,
-          "A4", "G4", "A4", "D4", null, null
-        ];
-
-        const pirateSeq = new Tone.Sequence((time, note) => {
-          if (note) {
-            const octaveUp = Tone.Frequency(note).transpose(12).toNote();
-            safeAttackRelease(pirateBrass, [note, octaveUp], "8n", time);
-          }
-        }, pirateMelody, "8n").start(0);
-
-        const gallopChords = ["D3", "D3", "Bb2", "Bb2", "F3", "F3", "C3", "D3"];
-        const gallopBass = ["D2", "D2", "Bb1", "Bb1", "F2", "F2", "C2", "D2"];
-        let pStep = 0;
-
-        const pirateRhythmLoop = new Tone.Loop((time) => {
-          const barIdx = Math.floor(pStep / 6) % gallopChords.length;
-          const pos = pStep % 6;
-
-          safeAttackRelease(gallopStrings, gallopChords[barIdx], "16n", time);
-
-          if (pos === 0 || pos === 3) {
-            safeAttackRelease(pirateBass, gallopBass[barIdx], "8n", time);
-            safeAttackRelease(cannonDrum, pos === 0 ? "D1" : "A1", "8n", time);
-          }
-          pStep++;
-        }, "8n").start(0);
-
-        activeDisposables.push(pirateBrass, gallopStrings, pirateBass, cannonDrum, pirateSeq, pirateRhythmLoop);
-
-      } else if (genre === 'pop-rock') {
-        Tone.Transport.bpm.value = 124;
-        const chorus = new Tone.Chorus(3, 2.5, 0.4).start().connect(hall);
-        const cleanGuitar = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.015, decay: 0.25, sustain: 0.35, release: 0.45 },
-          volume: -12
-        }).connect(chorus);
-
-        const bass = new Tone.MonoSynth({
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.02, decay: 0.2, sustain: 0.65, release: 0.3 },
-          volume: -12
-        }).connect(hall);
-
-        const kick = new Tone.MembraneSynth({ volume: -10 }).connect(hall);
-        const snare = new Tone.NoiseSynth({
-          noise: { type: "white" },
-          envelope: { attack: 0.004, decay: 0.14, sustain: 0 },
-          volume: -17
-        }).connect(hall);
-
-        const popChords = [
-          ["G3", "B3", "D4", "G4"],
-          ["D3", "F#3", "A3", "D4"],
-          ["E3", "G3", "B3", "E4"],
-          ["C3", "E3", "G3", "C4"]
-        ];
-        const popBass = ["G2", "D2", "E2", "C2"];
-        let step = 0;
-        const grooveLoop = new Tone.Loop((time) => {
-          const barIdx = Math.floor(step / 8) % popChords.length;
-          const chord = popChords[barIdx];
-          const root = popBass[barIdx];
-
-          if (step % 8 === 0 || step % 8 === 3 || step % 8 === 6) {
-            safeAttackRelease(cleanGuitar, chord, "8n", time);
-          }
-          if (step % 4 === 0 || step % 8 === 6) {
-            safeAttackRelease(bass, root, "8n", time);
-            safeAttackRelease(kick, "C1", "8n", time);
-          }
-          if (step % 4 === 2) {
-            safeAttackRelease(snare, "16n", time);
-          }
-          step++;
-        }, "8n").start(0);
-
-        activeDisposables.push(chorus, cleanGuitar, bass, kick, snare, grooveLoop);
-
-      } else if (genre === 'dangdut-koplo') {
-        Tone.Transport.bpm.value = 142;
-
-        const dut = new Tone.MembraneSynth({
-          pitchDecay: 0.08,
-          octaves: 3.5,
-          envelope: { attack: 0.005, decay: 0.28, sustain: 0, release: 0.25 },
-          volume: -8
-        }).connect(hall);
-
-        const tak = new Tone.MembraneSynth({
-          pitchDecay: 0.02,
-          octaves: 2,
-          envelope: { attack: 0.002, decay: 0.11, sustain: 0, release: 0.1 },
-          volume: -10
-        }).connect(hall);
-
-        const suling = new Tone.MonoSynth({
-          oscillator: { type: "sine" },
-          portamento: 0.06,
-          envelope: { attack: 0.04, decay: 0.2, sustain: 0.65, release: 0.4 },
-          volume: -13
-        }).connect(delay);
-
-        const bass = new Tone.MonoSynth({
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.01, decay: 0.18, sustain: 0.4, release: 0.2 },
-          volume: -11
-        }).connect(hall);
-
-        const koploPattern = ["dut", "tak", "dut", "tak", "tak", "dut", "tak", "dut"];
-        const bassProgression = ["A2", "A2", "F2", "G2"];
-        let kStep = 0;
-
-        const koploLoop = new Tone.Loop((time) => {
-          const hit = koploPattern[kStep % koploPattern.length];
-          const root = bassProgression[Math.floor(kStep / 8) % bassProgression.length];
-
-          if (hit === "dut") {
-            safeAttackRelease(dut, "G1", "8n", time);
-            safeAttackRelease(bass, root, "8n", time);
-          } else {
-            safeAttackRelease(tak, "D4", "16n", time);
-          }
-          kStep++;
-        }, "8n").start(0);
-
-        const sulingSeq = new Tone.Sequence((time, note) => {
-          if (note) safeAttackRelease(suling, note, "8n", time);
-        }, [
-          "E5", "F5", "E5", "C5", "B4", "C5", "E5", null,
-          "F5", "G#5", "A5", "G#5", "F5", "E5", "D5", "E5"
-        ], "4n").start(0);
-
-        activeDisposables.push(dut, tak, suling, bass, koploLoop, sulingSeq);
-
-      } else if (genre === 'japanese-flute-pop') {
-        Tone.Transport.bpm.value = 128;
-
-        const shinobue = new Tone.MonoSynth({
-          oscillator: { type: "sine" },
-          portamento: 0.05,
-          envelope: { attack: 0.035, decay: 0.18, sustain: 0.72, release: 0.45 },
-          volume: -12
-        }).connect(delay);
-
-        const koto = new Tone.PluckSynth({
-          attackNoise: 1.2,
-          dampening: 4200,
-          resonance: 0.92,
-          volume: -10
-        }).connect(hall);
-
-        const jBass = new Tone.MonoSynth({
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.015, decay: 0.2, sustain: 0.6, release: 0.3 },
-          volume: -12
-        }).connect(hall);
-
-        const kick = new Tone.MembraneSynth({ volume: -11 }).connect(hall);
-        const hat = new Tone.NoiseSynth({
-          noise: { type: "white" },
-          envelope: { attack: 0.002, decay: 0.06, sustain: 0 },
-          volume: -22
-        }).connect(hall);
-
-        const fluteSeq = new Tone.Sequence((time, item) => {
-          if (item) safeAttackRelease(shinobue, item.n, item.d, time);
-        }, [
-          { n: "A4", d: "4n" }, { n: "B4", d: "8n" }, { n: "C5", d: "8n" }, { n: "E5", d: "4n" }, { n: "F5", d: "4n" },
-          { n: "E5", d: "4n" }, { n: "C5", d: "4n" }, { n: "B4", d: "2n" },
-          { n: "C5", d: "4n" }, { n: "E5", d: "8n" }, { n: "F5", d: "8n" }, { n: "A5", d: "4n" }, { n: "G5", d: "4n" },
-          { n: "E5", d: "2n" }, { n: "C5", d: "2n" }
-        ], "4n").start(0);
-
-        const kotoArp = ["A3","C4","E4","A4","E4","C4","B3","E4", "F3","A3","C4","F4","G3","B3","D4","G4"];
-        const bassRoots = ["A2", "F2", "C2", "G2"];
-        let jStep = 0;
-
-        const jPopLoop = new Tone.Loop((time) => {
-          try {
-            const prevKoto = synthLastTimes.get(koto) || 0;
-            const kotoTime = Math.max(time, prevKoto + 0.002);
-            synthLastTimes.set(koto, kotoTime);
-            koto.triggerAttack(kotoArp[jStep % kotoArp.length], kotoTime);
-          } catch (e) {}
-          if (jStep % 4 === 0) {
-            safeAttackRelease(kick, "C1", "8n", time);
-            safeAttackRelease(jBass, bassRoots[Math.floor(jStep / 8) % bassRoots.length], "4n", time);
-          }
-          if (jStep % 2 === 1) safeAttackRelease(hat, "16n", time);
-          jStep++;
-        }, "8n").start(0);
-
-        activeDisposables.push(shinobue, koto, jBass, kick, hat, fluteSeq, jPopLoop);
-
-      } else if (genre === 'javanese-gamelan-fun') {
-        Tone.Transport.bpm.value = 118;
-
-        const saron = new Tone.MetalSynth({
-          frequency: 320,
-          envelope: { attack: 0.002, decay: 0.55, release: 0.35 },
-          harmonicity: 3.1,
-          modulationIndex: 12,
-          resonance: 2400,
-          octaves: 1.1,
-          volume: -17
-        }).connect(hall);
-
-        const bonang = new Tone.PolySynth(Tone.FMSynth, {
-          harmonicity: 2.5,
-          modulationIndex: 6,
-          envelope: { attack: 0.005, decay: 0.45, sustain: 0.05, release: 0.5 },
-          volume: -14
-        }).connect(delay);
-
-        const gong = new Tone.MembraneSynth({
-          pitchDecay: 0.14,
-          octaves: 2.2,
-          envelope: { attack: 0.02, decay: 1.4, sustain: 0.1, release: 1.2 },
-          volume: -9
-        }).connect(hall);
-
-        const kendang = new Tone.MembraneSynth({
-          pitchDecay: 0.03,
-          octaves: 2.4,
-          envelope: { attack: 0.004, decay: 0.14, sustain: 0, release: 0.12 },
-          volume: -12
-        }).connect(hall);
-
-        const balungan = ["C4", "D4", "E4", "G4", "A4", "G4", "E4", "D4", "E4", "G4", "A4", "C5", "A4", "G4", "E4", "C4"];
-        const bonangImbal = ["G5", "E5", "A5", "G5", "C6", "A5", "G5", "E5"];
-        let gStep = 0;
-
-        const gamelanLoop = new Tone.Loop((time) => {
-          if (gStep % 2 === 0) {
-            const bNote = balungan[(gStep / 2) % balungan.length];
-            safeAttackRelease(saron, "8n", time);
-            safeAttackRelease(bonang, bNote, "4n", time);
-          } else {
-            safeAttackRelease(bonang, bonangImbal[gStep % bonangImbal.length], "8n", time);
-          }
-
-          if (gStep % 4 === 1 || gStep % 8 === 6) {
-            safeAttackRelease(kendang, "A2", "16n", time);
-          }
-          if (gStep % 16 === 0) {
-            safeAttackRelease(gong, "C1", "1m", time);
-          }
-          gStep++;
-        }, "8n").start(0);
-
-        activeDisposables.push(saron, bonang, gong, kendang, gamelanLoop);
-
-      } else if (genre === 'interstellar-like-epic') {
-        Tone.Transport.bpm.value = 96;
-
-        const pipeOrgan = new Tone.PolySynth(Tone.Synth, {
-          oscillator: { type: "fatsawtooth", count: 3, spread: 14 },
-          envelope: { attack: 0.35, decay: 0.5, sustain: 0.85, release: 1.6 },
-          volume: -15
-        }).connect(hall);
-
-        const cosmicArp = new Tone.Synth({
-          oscillator: { type: "triangle" },
-          envelope: { attack: 0.015, decay: 0.22, sustain: 0.12, release: 0.45 },
-          volume: -13
-        }).connect(delay);
-
-        const subBass = new Tone.MonoSynth({
-          oscillator: { type: "sine" },
-          envelope: { attack: 0.25, decay: 0.4, sustain: 0.9, release: 1.5 },
-          volume: -10
-        }).connect(hall);
-
-        const timeTick = new Tone.MembraneSynth({
-          pitchDecay: 0.015,
-          octaves: 1.8,
-          envelope: { attack: 0.002, decay: 0.08, sustain: 0, release: 0.08 },
-          volume: -18
-        }).connect(hall);
-
-        const organChords = [
-          ["F2", "C3", "A3", "E4"],
-          ["G2", "D3", "B3", "E4"],
-          ["A2", "E3", "C4", "E4"],
-          ["G2", "D3", "B3", "G4"]
-        ];
-        const subRoots = ["F1", "G1", "A1", "G1"];
-        const arpPatterns = [
-          ["A4", "E5", "A4", "E5", "A4", "E5"],
-          ["B4", "E5", "B4", "E5", "B4", "E5"],
-          ["C5", "E5", "C5", "E5", "C5", "E5"],
-          ["D5", "E5", "D5", "E5", "B4", "E5"]
-        ];
-
-        let iStep = 0;
-        const cosmosLoop = new Tone.Loop((time) => {
-          const barIdx = Math.floor(iStep / 6) % organChords.length;
-          const posInBar = iStep % 6;
-
-          if (posInBar === 0) {
-            safeAttackRelease(pipeOrgan, organChords[barIdx], "1m", time);
-            safeAttackRelease(subBass, subRoots[barIdx], "1m", time);
-          }
-
-          safeAttackRelease(cosmicArp, arpPatterns[barIdx][posInBar], "8n", time);
-
-          if (posInBar % 2 === 0) {
-            safeAttackRelease(timeTick, "C2", "16n", time);
-          }
-          iStep++;
-        }, "8n").start(0);
-
-        activeDisposables.push(pipeOrgan, cosmicArp, subBass, timeTick, cosmosLoop);
-      }
-    }
+    let activeAudioNodes = [];
+    let activeTimers = [];
+
+    const ICON_PLAY = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>`;
+    const ICON_STOP = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>`;
 
     function updateBgmUI(playing) {
       if (playing) {
-        bgmToggleBtn.classList.remove('bg-amber-100/80', 'text-amber-900', 'hover:bg-amber-200/80', 'dark:bg-stone-800', 'dark:text-amber-300');
-        bgmToggleBtn.classList.add('bg-gradient-to-r', 'from-amber-500', 'to-orange-500', 'text-white', 'shadow-sm');
-        bgmIcon.classList.remove('text-amber-600', 'dark:text-amber-400');
-        bgmIcon.classList.add('text-white');
-        bgmIcon.innerHTML = PAUSE_SVG;
-        bgmLabel.textContent = 'Aktif';
-        bgmEqualizer.classList.remove('hidden');
-        bgmEqualizer.classList.add('inline-flex');
+        bgmToggleBtn.className = "inline-flex items-center justify-center gap-2 px-3.5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-bold transition-all cursor-pointer";
+        bgmIcon.className = "flex items-center justify-center text-white";
+        bgmIcon.innerHTML = ICON_STOP;
+        bgmLabel.textContent = "Hentikan";
+        bgmEqualizer.classList.remove("hidden");
+        bgmEqualizer.classList.add("inline-flex");
       } else {
-        bgmToggleBtn.classList.add('bg-amber-100/80', 'text-amber-900', 'hover:bg-amber-200/80', 'dark:bg-stone-800', 'dark:text-amber-300');
-        bgmToggleBtn.classList.remove('bg-gradient-to-r', 'from-amber-500', 'to-orange-500', 'text-white', 'shadow-sm');
-        bgmIcon.classList.add('text-amber-600', 'dark:text-amber-400');
-        bgmIcon.classList.remove('text-white');
-        bgmIcon.innerHTML = PLAY_SVG;
-        bgmLabel.textContent = 'Musik';
-        bgmEqualizer.classList.add('hidden');
-        bgmEqualizer.classList.remove('inline-flex');
+        bgmToggleBtn.className = "inline-flex items-center justify-center gap-2 px-3.5 py-2.5 hover:bg-amber-200/80 dark:hover:bg-stone-700 active:scale-95 text-sm font-semibold text-amber-900 dark:text-amber-300 transition-all cursor-pointer";
+        bgmIcon.className = "flex items-center justify-center text-amber-600 dark:text-amber-400";
+        bgmIcon.innerHTML = ICON_PLAY;
+        bgmLabel.textContent = "Musik";
+        bgmEqualizer.classList.add("hidden");
+        bgmEqualizer.classList.remove("inline-flex");
       }
     }
 
-    async function startSelectedMusic() {
-      if (!audioInitialized) {
-        await Tone.start();
-        audioInitialized = true;
+    function stopBgm() {
+      if (typeof Tone !== 'undefined') {
+        try {
+          Tone.Transport.stop();
+          Tone.Transport.cancel(0);
+        } catch (e) {}
       }
-      buildGenreArrangement(currentGenre);
-      Tone.Transport.start("+0.05");
+      activeTimers.forEach(t => clearInterval(t));
+      activeTimers = [];
+
+      activeAudioNodes.forEach(node => {
+        try {
+          if (typeof node.stop === 'function') node.stop();
+          if (typeof node.releaseAll === 'function') node.releaseAll();
+          if (typeof node.dispose === 'function') node.dispose();
+        } catch (e) {}
+      });
+      activeAudioNodes = [];
+      isBgmPlaying = false;
+      updateBgmUI(false);
+    }
+
+    function registerNode(node) {
+      activeAudioNodes.push(node);
+      return node;
+    }
+
+    async function startGenreBgm(genre) {
+      stopBgm();
+      if (typeof Tone === 'undefined') {
+        showToast('Mesin audio belum siap, coba muat ulang halaman.');
+        return;
+      }
+
+      await Tone.start();
+      const masterVol = registerNode(new Tone.Volume(-7).toDestination());
+      const reverb = registerNode(new Tone.Reverb({ decay: 2.8, wet: 0.28 }).connect(masterVol));
+
+      if (genre === 'epic-adventure') {
+        Tone.Transport.bpm.value = 128;
+        const brass = registerNode(new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sawtooth' },
+          envelope: { attack: 0.08, decay: 0.3, sustain: 0.5, release: 0.6 },
+          volume: -6
+        }).connect(reverb));
+        const timpani = registerNode(new Tone.MembraneSynth({ volume: -3 }).connect(masterVol));
+        const chords = [
+          ['C3', 'G3', 'C4', 'E4'],
+          ['A2', 'E3', 'A3', 'C4'],
+          ['F2', 'C3', 'F3', 'A3'],
+          ['G2', 'D3', 'G3', 'B3']
+        ];
+        let step = 0;
+        const loop = registerNode(new Tone.Loop((time) => {
+          if (step % 4 === 0) brass.triggerAttackRelease(chords[(step / 4) % chords.length], '2n', time);
+          if (step % 2 === 0) timpani.triggerAttackRelease('C2', '8n', time);
+          if (step % 4 === 3) timpani.triggerAttackRelease('G1', '16n', time);
+          step++;
+        }, '4n').start(0));
+      } else if (genre === 'fun-adventure') {
+        Tone.Transport.bpm.value = 136;
+        const marimba = registerNode(new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.01, decay: 0.22, sustain: 0.05, release: 0.25 },
+          volume: -4
+        }).connect(reverb));
+        const bass = registerNode(new Tone.Synth({ oscillator: { type: 'triangle' }, volume: -6 }).connect(masterVol));
+        const melody = ['C5', 'E5', 'G5', 'A5', 'G5', 'E5', 'D5', 'G5', 'C5', 'E5', 'G5', 'C6', 'B5', 'G5', 'E5', 'D5'];
+        const bassNotes = ['C3', 'G2', 'A2', 'E2', 'F2', 'C3', 'G2', 'B2'];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          marimba.triggerAttackRelease(melody[step % melody.length], '8n', time);
+          if (step % 2 === 0) bass.triggerAttackRelease(bassNotes[(step / 2) % bassNotes.length], '8n', time);
+          step++;
+        }, '8n').start(0));
+      } else if (genre === 'epic-fun') {
+        Tone.Transport.bpm.value = 142;
+        const lead = registerNode(new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.02, decay: 0.2, sustain: 0.3, release: 0.4 },
+          volume: -5
+        }).connect(reverb));
+        const kick = registerNode(new Tone.MembraneSynth({ volume: -4 }).connect(masterVol));
+        const riff = [['C4', 'G4'], ['E4', 'C5'], ['G4', 'D5'], ['A4', 'E5'], ['G4', 'D5'], ['E4', 'C5'], ['F4', 'C5'], ['G4', 'D5']];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          lead.triggerAttackRelease(riff[step % riff.length], '8n', time);
+          if (step % 2 === 0) kick.triggerAttackRelease('C1', '8n', time);
+          step++;
+        }, '8n').start(0));
+      } else if (genre === 'inception-like') {
+        Tone.Transport.bpm.value = 76;
+        const braam = registerNode(new Tone.PolySynth(Tone.FMSynth, {
+          harmonicity: 0.5,
+          modulationIndex: 8,
+          envelope: { attack: 0.25, decay: 1.2, sustain: 0.6, release: 1.2 },
+          volume: -3
+        }).connect(reverb));
+        const tick = registerNode(new Tone.MetalSynth({ envelope: { attack: 0.001, decay: 0.06, release: 0.02 }, volume: -16 }).connect(masterVol));
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          tick.triggerAttackRelease('32n', time);
+          if (step % 8 === 0) braam.triggerAttackRelease(['D1', 'D2', 'A2', 'F3'], '1m', time);
+          if (step % 8 === 4) braam.triggerAttackRelease(['Bb0', 'Bb1', 'F2', 'D3'], '1m', time);
+          step++;
+        }, '8n').start(0));
+      } else if (genre === 'batman-like') {
+        Tone.Transport.bpm.value = 112;
+        const ostinato = registerNode(new Tone.Synth({
+          oscillator: { type: 'sawtooth' },
+          envelope: { attack: 0.02, decay: 0.25, sustain: 0.2, release: 0.3 },
+          volume: -6
+        }).connect(reverb));
+        const sub = registerNode(new Tone.MembraneSynth({ volume: -2 }).connect(masterVol));
+        const notes = ['D2', 'D2', 'Eb2', 'D2', 'D2', 'F2', 'Eb2', 'D2'];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          ostinato.triggerAttackRelease(notes[step % notes.length], '8n', time);
+          if (step % 4 === 0) sub.triggerAttackRelease('D1', '4n', time);
+          step++;
+        }, '8n').start(0));
+      } else if (genre === 'dune-like') {
+        Tone.Transport.bpm.value = 84;
+        const duduk = registerNode(new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.35, decay: 0.6, sustain: 0.7, release: 1.1 },
+          volume: -5
+        }).connect(reverb));
+        const drone = registerNode(new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.8, decay: 1.0, sustain: 0.8, release: 1.5 },
+          volume: -10
+        }).connect(reverb));
+        const phrase = ['D4', 'Eb4', 'F#4', 'G4', 'A4', 'Bb4', 'A4', 'F#4'];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          if (step % 4 === 0) drone.triggerAttackRelease(['D2', 'A2'], '2m', time);
+          duduk.triggerAttackRelease(phrase[step % phrase.length], '2n', time);
+          step++;
+        }, '2n').start(0));
+      } else if (genre === 'pirates-like') {
+        Tone.Transport.bpm.value = 148;
+        const strings = registerNode(new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sawtooth' },
+          envelope: { attack: 0.02, decay: 0.18, sustain: 0.25, release: 0.3 },
+          volume: -6
+        }).connect(reverb));
+        const drum = registerNode(new Tone.MembraneSynth({ volume: -4 }).connect(masterVol));
+        const motif = ['D4', 'F4', 'G4', 'G4', 'G4', 'A4', 'Bb4', 'Bb4', 'Bb4', 'C5', 'A4', 'A4', 'G4', 'F4', 'G4', null];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          const n = motif[step % motif.length];
+          if (n) strings.triggerAttackRelease(n, '8n', time);
+          if (step % 3 === 0) drum.triggerAttackRelease('D2', '8n', time);
+          step++;
+        }, '8n').start(0));
+      } else if (genre === 'pop-rock') {
+        Tone.Transport.bpm.value = 124;
+        const guitar = registerNode(new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'square' },
+          envelope: { attack: 0.01, decay: 0.22, sustain: 0.2, release: 0.25 },
+          volume: -10
+        }).connect(reverb));
+        const kick = registerNode(new Tone.MembraneSynth({ volume: -3 }).connect(masterVol));
+        const snare = registerNode(new Tone.NoiseSynth({ envelope: { attack: 0.005, decay: 0.14, sustain: 0 }, volume: -9 }).connect(masterVol));
+        const prog = [['E3', 'B3', 'E4'], ['C3', 'G3', 'C4'], ['G3', 'D4', 'G4'], ['D3', 'A3', 'D4']];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          guitar.triggerAttackRelease(prog[Math.floor(step / 4) % prog.length], '8n', time);
+          if (step % 2 === 0) kick.triggerAttackRelease('C1', '8n', time);
+          else snare.triggerAttackRelease('16n', time);
+          step++;
+        }, '8n').start(0));
+      } else if (genre === 'dangdut-koplo') {
+        Tone.Transport.bpm.value = 138;
+        const kendangDut = registerNode(new Tone.MembraneSynth({ pitchDecay: 0.08, octaves: 4, volume: -1 }).connect(masterVol));
+        const kendangTak = registerNode(new Tone.NoiseSynth({ envelope: { attack: 0.002, decay: 0.07, sustain: 0 }, volume: -6 }).connect(masterVol));
+        const suling = registerNode(new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.04, decay: 0.2, sustain: 0.4, release: 0.3 }, volume: -6 }).connect(reverb));
+        const mel = ['A4', 'B4', 'C5', 'E5', 'D5', 'C5', 'B4', 'A4'];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          // Pola khas kendang koplo: tak - dut - tak - dut-dut
+          const pat = step % 8;
+          if (pat === 0 || pat === 3 || pat === 6) kendangTak.triggerAttackRelease('16n', time);
+          if (pat === 2 || pat === 4 || pat === 7) kendangDut.triggerAttackRelease('G1', '8n', time);
+          if (step % 2 === 0) suling.triggerAttackRelease(mel[(step / 2) % mel.length], '8n', time);
+          step++;
+        }, '16n').start(0));
+      } else if (genre === 'japanese-flute-pop') {
+        Tone.Transport.bpm.value = 116;
+        const shakuhachi = registerNode(new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.09, decay: 0.3, sustain: 0.5, release: 0.6 },
+          volume: -4
+        }).connect(reverb));
+        const koto = registerNode(new Tone.PluckSynth({ resonance: 0.92, volume: -6 }).connect(reverb));
+        // Skala Yo Jepang (D, E, G, A, B)
+        const yoScale = ['D5', 'E5', 'G5', 'A5', 'B5', 'A5', 'G5', 'E5'];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          koto.triggerAttack(yoScale[(step * 2) % yoScale.length], time);
+          if (step % 2 === 0) shakuhachi.triggerAttackRelease(yoScale[(step / 2) % yoScale.length], '4n', time);
+          step++;
+        }, '8n').start(0));
+      } else if (genre === 'javanese-gamelan-fun') {
+        Tone.Transport.bpm.value = 122;
+        const bonang = registerNode(new Tone.PolySynth(Tone.FMSynth, {
+          harmonicity: 2.4,
+          modulationIndex: 4,
+          envelope: { attack: 0.005, decay: 0.7, sustain: 0.02, release: 0.8 },
+          volume: -6
+        }).connect(reverb));
+        const gong = registerNode(new Tone.MembraneSynth({ pitchDecay: 0.15, octaves: 2.5, volume: -2 }).connect(reverb));
+        // Laras Slendro (C, D, E, G, A)
+        const slendro = ['C5', 'D5', 'E5', 'G5', 'A5', 'G5', 'E5', 'D5'];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          bonang.triggerAttackRelease(slendro[step % slendro.length], '4n', time);
+          if (step % 8 === 7) gong.triggerAttackRelease('C1', '1n', time);
+          step++;
+        }, '8n').start(0));
+      } else if (genre === 'interstellar-like-epic') {
+        Tone.Transport.bpm.value = 92;
+        const organ = registerNode(new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sawtooth' },
+          envelope: { attack: 0.4, decay: 0.8, sustain: 0.7, release: 1.4 },
+          volume: -8
+        }).connect(reverb));
+        const piano = registerNode(new Tone.Synth({
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.01, decay: 0.45, sustain: 0.1, release: 0.6 },
+          volume: -5
+        }).connect(reverb));
+        const arp = ['A4', 'E5', 'A4', 'E5', 'B4', 'E5', 'B4', 'E5', 'C5', 'E5', 'C5', 'E5', 'D5', 'E5', 'D5', 'E5'];
+        let step = 0;
+        registerNode(new Tone.Loop((time) => {
+          piano.triggerAttackRelease(arp[step % arp.length], '8n', time);
+          if (step % 8 === 0) organ.triggerAttackRelease(['F2', 'C3', 'A3'], '1m', time);
+          if (step % 8 === 4) organ.triggerAttackRelease(['G2', 'D3', 'B3'], '1m', time);
+          step++;
+        }, '8n').start(0));
+      }
+
+      Tone.Transport.start();
       isBgmPlaying = true;
       updateBgmUI(true);
     }
 
-    bgmToggleBtn.addEventListener('click', async () => {
-      try {
-        if (!isBgmPlaying) {
-          await startSelectedMusic();
-          const genreName = bgmGenreSelect.options[bgmGenreSelect.selectedIndex].text;
-          showToast(`Musik "${genreName}" diputar`);
-        } else {
-          Tone.Transport.pause();
-          isBgmPlaying = false;
-          updateBgmUI(false);
-        }
-      } catch (err) {
-        showToast('Audio tidak dapat diputar di browser ini.');
-      }
-    });
-
-    bgmGenreSelect.addEventListener('change', async (e) => {
-      currentGenre = e.target.value;
-      const genreName = bgmGenreSelect.options[bgmGenreSelect.selectedIndex].text;
+    bgmToggleBtn.addEventListener('click', () => {
       if (isBgmPlaying) {
-        await startSelectedMusic();
-        showToast(`Beralih ke: ${genreName}`);
+        stopBgm();
       } else {
-        showToast(`Genre dipilih: ${genreName} (klik Musik untuk memutar)`);
+        startGenreBgm(bgmGenreSelect.value);
       }
     });
 
-    // Inisialisasi awal saat halaman dimuat
-    setAssistantCharacter('bot', false);
+    bgmGenreSelect.addEventListener('change', () => {
+      if (isBgmPlaying) {
+        startGenreBgm(bgmGenreSelect.value);
+      }
+    });
+
+    // ============================================================================
+    // INISIALISASI AWAL HALAMAN
+    // ============================================================================
     updateStats();
     renderCards();
+    setAssistantCharacter('bot');
   </script>
 </body>
 </html>
