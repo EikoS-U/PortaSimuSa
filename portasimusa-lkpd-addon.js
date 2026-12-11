@@ -360,7 +360,7 @@
     btn.className = glosariumBtn.className
       .replace(/bg-rose-\S+|bg-red-\S+|bg-pink-\S+|text-rose-\S+|text-red-\S+|border-rose-\S+|border-red-\S+/g, "")
       .trim() + " bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all";
-    btn.innerHTML = `<span aria-hidden="true">📄</span> <span>Lembar Kerja</span>`;
+    btn.innerHTML = `<span aria-hidden="true">📄</span> <span> Contoh Lembar Kerja</span>`;
     btn.title = "Generator Lembar Kerja Murid / Mahasiswa (SMP, SMA, Perguruan Tinggi)";
 
     btn.addEventListener("click", () => openLkpdModal());
