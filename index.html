@@ -452,15 +452,15 @@
       </div>
 
       <!-- Baris Kedua Bilah Kontrol: Pengalih Mode Tampilan + Mode Presentasi + Mini-Game + Glosarium -->
-      <div class="pt-3 border-t border-amber-200/60 dark:border-stone-700/70 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex items-center p-1 rounded-xl bg-amber-100/70 dark:bg-stone-800 border border-amber-200/80 dark:border-stone-700" role="group" aria-label="Mode Tampilan">
+      <div class="pt-2.5 border-t border-amber-200/60 dark:border-stone-700/70 flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex flex-wrap lg:flex-nowrap items-center gap-1">
+          <div class="inline-flex items-center p-0.5 rounded-lg bg-amber-100/70 dark:bg-stone-800 border border-amber-200/80 dark:border-stone-700" role="group" aria-label="Mode Tampilan">
             <button
               id="viewGridBtn"
               type="button"
-              class="view-mode-btn active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-stone-700 text-stone-900 dark:text-amber-200 shadow-xs transition cursor-pointer"
+              class="view-mode-btn active inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-stone-700 text-stone-900 dark:text-amber-200 shadow-xs transition cursor-pointer whitespace-nowrap"
             >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="3" width="7" height="7" rx="1"></rect>
                 <rect x="14" y="3" width="7" height="7" rx="1"></rect>
                 <rect x="14" y="14" width="7" height="7" rx="1"></rect>
@@ -471,9 +471,9 @@
             <button
               id="viewPathBtn"
               type="button"
-              class="view-mode-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 transition cursor-pointer"
+              class="view-mode-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 transition cursor-pointer whitespace-nowrap"
             >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <circle cx="6" cy="6" r="3"></circle>
                 <circle cx="18" cy="18" r="3"></circle>
                 <path d="M8.5 7.5L15.5 16.5"></path>
@@ -483,7 +483,7 @@
             <button
               id="viewAdventureBtn"
               type="button"
-              class="view-mode-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 transition cursor-pointer"
+              class="view-mode-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 transition cursor-pointer whitespace-nowrap"
             >
               <span>🗺️</span>
               <span>Peta Petualangan</span>
@@ -495,7 +495,7 @@
             id="themeToggleBtn"
             type="button"
             title="Ganti Mode Siang / Mode Presentasi Gelap Hangat"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 dark:bg-stone-800 dark:hover:bg-stone-700 border border-amber-300/80 dark:border-stone-700 text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-200 transition cursor-pointer shadow-xs"
+            class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-amber-100/80 hover:bg-amber-200/80 dark:bg-stone-800 dark:hover:bg-stone-700 border border-amber-300/80 dark:border-stone-700 text-[11px] font-bold text-amber-950 dark:text-amber-200 transition cursor-pointer shadow-xs whitespace-nowrap"
           >
             <span id="themeIcon">🌙</span>
             <span id="themeLabel">Mode Presentasi</span>
@@ -506,7 +506,7 @@
             id="openMatcherBtn"
             type="button"
             title="Permainan cepat 1 menit mencocokkan fenomena dengan konsep"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800 text-xs sm:text-sm font-bold text-indigo-800 dark:text-indigo-200 transition cursor-pointer shadow-xs"
+            class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold text-indigo-800 dark:text-indigo-200 transition cursor-pointer shadow-xs whitespace-nowrap"
           >
             <span>🎮</span>
             <span>Hubungkan Konsep</span>
@@ -517,7 +517,7 @@
             id="openGlossaryBtn"
             type="button"
             title="Buka Glosarium Istilah Sains"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/70 dark:hover:bg-rose-900/70 border border-rose-200 dark:border-rose-800 text-xs sm:text-sm font-bold text-rose-800 dark:text-rose-200 transition cursor-pointer shadow-xs"
+            class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/70 dark:hover:bg-rose-900/70 border border-rose-200 dark:border-rose-800 text-[11px] font-bold text-rose-800 dark:text-rose-200 transition cursor-pointer shadow-xs whitespace-nowrap"
           >
             <span>📖</span>
             <span>Glosarium</span>
@@ -2052,10 +2052,10 @@
       currentViewMode = mode;
       const allViewBtns = [viewGridBtn, viewPathBtn, viewAdventureBtn];
       allViewBtns.forEach(btn => {
-        btn.className = 'view-mode-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 transition cursor-pointer';
+        btn.className = 'view-mode-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 transition cursor-pointer whitespace-nowrap';
       });
       const activeBtn = mode === 'adventure' ? viewAdventureBtn : mode === 'path' ? viewPathBtn : viewGridBtn;
-      activeBtn.className = 'view-mode-btn active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-stone-700 text-stone-900 dark:text-amber-200 shadow-xs transition cursor-pointer';
+      activeBtn.className = 'view-mode-btn active inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold bg-white dark:bg-stone-700 text-stone-900 dark:text-amber-200 shadow-xs transition cursor-pointer whitespace-nowrap';
       renderCards();
     }
 
@@ -3482,6 +3482,10 @@
     // ============================================================================
     // INISIALISASI AWAL HALAMAN
     // ============================================================================
+    function renderGrid() {
+      return renderCards();
+    }
+
     updateStats();
     renderCards();
     setAssistantCharacter('bot');
