@@ -343,7 +343,7 @@
     document.head.appendChild(style);
   }
 
-  // 5. Inject Tombol "📄 Lembar Kerja" Tepat di Samping Tombol Glosarium
+  // 5. Inject Tombol "📄 ContohLembar Kerja" Tepat di Samping Tombol Glosarium
   function injectToolbarButton() {
     if (document.getElementById("btn-open-lkpd-generator")) return;
 
@@ -598,8 +598,8 @@
     const ped = PEDAGOGY_CONFIG[state.pedagogi];
 
     const jenjangLabels = {
-      smp: { title: "SMP / MTs (Fase D • IPA Terpadu)", doc: "LEMBAR KERJA MURID (LKPM)", mapel: "Ilmu Pengetahuan Alam (IPA)", idField: "Kelas / Kelompok" },
-      sma: { title: "SMA / MA / SMK (Fase E–F)", doc: "LEMBAR KERJA MURID (LKPM)", mapel: mod.kategori, idField: "Kelas / Kelompok" },
+      smp: { title: "SMP / MTs (Fase D • IPA Terpadu)", doc: "LEMBAR KERJA MURID (LKM)", mapel: "Ilmu Pengetahuan Alam (IPA)", idField: "Kelas / Kelompok" },
+      sma: { title: "SMA / MA / SMK (Fase E–F)", doc: "LEMBAR KERJA MURID (LKM)", mapel: mod.kategori, idField: "Kelas / Kelompok" },
       pt: { title: "Perguruan Tinggi (S1 Sains / Kependidikan)", doc: "LEMBAR KERJA MAHASISWA (LKM)", mapel: `${mod.kategori} Dasar / Lanjut`, idField: "NIM / Kelompok" }
     };
     const jMeta = jenjangLabels[state.jenjang];
