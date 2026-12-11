@@ -644,7 +644,7 @@
     const tokohBlockHtml = state.extraBlocks.tokohKonteks
       ? `
       <div class="mt-3 border border-amber-300 bg-amber-50/60 rounded-lg px-3 py-2 text-[11px] text-stone-800">
-        <strong>🧑‍🔬 Konteks Sejarah Sains:</strong> Kajian pada modul ini berkaitan dengan kontribusi ilmiah <strong>${mod.tokoh || "para ilmuwan sains"}</strong>. Amati bagaimana konsep tersebut divisualisasikan secara interaktif di layar simulasi.
+        <strong>🧑‍🔬 Konteks Sejarah Sains:</strong> Kajian pada modul ini berkaitan dengan kontribusi ilmiah <strong>${mod.tokoh?.nama || mod.tokoh || "para ilmuwan sains"}</strong>. Amati bagaimana konsep tersebut divisualisasikan secara interaktif di layar simulasi.
       </div>`
       : "";
 
