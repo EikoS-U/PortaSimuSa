@@ -611,7 +611,7 @@
     const { mod, simUrl, profile, ped, jMeta } = getActiveData();
     const preview = document.getElementById("lkpd-a4-preview");
 
-    const instansiText = state.instansi || "PORTASIMUSA — PORTAL SIMULASI INTERAKTIF SAINS";
+    const instansiText = state.instansi || "PORTASIMUSA — PORTAL SIMULASI SAINS";
     const mapelText = state.mapel || jMeta.mapel;
     const pengampuText = state.pengampu || "........................................";
     const namaTokohText = formatTokoh(mod.tokoh, true);
@@ -841,7 +841,7 @@
       const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType } = docxLib;
       const { mod, simUrl, profile, ped, jMeta } = getActiveData();
 
-      const instansiText = state.instansi || "PORTASIMUSA — PORTAL SIMULASI INTERAKTIF SAINS";
+      const instansiText = state.instansi || "PORTASIMUSA — PORTAL SIMULASI SAINS";
       const mapelText = state.mapel || jMeta.mapel;
       const pengampuText = state.pengampu || "........................................";
       const namaTokohText = formatTokoh(mod.tokoh, true);
