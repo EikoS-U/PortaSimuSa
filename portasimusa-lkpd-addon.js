@@ -1,12 +1,25 @@
 /**
  * PortaSimuSa — Add-on Generator Lembar Kerja (LKPD / LKM) Mandiri
  * Cara pasang tanpa mengubah kode/tampilan lama:
- * Cukup tambahkan <script src="portasimusa-lkpd-addon.js"></script> tepat sebelum </body> di index.html Anda.
+ * Cukup tambahkan <script src="portasimusa-lkpd-addon.js?v=2"></script> tepat sebelum </body> di index.html Anda.
  */
 (function () {
   "use strict";
 
-  // 1. Profil Spesifik per Topik (mengaya data otomatis dari DATA_SIMULASI)
+  // Helper aman untuk mengekstrak nama & tahun tokoh (mencegah [object Object])
+  function formatTokoh(tokoh, includeYear = true) {
+    if (!tokoh) return "para ilmuwan sains";
+    if (typeof tokoh === "string") return tokoh;
+    if (typeof tokoh === "object") {
+      const nama = tokoh.nama || tokoh.name || "";
+      const tahun = tokoh.tahun || tokoh.year || "";
+      if (nama && tahun && includeYear) return `${nama} (${tahun})`;
+      if (nama) return nama;
+    }
+    return "para ilmuwan sains";
+  }
+
+  // 1. Profil Spesifik per Topik (memperkaya data otomatis dari DATA_SIMULASI)
   const SPECIFIC_PROFILES = {
     "Fotosintesis & Reproduksi Tumbuhan": {
       smp: {
@@ -164,7 +177,7 @@
     }
   };
 
-  // 2. Helper untuk membangun profil otomatis bagi seluruh 34 modul dari DATA_SIMULASI
+  // 2. Helper untuk membangun profil otomatis bagi seluruh modul dari DATA_SIMULASI
   function getModuleProfile(mod, jenjang) {
     if (SPECIFIC_PROFILES[mod.judul] && SPECIFIC_PROFILES[mod.judul][jenjang]) {
       return SPECIFIC_PROFILES[mod.judul][jenjang];
@@ -252,7 +265,7 @@
     };
   }
 
-  // 3. Konfigurasi Pendekatan Pedagogis (termasuk Petunjuk Eksplisit Inkuiri Terbimbing)
+  // 3. Konfigurasi Pendekatan Pedagogis
   const PEDAGOGY_CONFIG = {
     poe: {
       name: "POE (Predict – Observe – Explain)",
@@ -344,11 +357,9 @@
     const btn = document.createElement("button");
     btn.id = "btn-open-lkpd-generator";
     btn.type = "button";
-    // Mewarisi bentuk pill & proporsi tombol Glosarium tanpa mengubah tombol lama
     btn.className = glosariumBtn.className
       .replace(/bg-rose-\S+|bg-red-\S+|bg-pink-\S+|text-rose-\S+|text-red-\S+|border-rose-\S+|border-red-\S+/g, "")
       .trim() + " bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all";
-    btn.style.marginLeft = "0.5rem";
     btn.innerHTML = `<span aria-hidden="true">📄</span> <span>Lembar Kerja</span>`;
     btn.title = "Generator Lembar Kerja Peserta Didik / Mahasiswa (SMP, SMA, Perguruan Tinggi)";
 
@@ -446,7 +457,7 @@
               </select>
             </div>
 
-            <!-- Kotak Petunjuk Eksplisit Inkuiri Terbimbing (Muncul Otomatis saat Inkuiri dipilih) -->
+            <!-- Kotak Petunjuk Eksplisit Inkuiri Terbimbing -->
             <div id="lkpd-inkuiri-callout" class="rounded-xl border-2 border-indigo-400 bg-indigo-50 p-3 text-xs text-indigo-950 space-y-1.5">
               <div class="font-extrabold flex items-center gap-1.5 text-indigo-900">
                 <span>🧭</span> <span>Mode Inkuiri Terbimbing Aktif</span>
@@ -499,13 +510,11 @@
     `;
     document.body.appendChild(modal);
 
-    // Print container terpisah agar cetak A4 bersih 100%
     const printRoot = document.createElement("div");
     printRoot.id = "lkpd-print-root";
     printRoot.className = "hidden";
     document.body.appendChild(printRoot);
 
-    // Event bindings
     document.getElementById("lkpd-btn-close").addEventListener("click", closeLkpdModal);
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeLkpdModal();
@@ -524,7 +533,6 @@
       state.extraBlocks.grafikModel = document.getElementById("lkpd-chk-grafik").checked;
       state.extraBlocks.refleksiMetakognitif = document.getElementById("lkpd-chk-refleksi").checked;
 
-      // Default aktifkan grafik untuk SMA/PT bila baru diganti
       document.getElementById("lkpd-inkuiri-callout").style.display =
         state.pedagogi === "inkuiri" ? "block" : "none";
 
@@ -560,7 +568,6 @@
       state.selectedIndex = moduleIndex;
       document.getElementById("lkpd-select-modul").value = String(moduleIndex);
     } else if (typeof DATA_SIMULASI !== "undefined") {
-      // Default ke Fotosintesis jika ada, atau index 0
       const fotoIdx = DATA_SIMULASI.findIndex((m) => m.judul.toLowerCase().includes("fotosintesis"));
       if (fotoIdx >= 0 && state.selectedIndex === 0) {
         state.selectedIndex = fotoIdx;
@@ -582,7 +589,7 @@
       judul: "Simulasi Sains PortaSimuSa",
       kategori: "Fisika",
       misi: "Amati perubahan fenomena ketika parameter simulasi diubah.",
-      tokoh: "Ilmuwan Sains",
+      tokoh: "para ilmuwan sains",
       bridgeJudul: "Konsep Terkait",
       links: [{ url: "https://eikos-u.github.io/" }]
     };
@@ -607,6 +614,7 @@
     const instansiText = state.instansi || "PORTASIMUSA — PORTAL SIMULASI INTERAKTIF SAINS";
     const mapelText = state.mapel || jMeta.mapel;
     const pengampuText = state.pengampu || "........................................";
+    const namaTokohText = formatTokoh(mod.tokoh, true);
 
     // Blok Petunjuk Eksplisit Inkuiri Terbimbing
     const explicitInkuiriHtml = ped.explicitGuide
@@ -640,11 +648,11 @@
       </div>`
       : "";
 
-    // Blok Fleksibel 2: Konteks Tokoh Sains
+    // Blok Fleksibel 2: Konteks Tokoh Sains (Sudah bebas [object Object])
     const tokohBlockHtml = state.extraBlocks.tokohKonteks
       ? `
       <div class="mt-3 border border-amber-300 bg-amber-50/60 rounded-lg px-3 py-2 text-[11px] text-stone-800">
-        <strong>🧑‍🔬 Konteks Sejarah Sains:</strong> Kajian pada modul ini berkaitan dengan kontribusi ilmiah <strong>${mod.tokoh?.nama || mod.tokoh || "para ilmuwan sains"}</strong>. Amati bagaimana konsep tersebut divisualisasikan secara interaktif di layar simulasi.
+        <strong>🧑‍🔬 Konteks Sejarah Sains:</strong> Kajian pada modul ini berkaitan dengan kontribusi ilmiah <strong>${namaTokohText}</strong>. Amati bagaimana konsep tersebut divisualisasikan secara interaktif di layar simulasi.
       </div>`
       : "";
 
@@ -801,7 +809,6 @@
       </div>
     `;
 
-    // Render QR Code jika pustaka QRCode tersedia di halaman utama
     const qrBox = document.getElementById("lkpd-qr-box");
     if (qrBox && typeof QRCode !== "undefined") {
       qrBox.innerHTML = "";
@@ -837,6 +844,7 @@
       const instansiText = state.instansi || "PORTASIMUSA — PORTAL SIMULASI INTERAKTIF SAINS";
       const mapelText = state.mapel || jMeta.mapel;
       const pengampuText = state.pengampu || "........................................";
+      const namaTokohText = formatTokoh(mod.tokoh, true);
 
       const heading = (txt, fill) =>
         new Paragraph({
@@ -899,7 +907,7 @@
         children.push(
           new Paragraph({
             spacing: { before: 60, after: 80 },
-            children: [new TextRun({ text: `Konteks Sejarah Sains: Tokoh ilmiah terkait topik ini adalah ${mod.tokoh}.`, italics: true, size: 19, font: "Segoe UI" })]
+            children: [new TextRun({ text: `Konteks Sejarah Sains: Tokoh ilmiah terkait topik ini adalah ${namaTokohText}.`, italics: true, size: 19, font: "Segoe UI" })]
           })
         );
       }
