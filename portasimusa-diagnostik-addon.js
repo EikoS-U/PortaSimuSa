@@ -7786,7 +7786,6 @@
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold text-indigo-800 dark:text-indigo-200 transition cursor-pointer shadow-xs whitespace-nowrap";
       btn.innerHTML = `🧪 Tes Diagnostik`;
       btn.title = `Buka Tes Diagnostik Two-Tier: ${matched.modul}`;
       btn.addEventListener("click", (e) => {
