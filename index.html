@@ -3564,32 +3564,5 @@
 
   <!-- Add-On Instrumen Diagnostik Two-Tier (38 Modul, 228 Butir) -->
   <script src="portasimusa-diagnostik-addon.js"></script>
-  <script>
-  (function () {
-    const diagBtnClass =
-      "inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/70 dark:hover:bg-teal-900/70 border border-teal-200 dark:border-teal-800 text-[11px] font-bold text-teal-800 dark:text-teal-200 transition cursor-pointer shadow-xs whitespace-nowrap";
-
-    function sesuaikanTombolDiagnostik() {
-      document.querySelectorAll("button").forEach((btn) => {
-        if (
-          btn.textContent &&
-          btn.textContent.includes("Tes Diagnostik") &&
-          btn.className !== diagBtnClass
-        ) {
-          btn.className = diagBtnClass;
-        }
-      });
-    }
-
-    sesuaikanTombolDiagnostik();
-    window.addEventListener("DOMContentLoaded", sesuaikanTombolDiagnostik);
-    new MutationObserver(sesuaikanTombolDiagnostik).observe(document.body, {
-      childList: true,
-      subtree: true,
-    });
-  })();
-</script>
-</body>
-</html>
 </body>
 </html>
