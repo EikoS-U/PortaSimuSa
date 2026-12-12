@@ -2,12 +2,12 @@
  * PortaSimuSa — Add-on Diagnostik Miskonsepsi Cepat (Two-Tier Concept Check) v2
  * Fitur:
  * - Diferensiasi Jenjang: SMP / MTs vs SMA / Perguruan Tinggi
- * - 3 Paket Pertanyaan Diagnostik per Modul & Jenjang (Paket 1, Paket 2, Paket 3)
+ * - 3 Paket Pertanyaan Diagnostik per Modul & Jenjang (masing-masing 3 Butir Soal)
  * - Pewaktu Hitung Mundur 3 Menit (03:00): Soal tersembunyi sebelum pewaktu dimulai & auto-submit saat waktu habis
- * - Unduh Laporan Langsung dalam Format .PDF (jsPDF) + Cetak A4
+ * - Unduh Laporan Langsung dalam Format .PDF (jsPDF)
  *
  * Cara pasang tanpa mengubah kode/tampilan lama:
- * Tambahkan <script src="portasimusa-diagnostik-addon.js?v=2"></script> tepat sebelum </body> di index.html Anda.
+ * Tambahkan <script src="portasimusa-diagnostik-addon-v2_2.js"></script> tepat sebelum </body> di index.html Anda.
  */
 (function () {
   "use strict";
@@ -15,7 +15,7 @@
   const STORAGE_KEY = "portasimusa_diagnostik_v2";
   const TIMER_DURATION_SEC = 180; // 3 menit = 180 detik
 
-  // 1. Bank Soal Two-Tier Terkurasi (Dibedakan SMP vs SMA/PT, masing-masing 3 Paket)
+  // 1. Bank Soal Two-Tier Terkurasi (Dibedakan SMP vs SMA/PT, masing-masing 3 Paket @ 3 Butir)
   // Setiap butir bebas delimiter LaTeX mentah dan memiliki panjang opsi yang seimbang.
   const CURATED_DIAGNOSTICS = {
     "Kinematika Gerak": {
@@ -60,6 +60,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Menganggap benda yang duduk diam di kendaraan tidak bergerak terhadap pengamat luar",
             penjelasan: "Gerak bersifat relatif terhadap titik acuan. Terhadap peron stasiun sebagai acuan, posisi Dina dan kursi kereta terus berubah ke arah utara."
+          },
+          {
+            id: "kin-smp-1c",
+            konsep: "Kecepatan vs Kelajuan Sesaat pada Spidometer",
+            tier1Prompt: "Jarum spidometer pada sepeda motor yang dikendarai ayah menunjuk angka tetap 40 km/jam saat melewati tikungan jalan yang melengkung. Manakah pernyataan yang paling tepat?",
+            tier1Options: [
+              { key: "A", text: "Kelajuan motor tetap 40 km/jam, tetapi arah geraknya terus berubah." },
+              { key: "B", text: "Kelajuan dan arah gerak motor sama-sama tetap sepanjang tikungan." },
+              { key: "C", text: "Kelajuan motor menjadi nol karena sedang berbelok di tikungan jalan." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang paling tepat untuk menjelaskan pembacaan spidometer tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Spidometer mengukur besar kelajuan sesaat tanpa menunjukkan arah gerak kendaraan." },
+              { key: "2", text: "Setiap kendaraan yang melaju pada angka spidometer tetap pasti bergerak lurus." },
+              { key: "3", text: "Belokan jalan membuat angka pada spidometer selalu turun ke angka nol." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira kelajuan tetap berarti lintasan pasti lurus tanpa perubahan arah",
+            penjelasan: "Spidometer menunjukkan besar kelajuan sesaat (40 km/jam), sedangkan di tikungan arah gerak (kecepatan vektor) terus berubah."
           }
         ],
         2: [
@@ -102,6 +122,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira benda jatuh bergerak dengan kelajuan konstan",
             penjelasan: "Gaya gravitasi Bumi bekerja terus ke bawah sehingga mangga mengalami percepatan tetap (GLBB dipercepat) hingga menyentuh tanah."
+          },
+          {
+            id: "kin-smp-2c",
+            konsep: "Perpindahan Nol pada Lintasan Tertutup",
+            tier1Prompt: "Seorang pelari berlari mengelilingi lapangan berbentuk lingkaran sepanjang 400 meter dan berhenti tepat di garis start semula. Berapa besar jarak dan perpindahan pelari?",
+            tier1Options: [
+              { key: "A", text: "Jarak tempuh 400 meter dan perpindahan 0 meter." },
+              { key: "B", text: "Jarak tempuh 0 meter dan perpindahan 400 meter." },
+              { key: "C", text: "Jarak tempuh 400 meter dan perpindahan 400 meter." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang paling tepat untuk menjelaskan nilai perpindahan pelari tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Posisi akhir pelari berimpit kembali dengan posisi awalnya sehingga perubahan posisinya nol." },
+              { key: "2", text: "Pelari tidak menempuh lintasan sama sekali ketika kembali ke titik keberangkatan." },
+              { key: "3", text: "Lintasan melingkar membuat jarak tempuh dan perpindahan selalu bernilai sama besar." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira perpindahan sama dengan keliling lintasan saat kembali ke titik awal",
+            penjelasan: "Panjang lintasan yang ditempuh (jarak) adalah 400 m, tetapi karena posisi akhir sama dengan posisi awal, perpindahannya 0 m."
           }
         ],
         3: [
@@ -144,6 +184,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengabaikan waktu tempuh total saat menghitung kelajuan rata-rata",
             penjelasan: "Total jarak = 60 km + 20 km = 80 km, dan total waktu = 1 jam + 1 jam = 2 jam, sehingga kelajuan rata-rata = 80 km / 2 jam = 40 km/jam."
+          },
+          {
+            id: "kin-smp-3c",
+            konsep: "Pola Tetesan Oli pada Gerak Diperlambat",
+            tier1Prompt: "Sebuah mobil yang olinya menetes tiap 1 detik direm hingga berhenti di jalan lurus. Bagaimanakah pola jarak antar-tetesan oli di aspal dari awal pengereman hingga berhenti?",
+            tier1Options: [
+              { key: "A", text: "Jarak antar-tetesan oli semakin rapat mendekati titik berhenti." },
+              { key: "B", text: "Jarak antar-tetesan oli semakin renggang mendekati titik berhenti." },
+              { key: "C", text: "Jarak antar-tetesan oli selalu sama lebar dari awal hingga berhenti." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang paling tepat untuk menjelaskan pola jejak tetesan oli tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Kelajuan mobil mengecil sehingga jarak yang ditempuh tiap 1 detik makin pendek." },
+              { key: "2", text: "Pengereman membuat selang waktu jatuhnya tetesan oli menjadi semakin cepat." },
+              { key: "3", text: "Mobil yang direm tetap menempuh jarak yang sama pada setiap selang waktu." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Tertukar pola ticker timer/tetesan oli antara gerak dipercepat dan diperlambat",
+            penjelasan: "Karena kelajuan berkurang setiap detik (GLBB diperlambat), jarak tempuh per satuan waktu makin kecil sehingga jejak tetesan oli makin rapat."
           }
         ]
       },
@@ -188,6 +248,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Menyamakan posisi yang sama dengan kecepatan yang sama pada grafik x–t",
             penjelasan: "Titik potong grafik x–t menandakan x_A(4) = x_B(4) (kedua partikel berpapasan), sedangkan kecepatan masing-masing ditentukan oleh turunan dx/dt (kemiringan garis singgung)."
+          },
+          {
+            id: "kin-sma-1c",
+            konsep: "Kelajuan Rata-Rata vs Kecepatan Rata-Rata Lintasan Tertutup",
+            tier1Prompt: "Sebuah partikel bergerak mengelilingi lintasan lingkaran berjari-jari R dan kembali tepat ke titik awal dalam selang waktu T. Bagaimana nilai kelajuan rata-rata dan kecepatan rata-ratanya?",
+            tier1Options: [
+              { key: "A", text: "Kelajuan rata-rata 2πR/T, sedangkan kecepatan rata-rata bernilai nol." },
+              { key: "B", text: "Kelajuan rata-rata bernilai nol, sedangkan kecepatan rata-rata 2πR/T." },
+              { key: "C", text: "Baik kelajuan rata-rata maupun kecepatan rata-rata sama-sama 2πR/T." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang membedakan kedua besaran rata-rata tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Kelajuan rata-rata memakai panjang lintasan skalar (2πR), sedangkan kecepatan rata-rata memakai vektor Δr = 0." },
+              { key: "2", text: "Kecepatan rata-rata selalu dihitung dari keliling lintasan dibagi periode putaran." },
+              { key: "3", text: "Partikel yang kembali ke titik semula memiliki panjang lintasan total sama dengan nol." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Menyamakan besar kecepatan rata-rata |Δr/Δt| dengan kelajuan rata-rata s/Δt",
+            penjelasan: "Karena posisi akhir sama dengan posisi awal (Δr = 0), kecepatan rata-rata v_avg = Δr/T = 0, sedangkan kelajuan rata-rata = jarak/waktu = 2πR/T."
           }
         ],
         2: [
@@ -230,6 +310,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengacaukan kemiringan kurva v–t (percepatan) dengan luas di bawah kurva v–t (perpindahan)",
             penjelasan: "Secara matematis Δx = ∫ v(t) dt yang secara geometris sama dengan luas daerah antara kurva v–t dan sumbu waktu, sedangkan kemiringan kurva adalah percepatan dv/dt."
+          },
+          {
+            id: "kin-sma-2c",
+            konsep: "Sudut Elevasi Pasangan untuk Jangkauan Horizontal Sama",
+            tier1Prompt: "Dua peluru identik ditembakkan dengan kelajuan awal v0 sama dari tanah datar (gesekan udara diabaikan): peluru pertama bersudut elevasi 30° dan peluru kedua bersudut elevasi 60°. Bagaimana perbandingan jarak jangkauan mendatar keduanya?",
+            tier1Options: [
+              { key: "A", text: "Jangkauan mendatar kedua peluru sama jauh." },
+              { key: "B", text: "Peluru bersudut 60° selalu jatuh jauh lebih dekat daripada 30°." },
+              { key: "C", text: "Peluru bersudut 30° selalu jatuh lebih dekat daripada 60°." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan persamaan jangkauan gerak parabola adalah...",
+            tier2Options: [
+              { key: "1", text: "Nilai sin(2 × 30°) = sin(60°) identik dengan nilai sin(2 × 60°) = sin(120°)." },
+              { key: "2", text: "Sudut elevasi yang lebih besar selalu menghasilkan waktu terbang dan jangkauan lebih kecil." },
+              { key: "3", text: "Jangkauan horizontal proyektil hanya bergantung pada kelajuan awal tanpa pengaruh sudut." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira sudut 60° selalu menjangkau lebih jauh (atau selalu lebih pendek) dibanding 30°",
+            penjelasan: "Jangkauan horizontal R = (v0² · sin 2θ) / g. Untuk pasangan sudut komplementer (θ1 + θ2 = 90°), sin(2θ1) = sin(2θ2) sehingga jangkauannya sama."
           }
         ],
         3: [
@@ -272,6 +372,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira perlambatan selalu berarti arah percepatan ke kiri/barat tanpa melihat arah kecepatan",
             penjelasan: "Kelajuan benda berkurang apabila arah percepatan (a) berlawanan dengan arah kecepatan (v). Karena mobil bergerak ke barat, percepatan pengereman berarah ke timur."
+          },
+          {
+            id: "kin-sma-3c",
+            konsep: "Kecepatan Relatif Dua Benda Bergerak Berlawanan Arah",
+            tier1Prompt: "Kereta A melaju ke timur dengan kelajuan 20 m/s dan kereta B melaju di rel sejajar ke barat dengan kelajuan 15 m/s. Berapa kelajuan kereta B menurut pengamat di dalam kereta A?",
+            tier1Options: [
+              { key: "A", text: "Kelajuan kereta B menurut pengamat di kereta A adalah 35 m/s." },
+              { key: "B", text: "Kelajuan kereta B menurut pengamat di kereta A adalah 5 m/s." },
+              { key: "C", text: "Kelajuan kereta B menurut pengamat di kereta A adalah 15 m/s." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan transformasi kecepatan relatif Galileo adalah...",
+            tier2Options: [
+              { key: "1", text: "Selisih vektor kecepatan v_BA = v_B − v_A = (−15) − (+20) menghasilkan besar 35 m/s." },
+              { key: "2", text: "Kelajuan relatif dua kendaraan berlawanan arah diperoleh dengan mengurangkan kedua lajunya." },
+              { key: "3", text: "Pengamat yang ikut bergerak selalu mengukur kelajuan benda lain sama dengan nilai mutlaknya." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengurangkan laju alih-alih menjumlahkan besar kecepatan relatif dua benda berlawanan arah",
+            penjelasan: "Secara vektor, v_BA = v_B − v_A = (−15 m/s) − (20 m/s) = −35 m/s, sehingga kereta B tampak mendekat ke barat dengan laju 35 m/s."
           }
         ]
       }
@@ -318,6 +438,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengacaukan pengaruh massa terhadap percepatan saat gaya tetap",
             penjelasan: "Menurut Hukum II Newton (a = F / m), jika gaya F sama, benda bermassa lebih kecil (troli A) memperoleh percepatan lebih besar."
+          },
+          {
+            id: "dyn-smp-1c",
+            konsep: "Perbedaan Massa dan Berat Benda",
+            tier1Prompt: "Seorang astronot membawa batu bermassa 6 kg dari Bumi ke permukaan Bulan yang gravitasinya seperenam gravitasi Bumi. Bagaimana massa dan berat batu tersebut di Bulan?",
+            tier1Options: [
+              { key: "A", text: "Massa batu tetap 6 kg, sedangkan beratnya berkurang menjadi seperenam berat di Bumi." },
+              { key: "B", text: "Massa batu berkurang menjadi 1 kg, sedangkan beratnya tetap sama seperti di Bumi." },
+              { key: "C", text: "Baik massa maupun berat batu sama-sama menjadi nol saat berada di Bulan." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang membedakan besaran massa dan berat adalah...",
+            tier2Options: [
+              { key: "1", text: "Massa menyatakan jumlah materi yang tetap, sedangkan berat adalah gaya tarik gravitasi." },
+              { key: "2", text: "Massa dan berat merupakan besaran yang sama sehingga selalu berubah bersama-sama." },
+              { key: "3", text: "Bulan tidak memiliki gaya tarik gravitasi sehingga semua benda kehilangan massanya." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Menyamakan massa (kg) dengan gaya berat (N)",
+            penjelasan: "Massa benda (6 kg) bersifat tetap di mana pun berada, sedangkan gaya berat (w = m × g) bergantung pada percepatan gravitasi tempat benda berada."
           }
         ],
         2: [
@@ -360,6 +500,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira gaya aksi–reaksi bekerja pada benda yang sama atau tidak sama besar",
             penjelasan: "Hukum III Newton menyatakan gaya aksi (kaki mendorong dinding) dan reaksi (dinding mendorong kaki) bekerja pada dua benda berbeda, sama besar, dan berlawanan arah."
+          },
+          {
+            id: "dyn-smp-2c",
+            konsep: "Resultan Gaya Searah dan Berlawanan Arah",
+            tier1Prompt: "Sebuah lemari didorong ke kanan oleh Budi dengan gaya 50 N dan ditarik ke kanan oleh Andi dengan gaya 30 N, sementara lantai menahan dengan gaya gesek 20 N ke kiri. Berapa resultan gaya pada lemari?",
+            tier1Options: [
+              { key: "A", text: "Resultan gaya sebesar 60 N ke arah kanan." },
+              { key: "B", text: "Resultan gaya sebesar 100 N ke arah kanan." },
+              { key: "C", text: "Resultan gaya sebesar 40 N ke arah kiri." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang mendasari perhitungan resultan gaya tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Gaya yang searah dijumlahkan (50 N + 30 N), lalu dikurangi gaya berlawanan arah (20 N)." },
+              { key: "2", text: "Semua gaya yang bekerja pada sebuah benda selalu dijumlahkan tanpa melihat arahnya." },
+              { key: "3", text: "Gaya gesek selalu bernilai lebih besar daripada gabungan gaya dorong dan gaya tarik." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Menjumlahkan semua nilai gaya tanpa memperhatikan tanda arah berlawanan",
+            penjelasan: "Gaya ke kanan = 50 N + 30 N = 80 N, dikurangi gaya gesek ke kiri 20 N menghasilkan resultan ΣF = 60 N ke kanan."
           }
         ],
         3: [
@@ -402,6 +562,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira gerak melingkar tidak memerlukan gaya ke arah pusat",
             penjelasan: "Gaya sentripetal yang berasal dari tegangan tali menarik batu ke pusat lingkaran sehingga arah geraknya terus berbelok membentuk lingkaran."
+          },
+          {
+            id: "dyn-smp-3c",
+            konsep: "Gaya Sentripetal pada Orbit Bulan Mengelilingi Bumi",
+            tier1Prompt: "Bulan terus bergerak mengitari Bumi pada lintasan orbitnya dan tidak terlepas melayang jauh ke luar angkasa. Gaya apakah yang berperan menahan Bulan pada orbitnya?",
+            tier1Options: [
+              { key: "A", text: "Gaya tarik gravitasi Bumi yang selalu mengarah ke pusat Bumi." },
+              { key: "B", text: "Gaya dorong angin matahari yang meniup Bulan mengelilingi Bumi." },
+              { key: "C", text: "Gaya magnet kutub utara dan selatan Bumi yang mengikat batuan Bulan." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang menjelaskan peran gaya tersebut dalam gerak melingkar orbit adalah...",
+            tier2Options: [
+              { key: "1", text: "Gaya gravitasi Bumi bertindak sebagai gaya sentripetal yang membelokkan lintasan Bulan." },
+              { key: "2", text: "Di ruang angkasa tidak ada gaya apa pun sehingga Bulan berputar dengan sendirinya." },
+              { key: "3", text: "Gaya gravitasi mendorong Bulan menjauhi Bumi agar tidak bertabrakan." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira tidak ada gaya gravitasi di ruang angkasa sehingga orbit terjadi tanpa gaya",
+            penjelasan: "Gaya gravitasi antara Bumi dan Bulan mengarah ke pusat orbit dan berfungsi sebagai gaya sentripetal yang menjaga Bulan tetap mengorbit."
           }
         ]
       },
@@ -446,6 +626,26 @@
             tier2Correct: "2",
             miskonsepsiTag: "Mengira ada gaya sentrifugal nyata yang melempar benda radial ke luar",
             penjelasan: "Saat tegangan tali hilang, ΣF_horizontal = 0. Menurut Hukum I Newton, batu bergerak lurus mengikuti arah vektor kecepatan tangensial saat tali putus."
+          },
+          {
+            id: "dyn-sma-1c",
+            konsep: "Pembacaan Timbangan di Dalam Lift yang Dipercepat ke Atas",
+            tier1Prompt: "Seseorang bermassa m berdiri di atas timbangan pegas di dalam lift yang sedang bergerak dipercepat ke atas dengan percepatan a. Bagaimana pembacaan gaya normal N pada timbangan dibanding berat sebenarnya m·g?",
+            tier1Options: [
+              { key: "A", text: "Pembacaan timbangan N lebih besar daripada m·g." },
+              { key: "B", text: "Pembacaan timbangan N sama persis dengan m·g." },
+              { key: "C", text: "Pembacaan timbangan N lebih kecil daripada m·g." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan Hukum II Newton pada sumbu vertikal adalah...",
+            tier2Options: [
+              { key: "1", text: "Resultan gaya ke atas N − m·g = m·a sehingga gaya tekan normal menjadi N = m(g + a)." },
+              { key: "2", text: "Percepatan lift ke atas menambah massa tubuh penumpang secara langsung." },
+              { key: "3", text: "Gaya normal lantai lift selalu sama dengan gaya gravitasi selama kaki menyentuh lantai." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira gaya normal selalu sama dengan m·g pada kerangka yang dipercepat vertikal",
+            penjelasan: "Dalam kerangka inersia, ΣFy = N − m·g = m·a sehingga N = m(g + a) > m·g."
           }
         ],
         2: [
@@ -488,6 +688,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira percepatan nol ketika kelajuan konstan pada lintasan melengkung",
             penjelasan: "Kecepatan adalah besaran vektor. Meskipun besarnya (kelajuan) konstan, arah vektor kecepatan terus berubah sehingga timbul percepatan sentripetal as = v²/R menuju pusat."
+          },
+          {
+            id: "dyn-sma-2c",
+            konsep: "Pengaruh Laju terhadap Gaya Sentripetal (Hubungan Kuadratik)",
+            tier1Prompt: "Sebuah mobil menikung pada tikungan datar berjari-jari tetap R. Jika pengemudi menaikkan kelajuan mobil menjadi dua kali lipat dari semula, bagaimana perubahan gaya sentripetal minimum yang diperlukan agar mobil tidak selip?",
+            tier1Options: [
+              { key: "A", text: "Gaya sentripetal yang diperlukan menjadi empat kali lipat." },
+              { key: "B", text: "Gaya sentripetal yang diperlukan menjadi dua kali lipat." },
+              { key: "C", text: "Gaya sentripetal yang diperlukan tetap sama besar." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan persamaan dinamika gerak melingkar adalah...",
+            tier2Options: [
+              { key: "1", text: "Gaya sentripetal Fs = m·v²/R berbanding lurus dengan kuadrat kelajuan benda." },
+              { key: "2", text: "Gaya gesek ban berbanding lurus secara linear dengan pangkat satu kelajuan." },
+              { key: "3", text: "Jari-jari tikungan otomatis membesar dua kali lipat ketika kelajuan bertambah." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira gaya sentripetal naik linear (2x) bukan kuadratik (4x) saat laju digandakan",
+            penjelasan: "Karena Fs = m·v²/R, menggandakan kelajuan v menjadi 2v menuntut gaya sentripetal (dari gesekan statis ban) sebesar 2² = 4 kali lipat."
           }
         ],
         3: [
@@ -530,6 +750,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Menganggap T = m·g pada titik terendah gerak melingkar vertikal",
             penjelasan: "Di titik terendah, pusat lingkaran berada di atas bandul sehingga ΣF_sentripetal = T − m·g = m·v²/L, yang berarti T = m·g + m·v²/L > m·g."
+          },
+          {
+            id: "dyn-sma-3c",
+            konsep: "Gaya Sentripetal pada Tikungan Miring Licin (Banked Curve)",
+            tier1Prompt: "Sebuah mobil melaju dengan kelajuan desain tertentu di tikungan jalan yang dibuat miring dengan sudut θ tanpa mengandalkan gaya gesekan (permukaan licin). Gaya apakah yang menyediakan gaya sentripetal horizontal bagi mobil?",
+            tier1Options: [
+              { key: "A", text: "Komponen horizontal dari gaya normal jalan terhadap mobil (N·sin θ)." },
+              { key: "B", text: "Gaya berat mobil yang bekerja vertikal ke bawah menuju pusat Bumi." },
+              { key: "C", text: "Gaya dorong mesin mobil yang selalu searah dengan kelajuan tangensial." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan penguraian vektor gaya pada bidang miring adalah...",
+            tier2Options: [
+              { key: "1", text: "Gaya normal tegak lurus permukaan miring sehingga memiliki proyeksi radial menuju pusat tikungan." },
+              { key: "2", text: "Gaya berat benda selalu memiliki komponen horizontal pada bidang miring." },
+              { key: "3", text: "Gaya sentripetal merupakan gaya fundamental baru yang muncul otomatis saat jalan miring." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira gaya sentripetal adalah gaya tersendiri atau berasal dari komponen horizontal gaya berat",
+            penjelasan: "Pada tikungan miring tanpa gesekan, N·cos θ mengimbangi berat m·g, sedangkan komponen horizontal N·sin θ mengarah ke pusat lengkungan sebagai gaya sentripetal."
           }
         ]
       }
@@ -576,6 +816,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira energi diciptakan oleh turbin, bukan diubah bentuknya",
             penjelasan: "Sesuai hukum kekekalan energi, energi tidak dapat diciptakan melainkan diubah dari Ep air bendungan menjadi Ek aliran/turbin lalu energi listrik di generator."
+          },
+          {
+            id: "ene-smp-1c",
+            konsep: "Konsep Usaha dalam Fisika vs Pengertian Sehari-hari",
+            tier1Prompt: "Seorang siswa mendorong tembok beton gedung sekolah sekuat tenaga selama 10 menit hingga berkeringat, tetapi tembok tetap diam tak bergeser sedikit pun. Berapa usaha fisik yang dilakukan siswa terhadap tembok?",
+            tier1Options: [
+              { key: "A", text: "Usaha yang dilakukan pada tembok sama dengan nol." },
+              { key: "B", text: "Usaha yang dilakukan sangat besar karena siswa merasa lelah." },
+              { key: "C", text: "Usaha yang dilakukan sama dengan gaya dorong dikali 10 menit." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang paling tepat untuk menjelaskan besar usaha dalam sains adalah...",
+            tier2Options: [
+              { key: "1", text: "Usaha terjadi apabila gaya yang diberikan menyebabkan benda mengalami perpindahan." },
+              { key: "2", text: "Setiap aktivitas yang mengeluarkan keringat selalu dihitung sebagai usaha fisika." },
+              { key: "3", text: "Besar usaha hanya ditentukan oleh lamanya waktu mendorong benda diam." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Menyamakan rasa lelah biologis dengan usaha mekanik (W = F × s) saat perpindahan s = 0",
+            penjelasan: "Dalam fisika, W = F × s. Karena perpindahan tembok s = 0 meter, maka usaha mekanik pada tembok bernilai nol."
           }
         ],
         2: [
@@ -618,6 +878,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Tertukar antara sumber energi terbarukan dan energi fosil",
             penjelasan: "Sinar surya, angin, dan aliran air terus diperbarui oleh siklus alam secara berkelanjutan, berbeda dengan bahan bakar fosil yang membutuhkan jutaan tahun."
+          },
+          {
+            id: "ene-smp-2c",
+            konsep: "Perubahan Energi pada Panel Surya (Sel Fotovoltaik)",
+            tier1Prompt: "Panel surya yang dipasang di atap rumah dapat menyalakan lampu di malam hari dengan bantuan baterai. Perubahan energi utama yang terjadi pada panel surya saat siang hari adalah...",
+            tier1Options: [
+              { key: "A", text: "Energi cahaya matahari diubah langsung menjadi energi listrik." },
+              { key: "B", text: "Energi angin di atap rumah diubah menjadi energi panas bumi." },
+              { key: "C", text: "Energi bunyi guntur diubah menjadi energi kimia di dalam kaca." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah cara kerja panel surya tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Bahan semikonduktor pada sel surya menyerap cahaya matahari dan menggerakkan elektron menjadi arus listrik." },
+              { key: "2", text: "Panel surya menampung air hujan di atas atap untuk memutar turbin kecil." },
+              { key: "3", text: "Panel surya membakar gas alam di dalam lempeng kaca untuk menghasilkan cahaya." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira panel surya memanaskan air untuk memutar turbin seperti PLTU",
+            penjelasan: "Sel fotovoltaik pada panel surya mengonversi energi cahaya (foton) langsung menjadi energi listrik melalui efek fotovoltaik."
           }
         ],
         3: [
@@ -660,6 +940,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengacaukan energi mekanik total (Em = Ep + Ek) dengan salah satu komponennya",
             penjelasan: "Tanpa gaya non-konservatif (gesekan), Em = Ep + Ek selalu bernilai tetap di setiap titik lintasan."
+          },
+          {
+            id: "ene-smp-3c",
+            konsep: "Energi Panas Bumi (Geotermal) sebagai Energi Terbarukan",
+            tier1Prompt: "Indonesia memiliki banyak gunung berapi sehingga potensial mengembangkan Pembangkit Listrik Tenaga Panas Bumi (PLTP). Dari manakah sumber energi utama pembangkit ini?",
+            tier1Options: [
+              { key: "A", text: "Uap panas alami dari batuan dan air di dalam kerak Bumi." },
+              { key: "B", text: "Pembakaran batu bara yang ditimbun di dalam kawah gunung." },
+              { key: "C", text: "Cahaya matahari yang dipantulkan oleh awan di puncak gunung." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah mengapa energi panas bumi termasuk energi terbarukan yang stabil adalah...",
+            tier2Options: [
+              { key: "1", text: "Panas dari dalam perut Bumi terus dihasilkan secara alami dan tidak bergantung cuaca." },
+              { key: "2", text: "Uap panas bumi berasal dari sisa minyak bumi yang akan habis dalam beberapa hari." },
+              { key: "3", text: "PLTP hanya dapat beroperasi pada siang hari ketika matahari bersinar terik." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira panas bumi berasal dari pembakaran bahan bakar fosil di bawah tanah",
+            penjelasan: "Energi geotermal memanfaatkan panas alami dari interior Bumi untuk menghasilkan uap pemutar turbin generator secara berkelanjutan."
           }
         ]
       },
@@ -704,6 +1004,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira setiap perpindahan benda di bawah pengaruh gaya pasti menghasilkan usaha W ≠ 0",
             penjelasan: "Karena vektor gaya gravitasi radial tegak lurus terhadap perpindahan tangensial (cos 90° = 0) dan ΔEk = 0, maka W_total = 0."
+          },
+          {
+            id: "ene-sma-1c",
+            konsep: "Jarak Pengereman Kendaraan dan Teorema Usaha–Energi",
+            tier1Prompt: "Sebuah mobil yang melaju dengan kelajuan v membutuhkan jarak pengereman minimum d hingga berhenti. Jika mobil melaju dengan kelajuan 2v pada jalan dengan gaya gesek rem konstan yang sama, berapa jarak pengeremannya?",
+            tier1Options: [
+              { key: "A", text: "Jarak pengereman menjadi 4d." },
+              { key: "B", text: "Jarak pengereman menjadi 2d." },
+              { key: "C", text: "Jarak pengereman tetap sebesar d." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan teorema usaha–energi kinetik adalah...",
+            tier2Options: [
+              { key: "1", text: "Usaha gaya gesek f·d harus menyerap energi kinetik awal ½·m·v² yang bernilai empat kali lipat." },
+              { key: "2", text: "Jarak pengereman berbanding lurus dengan pangkat satu kelajuan awal kendaraan." },
+              { key: "3", text: "Gaya gesek rem otomatis membesar empat kali lipat ketika mobil melaju lebih kencang." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira jarak pengereman berbanding lurus dengan kelajuan v alih-alih v²",
+            penjelasan: "Dari W_gesek = ΔEk → −f·d = 0 − ½·m·v², maka jarak pengereman d = (m·v²)/(2f) berbanding lurus dengan v², sehingga naik menjadi 2² = 4 kali (4d)."
           }
         ],
         2: [
@@ -746,6 +1066,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Menggunakan Ep = F·x dengan gaya konstan sehingga mengira Ep naik linear",
             penjelasan: "Gaya pegas bertambah linear (F = k·x), sehingga usaha/energi potensialnya Ep = ∫ k·x dx = ½·k·x² naik 3² = 9 kali lipat."
+          },
+          {
+            id: "ene-sma-2c",
+            konsep: "Daya Hidrolik Pembangkit Listrik Tenaga Air (PLTA)",
+            tier1Prompt: "Sebuah PLTA memiliki tinggi jatuh efektif (head) 50 m dan debit aliran air 4 m³/s (massa jenis air 1000 kg/m³, g = 10 m/s²). Jika efisiensi turbin-generator 80%, berapa daya listrik yang dihasilkan?",
+            tier1Options: [
+              { key: "A", text: "Daya listrik yang dihasilkan adalah 1,6 MW." },
+              { key: "B", text: "Daya listrik yang dihasilkan adalah 2,0 MW." },
+              { key: "C", text: "Daya listrik yang dihasilkan adalah 160 kW." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah perhitungan daya hidrolik pada sistem PLTA tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Daya listrik P = η·ρ·Q·g·h = 0,8 × 1000 × 4 × 10 × 50 = 1.600.000 W." },
+              { key: "2", text: "Efisiensi sistem tidak memengaruhi daya keluaran generator pada ketinggian tetap." },
+              { key: "3", text: "Debit aliran air dalam m³/s langsung identik dengan daya dalam satuan megawatt." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Lupa mengalikan faktor efisiensi η pada daya potensial air P_in = ρ·Q·g·h",
+            penjelasan: "Daya masukan air P_in = ρ·Q·g·h = 1000 × 4 × 10 × 50 = 2.000.000 W (2 MW). Dengan efisiensi 80%, daya listrik keluarannya 0,8 × 2 MW = 1,6 MW."
           }
         ],
         3: [
@@ -788,6 +1128,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Lupa mengalikan intensitas radiasi dengan luas permukaan kolektor",
             penjelasan: "Daya masukan total P_in = I · A = 1000 W/m² × 2 m² = 2000 W. Maka efisiensi η = (400 / 2000) × 100% = 20%."
+          },
+          {
+            id: "ene-sma-3c",
+            konsep: "Kecepatan Lepas (Escape Velocity) dan Energi Potensial Gravitasi",
+            tier1Prompt: "Sebuah roket diluncurkan vertikal dari permukaan planet tanpa hambatan udara agar tepat lepas dari tarikan gravitasi planet (mencapai jarak tak hingga dengan laju nol). Bagaimana tanda dan nilai energi mekanik total roket?",
+            tier1Options: [
+              { key: "A", text: "Energi mekanik total roket sama dengan nol (Ek + Ep = 0)." },
+              { key: "B", text: "Energi mekanik total roket bernilai negatif besar di tak hingga." },
+              { key: "C", text: "Energi potensial gravitasi di permukaan planet bernilai positif." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan definisi energi potensial gravitasi universal adalah...",
+            tier2Options: [
+              { key: "1", text: "Ep = −G·M·m/r bernilai negatif di permukaan dan menuju nol di tak hingga sehingga Em_min = 0." },
+              { key: "2", text: "Energi potensial gravitasi planet bernilai nol di permukaan dan tak hingga di luar angkasa." },
+              { key: "3", text: "Roket hanya membutuhkan energi kinetik sama dengan m·g·R tanpa faktor kekekalan energi." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira Ep gravitasi di permukaan planet bernilai nol atau positif dalam skala astronomi",
+            penjelasan: "Dengan acuan Ep(∞) = 0, di permukaan planet Ep = −G·M·m/R. Agar mencapai ∞ dengan v = 0, Em = ½·m·v_lepas² − G·M·m/R = 0."
           }
         ]
       }
@@ -834,6 +1194,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Tidak memahami hubungan antara waktu sentuh dan besar gaya benturan",
             penjelasan: "Untuk perubahan momentum yang sama (I = F × Δt), memperbesar selang waktu sentuh Δt akan memperkecil gaya benturan F."
+          },
+          {
+            id: "mom-smp-1c",
+            konsep: "Menekuk Lutut saat Mendarat dari Lompatan",
+            tier1Prompt: "Saat melompat turun dari meja atau tangga yang agak tinggi, kita secara alami menekuk lutut ketika kaki menyentuh lantai. Apa tujuan fisika dari gerakan menekuk lutut ini?",
+            tier1Options: [
+              { key: "A", text: "Memperpanjang waktu pendaratan sehingga gaya hentakan pada sendi kaki berkurang." },
+              { key: "B", text: "Mempercepat waktu berhenti agar tubuh langsung kaku di atas lantai." },
+              { key: "C", text: "Mengurangi tarikan gravitasi Bumi tepat saat kaki menyentuh lantai." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang menjelaskan berkurangnya rasa sakit pada kaki saat lutut ditekuk adalah...",
+            tier2Options: [
+              { key: "1", text: "Selang waktu sentuh Δt yang lebih lama memperkecil gaya rata-rata untuk impuls yang sama." },
+              { key: "2", text: "Menekuk lutut membuat massa tubuh menjadi lebih ringan saat mendarat." },
+              { key: "3", text: "Lantai memberikan gaya dorong lebih kecil apabila kaki tidak menyentuh tanah." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Tidak mengaitkan gerak meredam benturan dengan perpanjangan selang waktu impuls Δt",
+            penjelasan: "Perubahan momentum tubuh dari bergerak turun hingga berhenti bernilai tetap; menekuk lutut memperbesar Δt sehingga gaya reaksi lantai F = Δp/Δt menjadi jauh lebih kecil."
           }
         ],
         2: [
@@ -876,6 +1256,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengabaikan momentum rekoil (tolak balik) pada sistem awal diam",
             penjelasan: "Momentum awal sistem (orang + perahu) adalah nol. Saat orang memperoleh momentum ke depan, perahu memperoleh momentum yang sama besar ke belakang."
+          },
+          {
+            id: "mom-smp-2c",
+            konsep: "Dua Benda Menempel Setelah Tumbukan (Tumbukan Tidak Lenting)",
+            tier1Prompt: "Sebuah bola plastisin dilemparkan mendatar dan menempel pada sebuah troli mainan yang semula diam di atas lantai licin. Bagaimana kecepatan gabungan bola dan troli setelah menempel dibanding kecepatan awal bola?",
+            tier1Options: [
+              { key: "A", text: "Kecepatan gabungan lebih kecil daripada kecepatan awal bola plastisin." },
+              { key: "B", text: "Kecepatan gabungan sama persis dengan kecepatan awal bola plastisin." },
+              { key: "C", text: "Kecepatan gabungan menjadi dua kali lebih cepat dari kecepatan awal bola." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan kekekalan momentum adalah...",
+            tier2Options: [
+              { key: "1", text: "Momentum awal bola kini menggerakkan massa total (bola + troli) yang lebih besar sehingga kelajuannya berkurang." },
+              { key: "2", text: "Benda yang menempel selalu kehilangan seluruh momentumnya dan langsung berhenti." },
+              { key: "3", text: "Penambahan massa troli membuat momentum sistem bertambah berlipat ganda." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira kecepatan benda bergerak tidak berubah setelah menempel dengan benda diam",
+            penjelasan: "Karena m_bola · v_awal = (m_bola + m_troli) · v_akhir, bertambahnya massa total membuat kecepatan akhir v_akhir lebih kecil daripada v_awal."
           }
         ],
         3: [
@@ -918,6 +1318,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Menyamakan massa/inersia benda diam dengan momentum",
             penjelasan: "Batu diam memiliki inersia (massa 500 kg), tetapi karena kecepatannya v = 0, momentumnya p = m × 0 = 0 kg·m/s."
+          },
+          {
+            id: "mom-smp-3c",
+            konsep: "Prinsip Kerja Balon Udara yang Dilepas",
+            tier1Prompt: "Sebuah balon karet yang ditiup penuh lalu dilepaskan tanpa diikat ujungnya akan melesat ke depan sementara udara menyembur keluar ke belakang. Prinsip fisika apa yang menjelaskan gerak balon ini?",
+            tier1Options: [
+              { key: "A", text: "Kekekalan momentum: momentum udara ke belakang diimbangi momentum balon ke depan." },
+              { key: "B", text: "Udara di luar balon menarik ujung karet balon agar melayang ke atas." },
+              { key: "C", text: "Karet balon menjadi lebih ringan daripada ruang hampa sehingga meluncur cepat." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang menjelaskan dorongan maju pada balon tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Semburan massa udara ke belakang memberikan momentum berlawanan arah pada badan balon." },
+              { key: "2", text: "Balon hanya dapat bergerak maju jika menabrak dinding ruangan terlebih dahulu." },
+              { key: "3", text: "Momentum udara keluar dan momentum balon bergerak ke arah yang sama." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira udara yang keluar mendorong udara ruangan alih-alih memberi momentum tolak balik pada balon",
+            penjelasan: "Sama seperti prinsip roket, total momentum awal balon dan udara di dalamnya adalah nol; ketika udara keluar ke belakang, balon memperoleh momentum berlawanan arah ke depan."
           }
         ]
       },
@@ -962,6 +1382,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Menghitung Δp secara skalar (mv − mv = 0) alih-alih vektor (−mv − mv = −2mv)",
             penjelasan: "Momentum adalah besaran vektor. Untuk bola memantul, Δp = (−mv) − (+mv) = −2mv (besar 2mv), dua kali lebih besar daripada bola yang berhenti (|Δp| = mv)."
+          },
+          {
+            id: "mom-sma-1c",
+            konsep: "Perbandingan Energi Kinetik Dua Benda Bermomentum Sama",
+            tier1Prompt: "Benda ringan P (massa m) dan benda berat Q (massa 4m) memiliki besar momentum linear yang sama persis. Bagaimana perbandingan energi kinetik benda P (Ek_P) terhadap benda Q (Ek_Q)?",
+            tier1Options: [
+              { key: "A", text: "Energi kinetik benda P empat kali lebih besar daripada benda Q." },
+              { key: "B", text: "Energi kinetik benda P dan benda Q sama besar karena momentumnya sama." },
+              { key: "C", text: "Energi kinetik benda Q empat kali lebih besar daripada benda P." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan hubungan Ek = p² / (2m) adalah...",
+            tier2Options: [
+              { key: "1", text: "Untuk momentum p yang sama, energi kinetik berbanding terbalik dengan massa benda." },
+              { key: "2", text: "Dua benda yang memiliki momentum sama selalu memiliki energi kinetik yang identik." },
+              { key: "3", text: "Benda bermassa lebih besar selalu memiliki kelajuan dan energi kinetik lebih besar." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira momentum sama (p1 = p2) otomatis berarti energi kinetik sama (Ek1 = Ek2)",
+            penjelasan: "Karena Ek = p² / (2m), pada momentum p yang sama, benda bermassa m memiliki Ek empat kali lebih besar daripada benda bermassa 4m."
           }
         ],
         2: [
@@ -1004,6 +1444,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira roket membutuhkan udara luar sebagai tumpuan dorong",
             penjelasan: "Roket bekerja berdasarkan interaksi internal antara roket dan gas hasil pembakaran (kekekalan momentum sistem variabel massa), sehingga justru lebih efisien di ruang hampa."
+          },
+          {
+            id: "mom-sma-2c",
+            konsep: "Koefisien Restitusi (e) pada Pantulan Bola dari Ketinggian h",
+            tier1Prompt: "Sebuah bola dijatuhkan bebas dari ketinggian h1 = 100 cm di atas lantai datar dan memantul mencapai tinggi maksimum h2 = 64 cm. Berapa koefisien restitusi (e) tumbukan bola dengan lantai?",
+            tier1Options: [
+              { key: "A", text: "Koefisien restitusi tumbukan adalah 0,80." },
+              { key: "B", text: "Koefisien restitusi tumbukan adalah 0,64." },
+              { key: "C", text: "Koefisien restitusi tumbukan adalah 0,36." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan hubungan kecepatan sesaat sebelum dan sesudah pantulan adalah...",
+            tier2Options: [
+              { key: "1", text: "Koefisien restitusi e = v2/v1 = √(h2/h1) = √(64/100) = 0,80." },
+              { key: "2", text: "Koefisien restitusi dihitung langsung dari perbandingan tinggi h2 dibagi h1 tanpa akar." },
+              { key: "3", text: "Koefisien restitusi menyatakan persentase tinggi ketinggian yang hilang setelah pantulan." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Menghitung e = h2/h1 alih-alih e = √(h2/h1)",
+            penjelasan: "Karena v = √(2gh), rasio kecepatan pantul terhadap kecepatan datang adalah e = v2/v1 = √(h2/h1) = √(0,64) = 0,80."
           }
         ],
         3: [
@@ -1046,6 +1506,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Menggunakan F_maks × Δt tanpa faktor ½ pada kurva gaya berbentuk segitiga",
             penjelasan: "Impuls sama dengan luas segitiga kurva F–t: I = ½ × 0,02 s × 400 N = 4 N·s = Δp."
+          },
+          {
+            id: "mom-sma-3c",
+            konsep: "Kecepatan Pusat Massa Sistem Terisolasi",
+            tier1Prompt: "Dua benda bermassa berbeda bergerak saling mendekat di atas permukaan horizontal tanpa gesekan lalu bertumbukan. Bagaimana keadaan kecepatan pusat massa (v_cm) sistem sebelum dan sesudah tumbukan?",
+            tier1Options: [
+              { key: "A", text: "Kecepatan pusat massa sistem tetap konstan baik besar maupun arahnya." },
+              { key: "B", text: "Kecepatan pusat massa sistem menjadi nol tepat setelah tumbukan." },
+              { key: "C", text: "Kecepatan pusat massa sistem berubah mengikuti kecepatan benda yang lebih ringan." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan hukum dinamika sistem banyak partikel adalah...",
+            tier2Options: [
+              { key: "1", text: "Karena ΣF_eksternal = 0, momentum total P = M·v_cm kekal sehingga v_cm konstan." },
+              { key: "2", text: "Gaya tumbukan internal antar-benda mengubah gerak pusat massa sistem terisolasi." },
+              { key: "3", text: "Pusat massa sistem selalu diam di titik tumbukan meskipun momentum awal tidak nol." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira gaya internal tumbukan dapat mengubah kecepatan pusat massa sistem",
+            penjelasan: "Gaya tumbukan merupakan gaya internal yang saling meniadakan (Hukum III Newton); karena ΣF_eksternal = 0, maka a_cm = 0 sehingga v_cm konstan."
           }
         ]
       }
@@ -1092,6 +1572,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira daun hijau menyerap cahaya hijau paling baik",
             penjelasan: "Daun terlihat hijau karena pigmen klorofil memantulkan spektrum hijau dan justru menyerap spektrum biru-ungu serta merah secara optimal."
+          },
+          {
+            id: "bio-foto-smp-1c",
+            konsep: "Peran Stomata Daun dalam Pertukaran Gas Fotosintesis",
+            tier1Prompt: "Melalui struktur mikroskopis manakah pada permukaan daun gas karbon dioksida (CO₂) masuk dan gas oksigen (O₂) keluar saat fotosintesis berlangsung?",
+            tier1Options: [
+              { key: "A", text: "Melalui stomata (mulut daun) yang diapit oleh sepasang sel penjaga." },
+              { key: "B", text: "Melalui ujung bulu akar yang menembus butiran tanah lembap." },
+              { key: "C", text: "Melalui pembuluh kayu (xilem) yang terbuka langsung ke udara bebas." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah mengenai fungsi struktur daun tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Stomata merupakan pori epidermis daun yang mengatur pertukaran gas dan transpirasi." },
+              { key: "2", text: "Gas karbon dioksida dari udara diserap oleh akar lalu diangkut naik ke daun." },
+              { key: "3", text: "Xilem berfungsi menyalurkan gas oksigen dari daun menuju seluruh cabang batang." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira CO₂ diserap melalui akar bersama air",
+            penjelasan: "Air (H₂O) diserap akar dan diangkut xilem ke daun, sedangkan gas CO₂ masuk langsung dari atmosfer melalui pori stomata pada epidermis daun."
           }
         ],
         2: [
@@ -1134,6 +1634,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Tertukar antara benang sari (jantan) dan putik (betina)",
             penjelasan: "Benang sari (kepala sari) menghasilkan serbuk sari (gametofit jantan), sedangkan putik (kepala putik) menangkap serbuk sari untuk proses penyerbukan dan pembuahan."
+          },
+          {
+            id: "bio-foto-smp-2c",
+            konsep: "Uji Amilum (Percobaan Sachs) pada Daun",
+            tier1Prompt: "Dalam percobaan Sachs, sebagian daun ditutup kertas timah lalu terkena cahaya matahari, kemudian daun direbus dalam alkohol dan ditetesi larutan lugol (iodin). Bagian daun manakah yang berubah warna menjadi biru tua kehitaman?",
+            tier1Options: [
+              { key: "A", text: "Bagian daun yang terbuka dan terkena cahaya matahari langsung." },
+              { key: "B", text: "Bagian daun yang tertutup rapat oleh kertas timah sepanjang hari." },
+              { key: "C", text: "Seluruh permukaan daun berubah warna menjadi putih pucat merata." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang menjelaskan perubahan warna biru tua kehitaman pada bagian tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Cahaya memungkinkan fotosintesis membentuk amilum (pati) yang bereaksi dengan larutan iodin." },
+              { key: "2", text: "Kertas timah menyerap seluruh amilum dari bagian daun yang terkena sinar matahari." },
+              { key: "3", text: "Larutan iodin hanya bereaksi dengan klorofil hijau yang belum dilarutkan alkohol." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Tidak memahami indikator warna biru tua iodin sebagai bukti terbentuknya amilum hasil fotosintesis",
+            penjelasan: "Bagian daun yang terkena cahaya dapat berfotosintesis menghasilkan glukosa yang disimpan sebagai amilum; amilum bereaksi dengan iodin menghasilkan warna biru tua/hitam."
           }
         ],
         3: [
@@ -1176,6 +1696,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira hasil cangkok memiliki variasi genetik atau berakar tunggang",
             penjelasan: "Cangkok merupakan reproduksi aseksual/vegetatif sehingga keturunannya mewarisi 100% sifat genetik induk dan berakar serabut."
+          },
+          {
+            id: "bio-foto-smp-3c",
+            konsep: "Asal Terbentuknya Buah dan Biji Setelah Pembuahan",
+            tier1Prompt: "Setelah proses pembuahan pada bunga berhasil terjadi, bagian bunga manakah yang berkembang menjadi biji dan bagian manakah yang berkembang menjadi daging buah?",
+            tier1Options: [
+              { key: "A", text: "Bakal biji berkembang menjadi biji, sedangkan bakal buah berkembang menjadi buah." },
+              { key: "B", text: "Mahkota bunga berkembang menjadi biji, sedangkan kelopak menjadi daging buah." },
+              { key: "C", text: "Kepala sari berkembang menjadi biji, sedangkan tangkai bunga menjadi buah." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah yang menjelaskan perkembangan struktur pasca-pembuahan tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Zigot di dalam bakal biji tumbuh menjadi embrio biji, sementara dinding bakal buah membesar melindungi biji." },
+              { key: "2", text: "Seluruh kelopak dan benang sari melebur membentuk cadangan makanan di dalam buah." },
+              { key: "3", text: "Biji terbentuk lebih dulu di ujung benang sari sebelum jatuh ke atas tanah." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Tertukar fungsi bakal biji (ovulum) dan bakal buah (ovarium)",
+            penjelasan: "Pasca-fertilisasi pada tumbuhan berbunga, bakal biji (ovulum) berkembang menjadi biji yang berisi embrio, sedangkan bakal buah (ovarium) berkembang menjadi buah."
           }
         ]
       },
@@ -1220,6 +1760,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira 'reaksi gelap' (Siklus Calvin) hanya terjadi di malam hari atau tidak butuh produk reaksi terang",
             penjelasan: "Siklus Calvin tidak menyerap cahaya secara langsung, tetapi bergantung pada suplai kontinu ATP dan NADPH hasil Reaksi Terang sehingga segera berhenti saat gelap."
+          },
+          {
+            id: "bio-foto-sma-1c",
+            konsep: "Stoikiometri Siklus Calvin untuk Pembentukan 1 Molekul Glukosa",
+            tier1Prompt: "Untuk mensintesis 1 molekul glukosa (C₆H₁₂O₆) melalui fiksasi 6 molekul CO₂ pada Siklus Calvin, berapa jumlah total molekul ATP dan NADPH yang dikonsumsi?",
+            tier1Options: [
+              { key: "A", text: "Memerlukan 18 molekul ATP dan 12 molekul NADPH." },
+              { key: "B", text: "Memerlukan 12 molekul ATP dan 18 molekul NADPH." },
+              { key: "C", text: "Memerlukan 6 molekul ATP dan 6 molekul NADPH." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah berdasarkan tahapan reduksi dan regenerasi RuBP pada Siklus Calvin adalah...",
+            tier2Options: [
+              { key: "1", text: "Tahap reduksi menggunakan 12 ATP + 12 NADPH, dan regenerasi RuBP menggunakan 6 ATP tambahan." },
+              { key: "2", text: "Setiap molekul CO₂ hanya memerlukan 1 ATP dan 1 NADPH tanpa tahap regenerasi." },
+              { key: "3", text: "NADPH digunakan pada tahap regenerasi RuBP sedangkan ATP tidak diperlukan sama sekali." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Melupakan 6 ATP yang dibutuhkan pada tahap regenerasi RuBP dalam Siklus Calvin",
+            penjelasan: "Untuk menghasilkan 2 G3P (setara 1 glukosa) dari 6 CO₂, dibutuhkan 12 ATP dan 12 NADPH pada fase reduksi serta 6 ATP pada fase regenerasi RuBP (total 18 ATP, 12 NADPH)."
           }
         ],
         2: [
@@ -1262,6 +1822,26 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira endosperma hasil pembuahan ganda bersifat diploid (2n)",
             penjelasan: "Pembuahan kedua menggabungkan satu inti sperma (n) dengan dua inti polar (n + n) membentuk inti endosperma primer triploid (3n)."
+          },
+          {
+            id: "bio-foto-sma-2c",
+            konsep: "Aliran Elektron Siklik vs Non-Siklik pada Reaksi Terang",
+            tier1Prompt: "Apa perbedaan produk utama antara aliran elektron siklik (hanya melibatkan Fotosistem I) dan aliran elektron non-siklik (Fotosistem II dan I) pada membran tilakoid?",
+            tier1Options: [
+              { key: "A", text: "Aliran siklik hanya menghasilkan ATP tanpa membentuk NADPH maupun O₂." },
+              { key: "B", text: "Aliran siklik menghasilkan gas O₂ dan NADPH tanpa membentuk molekul ATP." },
+              { key: "C", text: "Kedua jalur elektron menghasilkan jumlah ATP, NADPH, dan O₂ yang sama persis." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah mengapa aliran elektron siklik tidak menghasilkan O₂ maupun NADPH adalah...",
+            tier2Options: [
+              { key: "1", text: "Elektron dari PSI kembali ke kompleks sitokrom b6f tanpa mereduksi NADP⁺ dan tanpa fotolisis H₂O di PSII." },
+              { key: "2", text: "Fotosistem I memecah molekul karbon dioksida secara langsung untuk menghasilkan ATP." },
+              { key: "3", text: "Aliran siklik berlangsung di dalam stroma sehingga tidak memerlukan gradien proton." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira aliran elektron siklik tetap menghasilkan NADPH dan O₂",
+            penjelasan: "Pada fosforilasi siklik, elektron tereksitasi dari P700 (PSI) dikembalikan ke rantai transpor elektron menuju PSI lagi untuk memompa H⁺ (menghasilkan ATP saja) guna mencukupi rasio ATP:NADPH Siklus Calvin."
           }
         ],
         3: [
@@ -1304,13 +1884,33 @@
             tier2Correct: "1",
             miskonsepsiTag: "Mengira pertukaran gas neto = 0 berarti fotosintesis dan respirasi berhenti",
             penjelasan: "Pada titik kompensasi cahaya, laju fotosintesis kotor = laju respirasi, sehingga pertukaran gas bersih (netto) dengan atmosfer sama dengan nol."
+          },
+          {
+            id: "bio-foto-sma-3c",
+            konsep: "Pemisahan Temporal Fiksasi Karbon pada Tumbuhan CAM",
+            tier1Prompt: "Tumbuhan gurun seperti kaktus dan nanas (tumbuhan CAM) membuka stomatanya pada malam hari untuk mengikat CO₂ menjadi asam malat, lalu menutup stomata rapat-rapat pada siang hari. Bagaimana Siklus Calvin tetap berjalan di siang hari?",
+            tier1Options: [
+              { key: "A", text: "Asam malat di vakuola didekarboksilasi melepas CO₂ internal untuk diolah menggunakan ATP dan NADPH reaksi terang." },
+              { key: "B", text: "Siklus Calvin berlangsung lengkap pada malam hari tanpa memerlukan cahaya matahari sama sekali." },
+              { key: "C", text: "Tumbuhan CAM menyerap gas CO₂ melalui akar tunggangnya saat permukaan daun tertutup lilin." }
+            ],
+            tier1Correct: "A",
+            tier2Prompt: "Alasan ilmiah strategi adaptasi fisiologis tumbuhan CAM tersebut adalah...",
+            tier2Options: [
+              { key: "1", text: "Pemisahan waktu antara penangkapan CO₂ malam hari dan fiksasi RuBisCO siang hari menekan kehilangan air." },
+              { key: "2", text: "Reaksi terang dapat berlangsung di vakuola tanpa memerlukan foton cahaya matahari." },
+              { key: "3", text: "Enzim RuBisCO hanya aktif pada suhu dingin malam hari di gurun pasir." }
+            ],
+            tier2Correct: "1",
+            miskonsepsiTag: "Mengira seluruh proses fotosintesis CAM terjadi di malam hari",
+            penjelasan: "Tumbuhan CAM memisahkan fiksasi karbon secara temporal: CO₂ diikat PEP karboksilase pada malam hari (stomata terbuka), lalu dilepas kembali di siang hari agar Siklus Calvin berjalan dengan bantuan produk Reaksi Terang."
           }
         ]
       }
     }
   };
 
-  // 2. Generator Otomatis 3 Paket (SMP vs SMA/PT) bagi Seluruh Modul DATA_SIMULASI
+  // 2. Generator Otomatis 3 Paket (SMP vs SMA/PT, masing-masing 3 Butir) bagi Seluruh Modul DATA_SIMULASI
   function getDiagnosticItemsForModule(mod, jenjang, paketNum) {
     const customBank = loadState().customQuestions[mod.judul] || [];
     const jKey = jenjang === "smp" ? "smp" : "smapt";
@@ -1323,10 +1923,10 @@
     const isFisika = mod.kategori === "Fisika";
     const isSmp = jKey === "smp";
 
-    // Diferensiasi fokus 3 paket otomatis:
-    // Paket 1: Konsep Dasar & Identifikasi Variabel
-    // Paket 2: Hubungan Sebab-Akibat & Prediksi Perubahan Parameter
-    // Paket 3: Penerapan Kontekstual & Keterkaitan Lintas Konsep
+    // Diferensiasi fokus 3 paket otomatis (masing-masing 3 butir):
+    // Paket 1: Konsep Dasar, Identifikasi Variabel & Representasi Data
+    // Paket 2: Hubungan Sebab-Akibat, Prediksi Perubahan Parameter & Kesetimbangan
+    // Paket 3: Keterkaitan Lintas Konsep, Evaluasi Klaim & Penerapan Kontekstual
     const packTemplates = {
       1: [
         {
@@ -1392,6 +1992,34 @@
           tier2Correct: "1",
           miskonsepsiTag: "Tidak mengendalikan variabel kontrol saat menguji pengaruh suatu parameter",
           penjelasan: "Prinsip kontrol variabel memastikan validitas hubungan sebab-akibat antara variabel manipulasi dan variabel respons."
+        },
+        {
+          id: `auto-${jKey}-p1-3-${mod.judul}`,
+          konsep: isSmp ? `Membaca Pola Data ${mod.judul}` : `Interpretasi Grafik & Tren Kuantitatif ${mod.judul}`,
+          tier1Prompt: isSmp
+            ? `Ketika data hasil pengamatan ${mod.judul} dicatat dalam tabel dari percobaan pertama hingga kelima, langkah apa yang paling tepat untuk menarik kesimpulan?`
+            : `Dalam menganalisis grafik hubungan antara variabel bebas dan variabel terikat pada ${mod.judul}, bagaimana cara menentukan laju perubahan sesaat sistem?`,
+          tier1Options: isSmp
+            ? [
+                { key: "A", text: "Membandingkan pola perubahan angka secara menyeluruh dari awal hingga akhir percobaan." },
+                { key: "B", text: "Memilih satu angka terbesar saja dan mengabaikan data percobaan lainnya." },
+                { key: "C", text: "Mengubah angka hasil pengamatan agar sesuai dengan dugaan awal sebelum praktikum." }
+              ]
+            : [
+                { key: "A", text: "Menentukan kemiringan (gradien) garis singgung kurva pada titik keadaan yang ditinjau." },
+                { key: "B", text: "Mengalikan nilai ordinat maksimum dengan nilai absis minimum pada grafik." },
+                { key: "C", text: "Menganggap kemiringan kurva selalu bernilai konstan meskipun kurva melengkung." }
+              ],
+          tier1Correct: "A",
+          tier2Prompt: "Alasan ilmiah yang mendasari analisis data tersebut adalah...",
+          tier2Options: [
+            { key: "1", text: "Kesimpulan ilmiah yang sahih dibangun dari pola konsisten seluruh data empiris yang terukur." },
+            { key: "2", text: "Data yang berbeda dari dugaan awal boleh dihapus tanpa alasan metodologis." },
+            { key: "3", text: "Satu titik pengukuran tunggal sudah cukup mewakili perilaku keseluruhan sistem." }
+          ],
+          tier2Correct: "1",
+          miskonsepsiTag: "Menarik kesimpulan dari satu titik data atau mengabaikan tren keseluruhan",
+          penjelasan: `Analisis pola data dan gradien perubahan pada ${mod.judul} mengungkapkan hukum fungsional yang mengatur fenomena tersebut.`
         }
       ],
       2: [
@@ -1450,6 +2078,34 @@
           tier2Correct: "1",
           miskonsepsiTag: "Menganggap model ideal tidak berlaku di dunia nyata atau sebaliknya melupakan asumsi idealisasi",
           penjelasan: "Model ideal mengisolasi mekanisme utama agar mudah dianalisis, sedangkan sistem nyata menyertakan faktor lingkungan tambahan."
+        },
+        {
+          id: `auto-${jKey}-p2-3-${mod.judul}`,
+          konsep: isSmp ? `Kondisi Seimbang pada ${mod.judul}` : `Keadaan Tunak (Steady-State) pada ${mod.judul}`,
+          tier1Prompt: isSmp
+            ? `Pada pengamatan ${mod.judul}, kapan suatu sistem dikatakan berada dalam keadaan seimbang atau stabil?`
+            : `Apa ciri utama kondisi tunak (steady-state) atau kesetimbangan dinamis pada sistem ${mod.judul}?`,
+          tier1Options: isSmp
+            ? [
+                { key: "A", text: "Ketika pengaruh yang bekerja saling mengimbangi sehingga tidak ada perubahan mendadak." },
+                { key: "B", text: "Ketika seluruh bagian penyusun sistem menghilang dari ruang pengamatan." },
+                { key: "C", text: "Ketika faktor penggerak dinaikkan terus-menerus tanpa batas." }
+              ]
+            : [
+                { key: "A", text: "Laju perubahan neto variabel keadaan terhadap waktu bernilai nol akibat kesetimbangan fluks." },
+                { key: "B", text: "Seluruh proses mikroskopis maupun pertukaran energi di dalam sistem berhenti total." },
+                { key: "C", text: "Variabel keadaan berosilasi tak terkendali menuju nilai tak berhingga." }
+              ],
+          tier1Correct: "A",
+          tier2Prompt: "Alasan ilmiah yang membedakan keadaan tunak dari ketiadaan proses adalah...",
+          tier2Options: [
+            { key: "1", text: "Proses masuk dan keluar tetap berlangsung dengan laju yang sama sehingga keadaan makroskopis tampak tetap." },
+            { key: "2", text: "Keadaan stabil hanya dapat terjadi apabila tidak ada energi maupun gaya sama sekali." },
+            { key: "3", text: "Sistem yang stabil tidak dipengaruhi oleh gangguan eksternal sebesar apa pun." }
+          ],
+          tier2Correct: "1",
+          miskonsepsiTag: "Mengira kesetimbangan dinamis / steady-state berarti seluruh proses terhenti total",
+          penjelasan: `Pada ${mod.judul}, keadaan seimbang/tunak tercapai ketika laju proses berlawanan saling mengimbangi.`
         }
       ],
       3: [
@@ -1508,6 +2164,34 @@
           tier2Correct: "1",
           miskonsepsiTag: "Menerima klaim tanpa verifikasi hubungan variabel",
           penjelasan: `Pengujian langsung pada simulasi ${mod.judul} membuktikan adanya ketergantungan terukur antara parameter masukan dan keluaran sistem.`
+        },
+        {
+          id: `auto-${jKey}-p3-3-${mod.judul}`,
+          konsep: isSmp ? `Penerapan Teknologi ${mod.judul}` : `Optimalisasi Rancangan Berbasis ${mod.judul}`,
+          tier1Prompt: isSmp
+            ? `Bagaimana pemahaman konsep ${mod.judul} membantu manusia merancang alat atau solusi yang bermanfaat dalam kehidupan sehari-hari?`
+            : `Dalam merancang rekayasa sistem berbasis prinsip ${mod.judul}, pertimbangan utama manakah yang menjamin efisiensi dan keselamatan operasi?`,
+          tier1Options: isSmp
+            ? [
+                { key: "A", text: "Dengan mengatur faktor-faktor utama sesuai aturan alam agar alat bekerja aman dan efektif." },
+                { key: "B", text: "Dengan mengabaikan sifat bahan dan aturan alam saat membuat alat baru." },
+                { key: "C", text: "Dengan menebak ukuran komponen tanpa melakukan pengujian terlebih dahulu." }
+              ]
+            : [
+                { key: "A", text: "Menyesuaikan parameter operasional dalam batas stabilitas teoretis serta meminimalkan rugi-rugi disipatif." },
+                { key: "B", text: "Mengabaikan batas ambang material karena efisiensi konversi selalu mencapai 100%." },
+                { key: "C", text: "Menghilangkan seluruh mekanisme umpan balik agar sistem bekerja tanpa kendali." }
+              ],
+          tier1Correct: "A",
+          tier2Prompt: "Alasan ilmiah yang menghubungkan konsep sains dengan rekayasa teknologi adalah...",
+          tier2Options: [
+            { key: "1", text: "Penerapan hukum sains memungkinkan prediksi kinerja dan pencegahan kegagalan sistem secara terukur." },
+            { key: "2", text: "Teknologi modern bekerja terlepas dari prinsip dasar fisika dan biologi." },
+            { key: "3", text: "Efisiensi sistem nyata selalu sempurna tanpa kehilangan energi ke lingkungan." }
+          ],
+          tier2Correct: "1",
+          miskonsepsiTag: "Memisahkan pemahaman konsep teoretis dari batasan praktis dan efisiensi rekayasa",
+          penjelasan: `Penguasaan prinsip ${mod.judul} menjadi dasar perancangan aplikasi nyata yang efektif, efisien, dan aman.`
         }
       ]
     };
@@ -1647,27 +2331,7 @@
     }, 1000);
   }
 
-  // 5. Inject Style & Tombol Toolbar di Samping Contoh Lembar Kerja / Glosarium
-  function injectStyles() {
-    if (document.getElementById("diagnostik-addon-styles")) return;
-    const style = document.createElement("style");
-    style.id = "diagnostik-addon-styles";
-    style.textContent = `
-      @media print {
-        body > *:not(#diagnostik-print-root) { display: none !important; }
-        #diagnostik-print-root {
-          display: block !important;
-          background: #ffffff !important;
-          color: #1c1917 !important;
-          padding: 12mm !important;
-          font-family: system-ui, -apple-system, sans-serif;
-        }
-        .diag-no-print { display: none !important; }
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
+  // 5. Inject Tombol Toolbar di Samping Contoh Lembar Kerja / Glosarium
   function injectToolbarButton() {
     if (document.getElementById("btn-open-diagnostik")) return;
 
@@ -1686,7 +2350,7 @@
       .trim() + " px-2 py-1 text-[11px] font-semibold rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 inline-flex items-center gap-1 whitespace-nowrap transition-all";
     btn.style.marginLeft = "0.25rem";
     btn.innerHTML = `<span aria-hidden="true">🧠</span> <span>Diagnostik</span>`;
-    btn.title = "Diagnostik Miskonsepsi Cepat (SMP vs SMA/PT • 3 Paket • Pewaktu 3 Menit)";
+    btn.title = "Diagnostik Miskonsepsi Cepat (SMP vs SMA/PT • 3 Paket @ 3 Butir • Pewaktu 3 Menit)";
 
     btn.addEventListener("click", () => openDiagnostikModal());
     anchorBtn.insertAdjacentElement("afterend", btn);
@@ -1712,7 +2376,7 @@
 
     const modal = document.createElement("div");
     modal.id = "diagnostik-modal";
-    modal.className = "diag-no-print fixed inset-0 z-[9999] hidden bg-stone-950/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-5";
+    modal.className = "fixed inset-0 z-[9999] hidden bg-stone-950/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-5";
     modal.innerHTML = `
       <div class="max-w-5xl mx-auto bg-[#FAF6F0] text-stone-900 rounded-2xl shadow-2xl border border-stone-300 overflow-hidden my-2">
         <!-- Header -->
@@ -1720,7 +2384,7 @@
           <div class="flex items-center gap-3">
             <span class="bg-amber-400 text-stone-950 font-extrabold text-xs px-2.5 py-1 rounded-lg">TWO-TIER CHECK</span>
             <div>
-              <h2 class="font-bold text-base sm:text-lg leading-tight">Diagnostik Miskonsepsi Cepat (3 Paket • Pewaktu 3 Menit)</h2>
+              <h2 class="font-bold text-base sm:text-lg leading-tight">Diagnostik Miskonsepsi Cepat (3 Paket @ 3 Butir • Pewaktu 3 Menit)</h2>
               <p class="text-xs text-stone-300">Diferensiasi SMP vs SMA/PT • Tingkat 1: Konsep &amp; Tingkat 2: Alasan Ilmiah</p>
             </div>
           </div>
@@ -1793,11 +2457,6 @@
       </div>
     `;
     document.body.appendChild(modal);
-
-    const printRoot = document.createElement("div");
-    printRoot.id = "diagnostik-print-root";
-    printRoot.className = "hidden";
-    document.body.appendChild(printRoot);
 
     document.getElementById("diag-btn-close").addEventListener("click", closeDiagnostikModal);
     modal.addEventListener("click", (e) => {
@@ -1973,9 +2632,6 @@
               <button type="button" id="diag-btn-download-pdf" class="bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow transition">
                 📥 Unduh Laporan (.PDF)
               </button>
-              <button type="button" id="diag-btn-print-report" class="bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
-                🖨️ Cetak A4
-              </button>
               ${
                 uiState.phase === "pre"
                   ? `<a href="${simUrl}" target="_blank" rel="noopener" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition">🚀 Uji di Simulasi</a>`
@@ -2113,7 +2769,7 @@
     const footerActionHtml = !uiState.submitted
       ? `
       <div class="mt-5 flex flex-wrap items-center justify-between gap-3 bg-white border border-stone-300 rounded-2xl p-4">
-        <p class="text-xs text-stone-600">Lengkapi pilihan Tingkat 1 dan Tingkat 2 sebelum waktu 3 menit habis.</p>
+        <p class="text-xs text-stone-600">Lengkapi pilihan Tingkat 1 dan Tingkat 2 pada ketiga butir sebelum waktu 3 menit habis.</p>
         <button type="button" id="diag-btn-submit" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow transition">
           ✅ Selesai &amp; Analisis Profil Konsepsi
         </button>
@@ -2171,14 +2827,6 @@
       downloadPdfBtn.addEventListener("click", () => {
         const st = loadState();
         if (st.history[0]) exportDiagnosticToPdf(st.history[0]);
-      });
-    }
-
-    const printReportBtn = document.getElementById("diag-btn-print-report");
-    if (printReportBtn) {
-      printReportBtn.addEventListener("click", () => {
-        const st = loadState();
-        if (st.history[0]) printDiagnosticReport(st.history[0]);
       });
     }
   }
@@ -2266,13 +2914,12 @@
             ${r.phase === "pre" ? "Pre-Test" : "Post-Test"}
           </span>
         </td>
-        <td class="px-2 py-2 text-xs font-bold text-emerald-800 text-center">${r.counts.PK}</td>
-        <td class="px-2 py-2 text-xs font-bold text-amber-800 text-center">${r.counts.MKT}</td>
-        <td class="px-2 py-2 text-xs font-bold text-sky-800 text-center">${r.counts.KP}</td>
-        <td class="px-2 py-2 text-xs font-bold text-rose-800 text-center">${r.counts.MK + (r.counts.KS || 0)}</td>
+        <td class="px-2.5 py-2 text-xs font-bold text-emerald-800 text-center">${r.counts.PK}</td>
+        <td class="px-2.5 py-2 text-xs font-bold text-amber-800 text-center">${r.counts.MKT}</td>
+        <td class="px-2.5 py-2 text-xs font-bold text-sky-800 text-center">${r.counts.KP}</td>
+        <td class="px-2.5 py-2 text-xs font-bold text-rose-800 text-center">${r.counts.MK + (r.counts.KS || 0)}</td>
         <td class="px-2.5 py-2 text-right whitespace-nowrap">
-          <button type="button" data-pdf-idx="${idx}" class="diag-row-pdf bg-rose-700 hover:bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">📥 .PDF</button>
-          <button type="button" data-print-idx="${idx}" class="diag-row-print bg-stone-200 hover:bg-stone-300 text-stone-900 text-[11px] font-bold px-2 py-1 rounded-lg ml-1 transition">🖨️</button>
+          <button type="button" data-pdf-idx="${idx}" class="diag-row-pdf bg-rose-700 hover:bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">📥 Unduh .PDF</button>
         </td>
       </tr>`
       )
@@ -2300,10 +2947,10 @@
                 <th class="px-2.5 py-2">Peserta</th>
                 <th class="px-2.5 py-2">Topik, Jenjang &amp; Paket</th>
                 <th class="px-2.5 py-2">Tahap</th>
-                <th class="px-2 py-2 text-center">PK</th>
-                <th class="px-2 py-2 text-center">MKT</th>
-                <th class="px-2 py-2 text-center">KP</th>
-                <th class="px-2 py-2 text-center">MK</th>
+                <th class="px-2.5 py-2 text-center">PK</th>
+                <th class="px-2.5 py-2 text-center">MKT</th>
+                <th class="px-2.5 py-2 text-center">KP</th>
+                <th class="px-2.5 py-2 text-center">MK</th>
                 <th class="px-2.5 py-2 text-right">Laporan</th>
               </tr>
             </thead>
@@ -2321,13 +2968,6 @@
       btn.addEventListener("click", () => {
         const idx = parseInt(btn.getAttribute("data-pdf-idx"), 10);
         if (rows[idx]) exportDiagnosticToPdf(rows[idx]);
-      });
-    });
-
-    container.querySelectorAll(".diag-row-print").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = parseInt(btn.getAttribute("data-print-idx"), 10);
-        if (rows[idx]) printDiagnosticReport(rows[idx]);
       });
     });
 
@@ -2349,7 +2989,7 @@
       <div class="bg-white border border-stone-300 rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="border-b border-stone-200 pb-2">
           <h3 class="text-sm font-extrabold text-stone-900">Tambah Butir Two-Tier Kustom untuk: ${escapeHtml(mod.judul)}</h3>
-          <p class="text-xs text-stone-600">Butir soal tersimpan otomatis di browser ini dan muncul pada Paket 1 topik terpilih.</p>
+          <p class="text-xs text-stone-600">Butir soal tersimpan otomatis di browser ini dan ditambahkan pada Paket 1 topik terpilih.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -2462,7 +3102,7 @@
     });
   }
 
-  // 9. Ekspor Laporan Diagnostik Langsung ke File .PDF (jsPDF dengan fallback Cetak PDF A4)
+  // 9. Ekspor Laporan Diagnostik Langsung ke File .PDF (jsPDF)
   async function loadJsPdfLib() {
     if (window.jspdf && window.jspdf.jsPDF) return window.jspdf.jsPDF;
     return new Promise((resolve, reject) => {
@@ -2501,12 +3141,14 @@
       .replace(/ρ/g, "rho")
       .replace(/μ/g, "mu")
       .replace(/η/g, "eta")
+      .replace(/π/g, "pi")
       .replace(/√/g, "akar ")
       .replace(/∫/g, "integral ")
       .replace(/[^\x20-\x7E]/g, " ");
   }
 
   async function exportDiagnosticToPdf(record) {
+    if (!record) return;
     try {
       const JsPDF = await loadJsPdfLib();
       const doc = new JsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
@@ -2640,7 +3282,7 @@
       const safeStudent = sanitizePdfText(record.studentName).replace(/[^a-zA-Z0-9]+/g, "_");
       doc.save(`Diagnostik_${safeName}_${safeStudent}.pdf`);
     } catch (err) {
-      printDiagnosticReport(record);
+      alert("Gagal memuat pustaka pembuat PDF (jsPDF). Pastikan perangkat terhubung ke internet lalu coba unduh kembali.");
     }
   }
 
@@ -2674,47 +3316,6 @@
     URL.revokeObjectURL(url);
   }
 
-  function printDiagnosticReport(record) {
-    if (!record) return;
-    const printRoot = document.getElementById("diagnostik-print-root");
-    printRoot.innerHTML = `
-      <h2 style="margin:0 0 4px 0;font-size:18px;">LAPORAN DIAGNOSTIK KONSEPSI (TWO-TIER CONCEPT CHECK)</h2>
-      <p style="margin:0 0 12px 0;font-size:12px;color:#57534e;">PortaSimuSa • Waktu: ${escapeHtml(record.timestamp)} • Durasi: ${escapeHtml(record.durationUsed || "-")} / 03:00</p>
-      <p style="font-size:13px;">
-        <strong>Nama:</strong> ${escapeHtml(record.studentName)} &nbsp;|&nbsp;
-        <strong>Kelas/NIM:</strong> ${escapeHtml(record.studentClass)} &nbsp;|&nbsp;
-        <strong>Jenjang:</strong> ${escapeHtml(record.jenjang || "-")} &nbsp;|&nbsp;
-        <strong>Paket:</strong> ${record.paket || 1}<br/>
-        <strong>Topik:</strong> ${escapeHtml(record.modul)} (${record.phase === "pre" ? "Pre-Test" : "Post-Test"})
-      </p>
-      <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;">
-        <thead>
-          <tr style="background:#292524;color:#fff;">
-            <th style="border:1px solid #a8a29e;padding:6px;text-align:left;">Konsep</th>
-            <th style="border:1px solid #a8a29e;padding:6px;text-align:center;">Jawaban (T1 / T2)</th>
-            <th style="border:1px solid #a8a29e;padding:6px;text-align:left;">Kategori Profil Konsepsi &amp; Penjelasan</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${record.details
-            .map(
-              (d) => `
-            <tr>
-              <td style="border:1px solid #a8a29e;padding:6px;vertical-align:top;"><strong>${escapeHtml(d.konsep)}</strong></td>
-              <td style="border:1px solid #a8a29e;padding:6px;text-align:center;vertical-align:top;">${escapeHtml(d.t1)} / ${escapeHtml(d.t2)}</td>
-              <td style="border:1px solid #a8a29e;padding:6px;vertical-align:top;">
-                <strong>${escapeHtml(d.label)}</strong><br/>
-                <span style="color:#44403c;">${escapeHtml(d.penjelasan || "")}</span>
-              </td>
-            </tr>`
-            )
-            .join("")}
-        </tbody>
-      </table>
-    `;
-    window.print();
-  }
-
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -2743,11 +3344,9 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
-      injectStyles();
       injectToolbarButton();
     });
   } else {
-    injectStyles();
     injectToolbarButton();
   }
 })();
