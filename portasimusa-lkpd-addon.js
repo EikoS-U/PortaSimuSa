@@ -409,7 +409,7 @@
           <div class="flex items-center gap-3">
             <span class="bg-amber-400 text-stone-950 font-extrabold text-xs px-2.5 py-1 rounded-lg">PORTASIMUSA</span>
             <div>
-              <h2 class="font-bold text-base sm:text-lg leading-tight">Generator Lembar Kerja Otomatis (LKPD / LKM)</h2>
+              <h2 class="font-bold text-base sm:text-lg leading-tight">Generator Lembar Kerja</h2>
               <p class="text-xs text-indigo-200">Menyesuaikan Simulasi, Jenjang (SMP / SMA / Perguruan Tinggi), &amp; Pendekatan Pedagogis</p>
             </div>
           </div>
