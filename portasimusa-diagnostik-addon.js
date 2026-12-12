@@ -6673,10 +6673,10 @@
       btn = document.createElement("button");
       btn.id = "ps-toolbar-diagnostik-btn";
       btn.type = "button";
+      btn.className = "inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold text-indigo-800 dark:text-indigo-200 transition cursor-pointer shadow-xs whitespace-nowrap";
       btn.innerHTML = `<span aria-hidden="true">🧠</span><span>Tes Diagnostik</span>`;
       btn.title = "Instrumen Diagnostik Two-Tier (Paket 1–3 • Pewaktu 3 Menit • Laporan PDF)";
       btn.addEventListener("click", () => openModal());
-      btn.className = "inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/70 dark:hover:bg-teal-900/70 border border-teal-200 dark:border-teal-800 text-[11px] font-bold text-teal-800 dark:text-teal-200 transition cursor-pointer shadow-xs whitespace-nowrap";
     }
 
     // Jika tombol sudah terpasang tetapi belum tepat di sebelah targetAnchor (misal Contoh Lembar Kerja baru dimuat), pindahkan posisinya
