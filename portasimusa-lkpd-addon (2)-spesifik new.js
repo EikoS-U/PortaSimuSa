@@ -1,0 +1,2751 @@
+/**
+ * PortaSimuSa — Add-on Generator Lembar Kerja (LKPD / LKM) Mandiri (v5)
+ * Mengimplementasikan 4 Identitas Pedagogis secara penuh pada struktur A–E:
+ * 1. Inkuiri Terbimbing (Menyelidiki / Investigate)
+ * 2. POE: Predict – Observe – Explain (Memprediksi dan Menjelaskan)
+ * 3. Konflik Kognitif (Mengevaluasi dan Merekonstruksi + Two-Tier Terbuka)
+ * 4. STEM (Merancang dan Mengoptimalkan berbasis Engineering Design Process)
+ *
+ * Cara pasang tanpa mengubah kode/tampilan lama:
+ * Cukup tambahkan <script src="portasimusa-lkpd-addon.js?v=5"></script> tepat sebelum </body> di index.html Anda.
+ */
+(function () {
+  "use strict";
+
+  // Helper aman untuk mengekstrak nama & tahun tokoh (mencegah [object Object])
+  function formatTokoh(tokoh, includeYear = true) {
+    if (!tokoh) return "para ilmuwan sains";
+    if (typeof tokoh === "string") return tokoh;
+    if (typeof tokoh === "object") {
+      const nama = tokoh.nama || tokoh.name || "";
+      const tahun = tokoh.tahun || tokoh.year || "";
+      if (nama && tahun && includeYear) return `${nama} (${tahun})`;
+      if (nama) return nama;
+    }
+    return "para ilmuwan sains";
+  }
+
+  // Helper notifikasi ringan pengganti alert()
+  function notifyUser(message, isError = false) {
+    if (typeof window.showToast === "function") {
+      window.showToast(message);
+      return;
+    }
+    let toast = document.getElementById("lkpd-addon-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "lkpd-addon-toast";
+      toast.style.cssText =
+        "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10050;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,0.25);transition:opacity 0.25s ease;";
+      document.body.appendChild(toast);
+    }
+    toast.style.backgroundColor = isError ? "#991b1b" : "#1e1b4b";
+    toast.style.color = "#ffffff";
+    toast.textContent = message;
+    toast.style.opacity = "1";
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.style.opacity = "0";
+    }, 3500);
+  }
+
+  // Helper untuk memisahkan teks multiline menjadi daftar item bersih
+  function parseLines(text) {
+    if (!text) return [];
+    return text
+      .split(/\r?\n/)
+      .map((line) => line.replace(/^\d+[\.\)]\s*/, "").trim())
+      .filter((line) => line.length > 0);
+  }
+
+  // Helper istilah subjek & pengajar sesuai jenjang (SMP/SMA -> Murid/Guru, PT -> Mahasiswa/Dosen)
+  function getTerm(jenjang) {
+    if (jenjang === "pt") {
+      return {
+        subjek: "mahasiswa",
+        SubjekCap: "Mahasiswa",
+        pengajar: "dosen",
+        PengajarCap: "Dosen",
+        doc: "LEMBAR KERJA MAHASISWA (LKM)",
+        idField: "NIM / Kelompok",
+        pesertaLabel: "Nama Mahasiswa",
+        pengampuLabel: "Dosen Pengampu"
+      };
+    }
+    return {
+      subjek: "murid",
+      SubjekCap: "Murid",
+      pengajar: "guru",
+      PengajarCap: "Guru",
+      doc: "LEMBAR KERJA MURID (LKM)",
+      idField: "Kelas / Kelompok",
+      pesertaLabel: "Nama Murid",
+      pengampuLabel: "Guru Pengampu"
+    };
+  }
+
+  // =========================================================================
+  // 1. PROFIL SPESIFIK MENDALAM UNTUK MODUL-MODUL UTAMA (4 PENDEKATAN × 3 JENJANG)
+  // =========================================================================
+  const SPECIFIC_PROFILES = {
+    "Fotosintesis & Reproduksi Tumbuhan": {
+      smp: {
+        varBebas: "Warna / panjang gelombang cahaya (ungu-biru, hijau, merah)",
+        varTerikat: "Tingkat penyerapan klorofil & jumlah gelembung oksigen (O₂)",
+        varKontrol: "Jenis tumbuhan air, suhu air, dan jarak lampu ke tumbuhan",
+        tujuan: {
+          inkuiri: [
+            "Menyelidiki pengaruh perbedaan warna cahaya terhadap penyerapan klorofil dan jumlah gelembung O₂ melalui pengumpulan data simulasi.",
+            "Menguji hipotesis mengenai warna cahaya paling efektif dalam fotosintesis serta mengidentifikasi peran bagian bunga pada pembuahan."
+          ],
+          poe: [
+            "Memprediksi warna cahaya yang menghasilkan gelembung oksigen (O₂) terbanyak beserta alasannya sebelum menjalankan simulasi.",
+            "Mengamati hasil eksperimen virtual dan menjelaskan kesesuaian atau perbedaan antara prediksi awal dengan data penyerapan klorofil."
+          ],
+          miskonsepsi: [
+            "Mengungkap konsepsi awal tentang sumber makanan utama tumbuhan dan peran cahaya hijau pada daun.",
+            "Mengevaluasi konsepsi awal berdasarkan bukti simulasi dan merekonstruksi pemahaman ilmiah mengenai fotosintesis."
+          ],
+          stem: [
+            "Menganalisis masalah pertumbuhan tanaman dalam ruangan (indoor farming) dan mengeksplorasi pengaturan spektrum cahaya pada simulasi.",
+            "Memilih kombinasi warna cahaya paling hemat energi untuk memaksimalkan produksi oksigen dan fotosintesis tanaman."
+          ]
+        },
+        inkuiri: {
+          pertanyaanApa:
+            "Apa pengaruh perbedaan warna cahaya (ungu-biru, hijau, dan merah) terhadap tingkat penyerapan klorofil dan jumlah gelembung oksigen (O₂) yang dihasilkan tumbuhan?",
+          langkah: [
+            "Pindai QR Code di pojok kanan atas untuk membuka simulasi Fotosintesis & Reproduksi Tumbuhan.",
+            "[Selaras Tujuan 1] Rancang pengujian untuk 4 variasi warna/kondisi cahaya sambil menjaga kondisi tumbuhan tetap, lalu catat hasilnya pada tabel penyelidikan.",
+            "[Selaras Tujuan 2] Amati bagian Reaksi Fotosintesis dan Reproduksi Tumbuhan untuk mencatat input-output proses dan peran bagian bunga."
+          ],
+          tabelHeader: ["Percobaan", "Variabel Bebas (Warna Cahaya)", "Variabel Terikat (Serapan & Gelembung O₂)", "Variabel Kontrol", "Hasil Pengamatan"],
+          tabelRows: [
+            ["1", "Cahaya Ungu – Biru (± 440 nm)", "", "Tumbuhan & suhu tetap", ""],
+            ["2", "Cahaya Hijau (± 540 nm)", "", "Tumbuhan & suhu tetap", ""],
+            ["3", "Cahaya Merah (± 660 nm)", "", "Tumbuhan & suhu tetap", ""],
+            ["4", "Cahaya Putih / Gabungan", "", "Tumbuhan & suhu tetap", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Berdasarkan pola data tabel penyelidikanmu, bagaimana hubungan antara warna cahaya dengan banyaknya gelembung O₂ yang terbentuk?",
+            "[Terkait Tujuan 2] Apakah data simulasi mendukung atau menolak hipotesis awalmu pada Bagian A? Jelaskan bukti empiris dan mekanisme fotosintesisnya!"
+          ],
+          transfer:
+            "Jika variabel kontrol diubah dengan menempatkan tumbuhan pada cahaya merah optimal tetapi kadar CO₂ di dalam air dibuat sangat rendah (hampir nol), bagaimana perubahan jumlah gelembung O₂ yang terjadi? Jelaskan batas keberlakuan kesimpulanmu!"
+        },
+        poe: {
+          situasiAwal:
+            "Sebuah tumbuhan air disinari secara bergantian dengan cahaya ungu-biru (± 440 nm), cahaya hijau (± 540 nm), dan cahaya merah (± 660 nm) pada intensitas yang sama.",
+          pertanyaanPrediksi:
+            "Warna cahaya manakah yang akan menghasilkan gelembung oksigen (O₂) paling banyak dan paling sedikit? Jelaskan alasan ilmiahmu sebelum menjalankan simulasi!",
+          langkah: [
+            "Pastikan kamu sudah menuliskan prediksi dan memilih tingkat keyakinan pada Bagian A SEBELUM menjalankan simulasi.",
+            "[Selaras Tujuan 1] Jalankan simulasi untuk ketiga kondisi warna cahaya dan catat hasil pengamatanmu berdampingan dengan prediksi awal.",
+            "[Selaras Tujuan 2] Periksa apakah hasil pengamatan pada grafik spektrum serapan klorofil sesuai atau berbeda dengan prediksimu."
+          ],
+          tabelHeader: ["Kondisi Eksperimen", "Prediksi Awal (Bagian A)", "Hasil Pengamatan Simulasi", "Kesesuaian & Bukti Data"],
+          tabelRows: [
+            ["Cahaya Ungu – Biru (± 440 nm)", "", "", ""],
+            ["Cahaya Hijau (± 540 nm)", "", "", ""],
+            ["Cahaya Merah (± 660 nm)", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bandingkan prediksi awalmu pada Bagian A dengan hasil pengamatan di Bagian B: pada warna cahaya mana prediksimu sesuai atau berbeda?",
+            "[Terkait Tujuan 2] Berdasarkan bukti penyerapan klorofil pada simulasi, jelaskan mengapa perbedaan jumlah gelembung O₂ tersebut terjadi!"
+          ],
+          miniPoe:
+            "Fenomena Baru (Mini-POE): Jika sehelai daun yang biasanya hijau ditutup kertas hitam rapat selama 3 hari lalu diuji fotosintesisnya, bagaimana prediksimu terhadap produksi glukosa dan O₂? Apakah penjelasanmu pada Bagian C tetap konsisten berlaku di sini?"
+        },
+        konflik: {
+          fenomena:
+            "Banyak orang beranggapan bahwa daun berwarna hijau karena klorofil menyerap cahaya hijau paling banyak, serta tumbuhan memperoleh makanan utamanya dari tanah melalui akar.",
+          pertanyaanDiagnostik:
+            "Menurutmu, dari manakah bahan utama pembentuk makanan (glukosa) tumbuhan berasal, dan mengapa daun tampak berwarna hijau? Tuliskan klaim awalmu serta perkiraanmu jika tumbuhan hanya diberi cahaya hijau!",
+          langkah: [
+            "Tuliskan konsepsi awalmu secara jujur pada Bagian A terlebih dahulu.",
+            "[Selaras Tujuan 1] Uji kondisi cahaya hijau, cahaya merah/biru, serta input H₂O dan CO₂ pada simulasi, lalu bandingkan dengan konsepsi awalmu.",
+            "[Selaras Tujuan 2] Tandai secara spesifik bagian konsepsi awalmu yang sesuai maupun yang bertentangan dengan bukti simulasi."
+          ],
+          tabelHeader: ["Kondisi Simulasi", "Konsepsi Awal (Bagian A)", "Hasil & Bukti Simulasi", "Letak Kesesuaian / Ketidaksesuaian"],
+          tabelRows: [
+            ["Tumbuhan disinari cahaya hijau (± 540 nm)", "", "", ""],
+            ["Tumbuhan disinari cahaya merah/biru", "", "", ""],
+            ["Input bahan baku reaksi fotosintesis (H₂O & CO₂)", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bagian manakah dari konsepsi awalmu pada Bagian A yang tidak mampu menjelaskan bukti simulasi pada tabel Bagian B? Mengapa demikian?",
+            "[Terkait Tujuan 2] Rumuskan konsepsi baru yang lebih tepat mengenai sumber makanan tumbuhan dan peran warna cahaya dalam fotosintesis!"
+          ],
+          twoTierSkenario:
+            "Situasi Baru: Dua tanaman identik ditanam dalam pot tertutup transparan. Tanaman P disinari lampu LED hijau penuh, sedangkan Tanaman Q disinari lampu LED campuran merah-biru dengan suplai air dan CO₂ cukup."
+        },
+        stem: {
+          masalahAutentik:
+            "Sebuah kebun sayur vertikal dalam ruangan (indoor vertical farm) mengalami tagihan listrik tinggi karena memakai lampu putih penuh 24 jam, sementara pertumbuhan daun selada masih lambat.",
+          sains: "Spektrum absorpsi klorofil (puncak biru 440 nm & merah 660 nm) dan reaksi fotosintesis.",
+          teknologi: "Simulasi Spektrum Fotosintesis & lampu LED pertanian terkendali.",
+          rekayasa: "Memilih kombinasi panjang gelombang LED untuk memaksimalkan laju O₂ dengan daya minimal.",
+          matematika: "Membandingkan rasio jumlah gelembung O₂ terhadap konsumsi energi relatif tiap warna.",
+          kriteriaBatasan:
+            "Kriteria: Laju pembentukan gelembung O₂ tinggi (>80% kondisi optimal). Batasan: Tidak menggunakan spektrum cahaya yang tidak diserap klorofil agar hemat daya.",
+          langkah: [
+            "Identifikasi kebutuhan kebun vertikal dan kriteria desain pada Bagian A.",
+            "[Selaras Tujuan 1] Uji 4 alternatif pengaturan cahaya pada simulasi sebagai purwarupa virtual dan catat kinerja gelembung O₂ pada tabel.",
+            "[Selaras Tujuan 2] Evaluasi alternatif mana yang paling memenuhi kriteria efisiensi cahaya tanpa membuang energi pada spektrum hijau."
+          ],
+          tabelHeader: ["Alternatif Rancangan", "Parameter Diubah (Spektrum)", "Parameter Dipertahankan", "Kinerja Simulasi (Gelembung O₂)", "Pemenuhan Kriteria & Batasan"],
+          tabelRows: [
+            ["Alternatif 1", "Hanya cahaya hijau (540 nm)", "Intensitas & tumbuhan", "", ""],
+            ["Alternatif 2", "Hanya cahaya merah (660 nm)", "Intensitas & tumbuhan", "", ""],
+            ["Alternatif 3", "Hanya cahaya biru (440 nm)", "Intensitas & tumbuhan", "", ""],
+            ["Alternatif 4", "Kombinasi Merah + Biru", "Intensitas & tumbuhan", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Alternatif rancangan manakah yang menghasilkan kinerja terbaik sekaligus paling efisien energi? Jelaskan trade-off jika hanya memakai satu warna cahaya!",
+            "[Terkait Tujuan 2] Tetapkan keputusan rancangan lampu LED terbaik untuk kebun vertikal tersebut berdasarkan bukti tabel dan prinsip fotosintesis!"
+          ],
+          improvePrompt:
+            "Evaluasi kelemahan jika tanaman hanya diberi cahaya merah-biru tanpa pengaturan kadar CO₂ ruangan, lalu usulkan satu perbaikan sistem (Improve)!"
+        },
+        lintasIlmu:
+          "Cahaya matahari terdiri atas berbagai panjang gelombang gelombang elektromagnetik. Jelaskan mengapa daun tampak berwarna hijau saat terkena cahaya putih berdasarkan pemantulan dan penyerapan cahaya!"
+      },
+      sma: {
+        varBebas: "Panjang gelombang cahaya (nm), intensitas cahaya, dan konsentrasi CO₂",
+        varTerikat: "Laju Reaksi Terang (ATP, NADPH, O₂) dan laju Siklus Calvin (glukosa)",
+        varKontrol: "Suhu lingkungan kloroplas dan jenis pigmen fotosintetik",
+        tujuan: {
+          inkuiri: [
+            "Menyelidiki pengaruh variasi panjang gelombang cahaya dan konsentrasi CO₂ terhadap efektivitas Reaksi Terang dan Siklus Calvin melalui simulasi.",
+            "Menguji hipotesis keterkaitan antara produk Reaksi Terang (ATP & NADPH) dengan fiksasi karbon pada Siklus Calvin serta pembuahan ganda."
+          ],
+          poe: [
+            "Memprediksi dampak penurunan konsentrasi CO₂ dan perubahan spektrum cahaya terhadap Reaksi Terang dan Siklus Calvin sebelum simulasi.",
+            "Mengamati hasil simulasi dan menjelaskan kesesuaian atau perbedaan antara prediksi awal dengan data keterkaitan tilakoid dan stroma."
+          ],
+          miskonsepsi: [
+            "Mengungkap konsepsi awal tentang sumber gas O₂ pada fotosintesis dan waktu terjadinya respirasi seluler pada tumbuhan.",
+            "Mengevaluasi konsepsi awal terhadap bukti simulasi dan merekonstruksi pemahaman tentang fotolisis air serta kopling Reaksi Terang–Siklus Calvin."
+          ],
+          stem: [
+            "Menganalisis masalah optimasi produktivitas fotobioreaktor mikroalga penghasil O₂ dan biomassa menggunakan prinsip fotosintesis.",
+            "Mengevaluasi kombinasi parameter panjang gelombang, intensitas cahaya, dan suplai CO₂ untuk merancang sistem fotobioreaktor optimal."
+          ]
+        },
+        inkuiri: {
+          pertanyaanApa:
+            "Apa pengaruh variasi panjang gelombang cahaya, intensitas cahaya, dan konsentrasi CO₂ terhadap laju Reaksi Terang dan Siklus Calvin pada kloroplas?",
+          langkah: [
+            "Buka simulasi Fotosintesis & Reproduksi Tumbuhan melalui QR Code.",
+            "[Selaras Tujuan 1] Lakukan penyelidikan sistematis dengan memvariasikan panjang gelombang cahaya dan konsentrasi CO₂ pada 4 percobaan di tabel.",
+            "[Selaras Tujuan 2] Amati bagian Reaksi Terang, Siklus Calvin, dan Pembuahan Ganda untuk melengkapi data input-output serta menguji hipotesismu."
+          ],
+          tabelHeader: ["Percobaan", "Variabel Bebas (Cahaya & CO₂)", "Variabel Terikat (Output Terang & Calvin)", "Variabel Kontrol", "Hasil Pengamatan"],
+          tabelRows: [
+            ["1", "λ = 440/660 nm, CO₂ Optimal", "", "Suhu & klorofil tetap", ""],
+            ["2", "λ = 540 nm (Hijau), CO₂ Optimal", "", "Suhu & klorofil tetap", ""],
+            ["3", "λ = 660 nm, CO₂ Sangat Rendah", "", "Suhu & klorofil tetap", ""],
+            ["4", "Cahaya Gelap (0 lx), CO₂ Optimal", "", "Suhu & klorofil tetap", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bagaimana pola hubungan antara ketersediaan ATP/NADPH dari Reaksi Terang dengan keberlangsungan Siklus Calvin berdasarkan data tabel?",
+            "[Terkait Tujuan 2] Apakah data penyelidikan mendukung hipotesis awalmu? Jelaskan bukti empiris dan mekanisme fotolisis H₂O serta pembuahan ganda!"
+          ],
+          transfer:
+            "Jika variabel kontrol suhu dinaikkan secara ekstrem hingga merusak struktur enzim RuBisCO meskipun cahaya dan CO₂ optimal, apa yang terjadi pada Siklus Calvin? Jelaskan batas keberlakuan kesimpulanmu!"
+        },
+        poe: {
+          situasiAwal:
+            "Kloroplas diberi cahaya merah (660 nm) dengan intensitas tinggi, namun suplai gas CO₂ di dalam stroma diturunkan hingga mendekati nol.",
+          pertanyaanPrediksi:
+            "Apa yang akan terjadi pada laju pelepasan O₂ di membran tilakoid dan pembentukan glukosa di stroma ketika CO₂ dihentikan meskipun cahaya tetap menyala? Jelaskan alasanmu!",
+          langkah: [
+            "Tuliskan prediksimu dan pilih tingkat keyakinan pada Bagian A SEBELUM membuka simulasi.",
+            "[Selaras Tujuan 1] Uji 3 skenario variasi cahaya dan CO₂ pada simulasi, lalu catat hasil pengamatan nyata pada tabel perbandingan.",
+            "[Selaras Tujuan 2] Identifikasi kesesuaian maupun perbedaan antara prediksimu dengan mekanisme Reaksi Terang, Siklus Calvin, dan Pembuahan Ganda."
+          ],
+          tabelHeader: ["Kondisi Eksperimen", "Prediksi Awal (Bagian A)", "Hasil Pengamatan Simulasi", "Kesesuaian & Bukti Data"],
+          tabelRows: [
+            ["Cahaya Merah (660 nm) + CO₂ Tinggi", "", "", ""],
+            ["Cahaya Merah (660 nm) + CO₂ Rendah", "", "", ""],
+            ["Cahaya Hijau (540 nm) + CO₂ Tinggi", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bandingkan prediksi awalmu dengan hasil simulasi pada kondisi CO₂ rendah: bagian mana yang sesuai dan bagian mana yang berbeda?",
+            "[Terkait Tujuan 2] Jelaskan secara biokimia mengapa terhentinya Siklus Calvin pada akhirnya juga menghambat laju Reaksi Terang (keterbatasan NADP⁺ dan ADP)!"
+          ],
+          miniPoe:
+            "Fenomena Baru (Mini-POE): Jika tumbuhan diberi air bertanda isotop oksigen berat (H₂¹⁸O) dan CO₂ biasa, gas O₂ jenis apakah yang terdeteksi keluar dari stomata? Prediksikan dan uji konsistensi penjelasanmu!"
+        },
+        konflik: {
+          fenomena:
+            "Sebagian besar murid meyakini bahwa gas oksigen (O₂) yang dilepaskan tumbuhan berasal dari pemecahan molekul CO₂, serta tumbuhan hanya berfotosintesis di siang hari dan baru bernapas (respirasi) di malam hari.",
+          pertanyaanDiagnostik:
+            "Dari molekul manakah (H₂O atau CO₂) atom oksigen pada gas O₂ berasal, dan kapan respirasi seluler terjadi pada tumbuhan? Tuliskan klaim awal dan alasanmu!",
+          langkah: [
+            "Ungkapkan konsepsi awalmu pada Bagian A sebelum melihat simulasi.",
+            "[Selaras Tujuan 1] Jalankan simulasi Reaksi Terang (fotolisis air) dan Siklus Calvin (fiksasi CO₂) untuk menguji klaim awalmu.",
+            "[Selaras Tujuan 2] Catat letak ketidaksesuaian antara konsepsi awal dengan alur atom O pada membran tilakoid dan stroma."
+          ],
+          tabelHeader: ["Kondisi Simulasi", "Konsepsi Awal (Bagian A)", "Hasil & Bukti Simulasi", "Letak Kesesuaian / Ketidaksesuaian"],
+          tabelRows: [
+            ["Pemecahan molekul H₂O pada Reaksi Terang", "", "", ""],
+            ["Pengikatan CO₂ oleh RuBisCO pada Siklus Calvin", "", "", ""],
+            ["Ketiadaan cahaya pada Reaksi Terang vs Siklus Calvin", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Mengapa anggapan bahwa O₂ berasal dari CO₂ bertentangan dengan bukti mekanisme Reaksi Terang dan Siklus Calvin pada simulasi?",
+            "[Terkait Tujuan 2] Bangun penjelasan baru yang akurat mengenai asal-usul O₂, peran ATP/NADPH, serta hasil pembuahan ganda (zigot 2n dan endosperma 3n)!"
+          ],
+          twoTierSkenario:
+            "Situasi Baru: Seorang peneliti memberi tumbuhan gas C¹⁸O₂ (oksigen berlabel) dan H₂¹⁶O (oksigen normal), lalu menyinarinya dengan cahaya merah 660 nm."
+        },
+        stem: {
+          masalahAutentik:
+            "Sebuah stasiun riset tertutup merancang fotobioreaktor mikroalga Chlorella untuk mendaur ulang CO₂ napas awak sekaligus memproduksi O₂ secara berkelanjutan dengan daya lampu terbatas.",
+          sains: "Fotolisis H₂O, puncak serapan klorofil a/b, serta stoikiometri Siklus Calvin.",
+          teknologi: "Simulasi Fotosintesis & kontroler LED spektrum sempit.",
+          rekayasa: "Mengoptimalkan laju evolusi O₂ per watt daya listrik pada fotobioreaktor.",
+          matematika: "Menghitung efisiensi konversi foton dan rasio input CO₂ terhadap output O₂.",
+          kriteriaBatasan:
+            "Kriteria: Evolusi O₂ maksimum dan fiksasi CO₂ stabil. Batasan: Fluks foton tidak boleh memicu fotoinhibisi dan menghindari panjang gelombang yang terbuang.",
+          langkah: [
+            "Rumuskan masalah desain fotobioreaktor, kriteria keberhasilan, dan batasannya pada Bagian A.",
+            "[Selaras Tujuan 1] Uji 4 konfigurasi spektrum dan suplai CO₂ pada simulasi dan catat kinerjanya di tabel.",
+            "[Selaras Tujuan 2] Analisis trade-off kinerja tiap alternatif untuk menetapkan rancangan fotobioreaktor terbaik."
+          ],
+          tabelHeader: ["Alternatif Rancangan", "Parameter Diubah", "Parameter Dipertahankan", "Hasil / Kinerja Simulasi", "Pemenuhan Kriteria & Batasan"],
+          tabelRows: [
+            ["Alternatif 1", "λ = 540 nm, CO₂ tinggi", "Volume kultur & suhu", "", ""],
+            ["Alternatif 2", "λ = 440 nm, CO₂ rendah", "Volume kultur & suhu", "", ""],
+            ["Alternatif 3", "λ = 660 nm, CO₂ optimal", "Volume kultur & suhu", "", ""],
+            ["Alternatif 4", "λ = 440 + 660 nm, CO₂ optimal", "Volume kultur & suhu", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bandingkan kinerja Alternatif 1–4: mengapa Alternatif 2 tetap terhambat meski memakai cahaya biru berenergi tinggi, dan apa trade-off Alternatif 4?",
+            "[Terkait Tujuan 2] Tetapkan keputusan rancangan fotobioreaktor terbaik beserta justifikasi prinsip Reaksi Terang dan Siklus Calvin!"
+          ],
+          improvePrompt:
+            "Jika kepadatan mikroalga meningkat sehingga bagian dalam tabung terhalang cahaya (self-shading), usulkan perbaikan rekayasa (Improve) pada desain fotobioreaktor!"
+        },
+        lintasIlmu:
+          "Hubungkan energi foton cahaya biru (λ ≈ 440 nm) dan merah (λ ≈ 660 nm) menggunakan persamaan E = hc/λ dengan eksitasi elektron pada fotosistem P680 dan P700!"
+      },
+      pt: {
+        varBebas: "Panjang gelombang monokromatik (nm), fluks foton, dan rasio konsentrasi O₂/CO₂",
+        varTerikat: "Gradien proton H⁺ tilakoid, sintesis ATP/NADPH, dan efisiensi karboksilasi RuBisCO",
+        varKontrol: "Suhu inkubasi kloroplas dan konsentrasi pigmen antena",
+        tujuan: {
+          inkuiri: [
+            "Menyelidiki kesesuaian spektrum aksi terhadap spektrum absorpsi pigmen antena serta pengaruh rasio CO₂/O₂ pada efisiensi fiksasi karbon.",
+            "Menguji hipotesis kopling kemiosmotik dan faktor pembatas bioenergetika pada membran tilakoid serta stroma kloroplas."
+          ],
+          poe: [
+            "Memprediksi respons gaya gerak proton (proton-motive force) dan potensi fotorespirasi pada berbagai rezim fluks foton dan CO₂.",
+            "Mengamati keluaran simulasi dan menjelaskan kesesuaian maupun penyimpangan antara prediksi teoretis dengan hasil simulasi."
+          ],
+          miskonsepsi: [
+            "Mengungkap konsepsi alternatif mengenai sumber pertambahan biomassa tumbuhan dan pembatas kinetika enzim RuBisCO.",
+            "Mengevaluasi konsepsi awal dengan bukti bioenergetika simulasi dan merekonstruksi model konseptual fiksasi karbon."
+          ],
+          stem: [
+            "Menganalisis masalah rekayasa biosistem fotosintetik buatan / fotobioreaktor skala pilot untuk penangkapan karbon (carbon capture).",
+            "Mengoptimalkan parameter fluks foton monokromatik dan rasio CO₂ untuk memaksimalkan efisiensi termodinamika fiksasi karbon."
+          ]
+        },
+        inkuiri: {
+          pertanyaanApa:
+            "Apa pengaruh variasi panjang gelombang monokromatik, fluks foton, dan konsentrasi CO₂ terhadap gradien proton H⁺ tilakoid serta efisiensi fiksasi karbon oleh RuBisCO?",
+          langkah: [
+            "Akses simulasi Fotosintesis & Reproduksi Tumbuhan melalui QR Code.",
+            "[Selaras Tujuan 1] Uji 4 kombinasi rezim parameter monokromatik dan konsentrasi CO₂ sambil mempertahankan suhu sistem tetap.",
+            "[Selaras Tujuan 2] Analisis data gradien H⁺, evolusi O₂, dan laju Siklus Calvin untuk menguji hipotesis bioenergetikamu."
+          ],
+          tabelHeader: ["Percobaan", "Variabel Bebas (λ, Fluks & CO₂)", "Variabel Terikat (Gradien H⁺ & Laju Calvin)", "Variabel Kontrol", "Hasil Pengamatan"],
+          tabelRows: [
+            ["1", "λ = 440/660 nm, Fluks & CO₂ Optimal", "", "Suhu & densitas tilakoid", ""],
+            ["2", "λ = 540 nm, Fluks & CO₂ Optimal", "", "Suhu & densitas tilakoid", ""],
+            ["3", "λ = 660 nm, Fluks Tinggi, CO₂ Rendah", "", "Suhu & densitas tilakoid", ""],
+            ["4", "λ = 660 nm, Fluks Rendah, CO₂ Optimal", "", "Suhu & densitas tilakoid", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Identifikasi rezim pembatas cahaya (light-limited) versus pembatas karbon (CO₂-limited) dari pola data tabel!",
+            "[Terkait Tujuan 2] Apakah bukti simulasi mendukung hipotesismu? Jelaskan mekanisme kemiosmotik dan konsekuensi fotorespirasi saat rasio CO₂ rendah!"
+          ],
+          transfer:
+            "Jika zat uncoupler (ionofor proton) ditambahkan ke membran tilakoid sehingga membran menjadi bocor terhadap ion H⁺, bagaimana keberlakuan hubungan antara fluks foton dan sintesis ATP?"
+        },
+        poe: {
+          situasiAwal:
+            "Suspensi tilakoid dan stroma utuh diberi fluks foton saturasi pada λ = 660 nm, namun konsentrasi CO₂ diturunkan tajam sehingga rasio [O₂]/[CO₂] meningkat tinggi.",
+          pertanyaanPrediksi:
+            "Prediksikan secara kuantitatif/kualitatif perubahan laju sintesis ATP, akumulasi NADPH, dan aktivitas oksigenase enzim RuBisCO! Sertakan justifikasi termodinamika/biokimia.",
+          langkah: [
+            "Tuliskan prediksi dan tingkat keyakinan pada Bagian A sebelum membuka simulasi.",
+            "[Selaras Tujuan 1] Jalankan ketiga skenario perlakuan pada simulasi dan dokumentasikan perbandingannya dengan prediksi.",
+            "[Selaras Tujuan 2] Jelaskan penyebab kesesuaian atau deviasi antara prediksi awal dan perilaku aktual sistem."
+          ],
+          tabelHeader: ["Kondisi Eksperimen", "Prediksi Awal (Bagian A)", "Hasil Pengamatan Simulasi", "Kesesuaian & Bukti Data"],
+          tabelRows: [
+            ["Fluks Saturasi (660 nm), CO₂ Tinggi", "", "", ""],
+            ["Fluks Saturasi (660 nm), CO₂ Rendah", "", "", ""],
+            ["Fluks Saturasi (540 nm), CO₂ Tinggi", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Evaluasi ketepatan prediksi awalmu terhadap hasil simulasi pada setiap skenario perlakuan!",
+            "[Terkait Tujuan 2] Jelaskan mekanisme regulasi umpan balik antara penumpukan NADPH/ATP di stroma dengan transpor elektron siklik/nonsiklik di tilakoid!"
+          ],
+          miniPoe:
+            "Fenomena Baru (Mini-POE): Pada tumbuhan C4 yang memiliki selubung berkas pembuluh (bundle sheath) dengan pompa pemekat CO₂, prediksikan responsnya pada kondisi cahaya tinggi & CO₂ atmosfer rendah. Konsistenkah penjelasanmu?"
+        },
+        konflik: {
+          fenomena:
+            "Konsepsi umum (bahkan di tingkat mahasiswa awal) sering menganggap pertambahan massa kering (biomassa) pohon berasal terutama dari mineral tanah, serta mengira efisiensi fotosintesis meningkat linear tanpa batas seiring kenaikan intensitas cahaya.",
+          pertanyaanDiagnostik:
+            "Dari komponen manakah >90% massa kering biomassa tumbuhan berasal, dan mengapa kurva laju fotosintesis mengalami kejenuhan (saturasi) pada intensitas cahaya tinggi?",
+          langkah: [
+            "Nyatakan klaim dan model konseptual awalmu pada Bagian A.",
+            "[Selaras Tujuan 1] Uji skenario variasi CO₂ dan intensitas cahaya pada simulasi untuk menguji asumsi linearitas dan sumber biomassa.",
+            "[Selaras Tujuan 2] Identifikasi secara eksplisit bagian model mental awal yang tidak memadai."
+          ],
+          tabelHeader: ["Kondisi Simulasi", "Konsepsi Awal (Bagian A)", "Hasil & Bukti Simulasi", "Letak Kesesuaian / Ketidaksesuaian"],
+          tabelRows: [
+            ["Penelusuran atom karbon pada Siklus Calvin", "", "", ""],
+            ["Peningkatan intensitas cahaya pada CO₂ terbatas", "", "", ""],
+            ["Penyinaran pada jendela hijau (540 nm)", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Mengapa model konseptual awal tidak mampu menjelaskan fenomena kejenuhan (light saturation) dan asal massa kering biomassa?",
+            "[Terkait Tujuan 2] Rekonstruksi penjelasan bioenergetika lengkap mengenai konversi energi foton menjadi energi bebas kimia (ΔG) dalam glukosa!"
+          ],
+          twoTierSkenario:
+            "Situasi Baru: Dua kultivar tanaman diuji dalam ruang tumbuh tertutup dengan fluks foton tinggi (1800 μmol·m⁻²·s⁻¹) dan suhu daun meningkat hingga 38°C."
+        },
+        stem: {
+          masalahAutentik:
+            "Tim rekayasa bioproses merancang unit Carbon Capture & Utilization (CCU) berbasis fotobioreaktor panel datar untuk menyerap emisi CO₂ gas buang industri dengan efisiensi energi foton maksimal.",
+          sains: "Spektrum aksi fotosistem I/II, kemiosmosis tilakoid, dan kinetika karboksilasi RuBisCO.",
+          teknologi: "Simulasi Fotosintesis & array LED monokromatik berdensitas tinggi.",
+          rekayasa: "Mengoptimalkan laju fiksasi karbon per satuan energi listrik tanpa memicu fotoinhibisi.",
+          matematika: "Pemodelan efisiensi kuantum (mol O₂ / mol foton) dan kurva respons cahaya–CO₂.",
+          kriteriaBatasan:
+            "Kriteria: Laju fiksasi karbon & evolusi O₂ maksimal. Batasan: Menghindari ekses foton tak terpakai (panas) dan menekan fotorespirasi.",
+          langkah: [
+            "Tetapkan spesifikasi masalah CCU, kriteria optimasi, dan batasan termodinamika pada Bagian A.",
+            "[Selaras Tujuan 1] Eksplorasi 4 alternatif kombinasi parameter pada simulasi untuk menguji kinerja purwarupa.",
+            "[Selaras Tujuan 2] Evaluasi trade-off efisiensi kuantum vs laju produksi total untuk mengambil keputusan desain."
+          ],
+          tabelHeader: ["Alternatif Rancangan", "Parameter Diubah", "Parameter Dipertahankan", "Hasil / Kinerja Simulasi", "Pemenuhan Kriteria & Batasan"],
+          tabelRows: [
+            ["Alternatif 1", "λ = 540 nm, Fluks tinggi, CO₂ tinggi", "Suhu & pH media", "", ""],
+            ["Alternatif 2", "λ = 440+660 nm, Fluks tinggi, CO₂ rendah", "Suhu & pH media", "", ""],
+            ["Alternatif 3", "λ = 440+660 nm, Fluks sedang, CO₂ optimal", "Suhu & pH media", "", ""],
+            ["Alternatif 4", "λ = 440+660 nm, Fluks tinggi, CO₂ optimal", "Suhu & pH media", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bandingkan Alternatif 3 dan Alternatif 4 dari segi efisiensi kuantum (output per unit energi) dan laju fiksasi total!",
+            "[Terkait Tujuan 2] Rumuskan keputusan rancangan operasional CCU terbaik berbasis bukti simulasi!"
+          ],
+          improvePrompt:
+            "Gas buang industri mengandung kadar O₂ sisa yang dapat memicu fotorespirasi. Rancang modifikasi sistem (Improve) pada suplai gas atau pemilihan strain!"
+        },
+        lintasIlmu:
+          "Jelaskan bagaimana penangkapan foton berentropi rendah diubah menjadi energi bebas kimia (ΔG) dalam ikatan glukosa ditinjau dari Hukum I dan II Termodinamika!"
+      }
+    },
+
+    "Sistem Saraf": {
+      smp: {
+        varBebas: "Jenis rangsangan (gerak sadar vs refleks) dan keberadaan selubung mielin",
+        varTerikat: "Urutan jalur impuls, pusat pengendali, dan kecepatan rambatan impuls",
+        varKontrol: "Jenis reseptor kulit/indera dan kondisi kesehatan sel saraf",
+        tujuan: {
+          inkuiri: [
+            "Menyelidiki perbedaan jalur impuls dan pusat pengendali antara gerak sadar dan gerak refleks melalui simulasi.",
+            "Menguji hipotesis pengaruh selubung mielin terhadap kecepatan penghantaran impuls pada sel saraf."
+          ],
+          poe: [
+            "Memprediksi perbedaan kecepatan respons antara gerak sadar dan gerak refleks serta pengaruh selubung mielin sebelum simulasi.",
+            "Mengamati jalannya impuls pada simulasi dan menjelaskan kesesuaian maupun perbedaan dengan prediksi awal."
+          ],
+          miskonsepsi: [
+            "Mengungkap konsepsi awal tentang cara impuls saraf merambat di dalam tubuh (apakah sama seperti arus listrik di kabel tembaga).",
+            "Mengevaluasi konsepsi awal berdasarkan bukti simulasi dan merekonstruksi pemahaman tentang loncatan impuls di nodus Ranvier."
+          ],
+          stem: [
+            "Menganalisis masalah keterlambatan waktu reaksi pengereman darurat pada sistem keselamatan kendaraan.",
+            "Mengeksplorasi parameter jalur refleks dan selubung mielin pada simulasi untuk merancang sistem peringatan dini (early warning) bagi pengemudi."
+          ]
+        },
+        inkuiri: {
+          pertanyaanApa:
+            "Apa perbedaan jalur perjalanan impuls antara gerak sadar dengan gerak refleks, serta apa pengaruh selubung mielin terhadap kecepatan rambatan impuls saraf?",
+          langkah: [
+            "Buka simulasi Sistem Saraf melalui QR Code.",
+            "[Selaras Tujuan 1] Simulasikan rangsangan pada gerak sadar dan gerak refleks, lalu catat jalur dan kecepatannya pada tabel penyelidikan.",
+            "[Selaras Tujuan 2] Bandingkan kecepatan rambatan impuls pada akson bermielin dan tanpa mielin untuk menguji hipotesismu."
+          ],
+          tabelHeader: ["Percobaan", "Variabel Bebas (Jenis Gerak / Mielin)", "Variabel Terikat (Jalur & Kecepatan)", "Variabel Kontrol", "Hasil Pengamatan"],
+          tabelRows: [
+            ["1", "Gerak Sadar (Menulis / Mengambil benda)", "", "Reseptor & efektor", ""],
+            ["2", "Gerak Refleks (Menghindari benda panas)", "", "Reseptor & efektor", ""],
+            ["3", "Akson Bermielin Utuh", "", "Panjang akson tetap", ""],
+            ["4", "Akson Tanpa Mielin", "", "Panjang akson tetap", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bagaimana hubungan antara panjang jalur impuls (melalui otak vs sumsum tulang belakang) dengan kecepatan respons tubuh?",
+            "[Terkait Tujuan 2] Apakah data simulasi mendukung hipotesismu mengenai fungsi selubung mielin? Jelaskan buktinya!"
+          ],
+          transfer:
+            "Jika seseorang mengalami kerusakan pada saraf penghubung (interneuron) di sumsum tulang belakang tetapi otaknya sehat, bagaimana keberlakuan gerak refleks pada bagian tubuh tersebut?"
+        },
+        poe: {
+          situasiAwal:
+            "Tangan seseorang tanpa sengaja menyentuh panci panas (gerak refleks), dibandingkan dengan saat ia sengaja mengangkat gelas air (gerak sadar), serta dibandingkan rambatan sinyal pada akson bermielin dan tanpa mielin.",
+          pertanyaanPrediksi:
+            "Manakah yang menghasilkan waktu reaksi paling cepat dan bagaimana selubung mielin memengaruhi cara impuls bergerak di sepanjang akson? Tuliskan prediksimu!",
+          langkah: [
+            "Isi prediksi dan pilih tingkat keyakinan pada Bagian A sebelum membuka simulasi.",
+            "[Selaras Tujuan 1] Jalankan ketiga kondisi pada simulasi Sistem Saraf dan bandingkan dengan prediksimu.",
+            "[Selaras Tujuan 2] Jelaskan penyebab perbedaan kecepatan yang tampak pada animasi simulasi."
+          ],
+          tabelHeader: ["Kondisi Eksperimen", "Prediksi Awal (Bagian A)", "Hasil Pengamatan Simulasi", "Kesesuaian & Bukti Data"],
+          tabelRows: [
+            ["Gerak Sadar (Jalur Otak)", "", "", ""],
+            ["Gerak Refleks (Jalur Sumsum Tulang Belakang)", "", "", ""],
+            ["Akson Bermielin vs Tanpa Mielin", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bandingkan prediksi awalmu dengan hasil pengamatan simulasi: apakah urutan jalur dan kecepatan rambatan sesuai perkiraanmu?",
+            "[Terkait Tujuan 2] Jelaskan mengapa impuls pada akson bermielin dapat melompat melalui nodus Ranvier sehingga jauh lebih cepat!"
+          ],
+          miniPoe:
+            "Fenomena Baru (Mini-POE): Ketika dokter mengetuk lutut bagian bawah dengan palu karet (refleks patela), kaki langsung menendang ke depan sebelum otak menyadari ketukan tersebut. Prediksikan jalur impulsnya dan uji konsistensi penjelasanmu!"
+        },
+        konflik: {
+          fenomena:
+            "Banyak murid membayangkan saraf seperti kabel tembaga tempat listrik mengalir lurus tanpa putus, dan mengira semua perintah bergerak pasti diputuskan oleh otak terlebih dahulu.",
+          pertanyaanDiagnostik:
+            "Apakah sinyal saraf mengalir seperti arus listrik di kabel logam, dan apakah otak selalu terlibat sebelum tangan menarik diri dari api? Tuliskan klaim awal dan alasanmu!",
+          langkah: [
+            "Tuliskan konsepsi awalmu pada Bagian A sebelum menjalankan simulasi.",
+            "[Selaras Tujuan 1] Amati lengkung refleks dan rambatan impuls pada akson bermielin di simulasi.",
+            "[Selaras Tujuan 2] Identifikasi bagian konsepsi awalmu yang bertentangan dengan visualisasi simulasi."
+          ],
+          tabelHeader: ["Kondisi Simulasi", "Konsepsi Awal (Bagian A)", "Hasil & Bukti Simulasi", "Letak Kesesuaian / Ketidaksesuaian"],
+          tabelRows: [
+            ["Jalur impuls saat tangan menyentuh api (refleks)", "", "", ""],
+            ["Pergerakan impuls pada akson dengan nodus Ranvier", "", "", ""],
+            ["Perpindahan sinyal di celah sinapsis antar-neuron", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Mengapa perumpamaan 'saraf adalah kabel tembaga biasa' tidak mampu menjelaskan apa yang terjadi di selubung mielin dan celah sinapsis?",
+            "[Terkait Tujuan 2] Susun penjelasan baru mengenai cara kerja lengkung refleks dan penghantaran impuls saraf yang benar!"
+          ],
+          twoTierSkenario:
+            "Situasi Baru: Pada penderita gangguan mielin (selubung mielin menipis/rusak sebagian), impuls saraf dari mata menuju otot tangan harus melewati akson yang mielinnya rusak."
+        },
+        stem: {
+          masalahAutentik:
+            "Waktu reaksi rata-rata manusia saat melihat bahaya di jalan hingga menginjak rem membutuhkan ±0,7–1,2 detik karena impuls harus diproses melalui jalur gerak sadar di otak, sehingga sering terlambat mencegah tabrakan.",
+          sains: "Perbedaan waktu tempuh jalur gerak sadar (otak) vs gerak refleks dan kecepatan konduksi saraf.",
+          teknologi: "Simulasi Sistem Saraf & sensor radar pengereman darurat otomatis (AEB).",
+          rekayasa: "Merancang sistem bantu pengereman yang meniru kecepatan lengkung refleks.",
+          matematika: "Menghitung selisih waktu reaksi (Δt) dan jarak henti kendaraan (s = v · Δt).",
+          kriteriaBatasan:
+            "Kriteria: Memangkas waktu tunda respons hingga <0,2 detik. Batasan: Tetap memberi sinyal peringatan yang dapat diterima indera pengemudi tanpa mengejutkan berlebihan.",
+          langkah: [
+            "Identifikasi masalah waktu reaksi pengemudi dan kebutuhan sistem pada Bagian A.",
+            "[Selaras Tujuan 1] Uji perbedaan waktu respons jalur saraf pada simulasi untuk membandingkan kinerja pemrosesan sinyal.",
+            "[Selaras Tujuan 2] Evaluasi alternatif desain sistem bantuan refleks kendaraan berdasarkan data waktu tempuh impuls."
+          ],
+          tabelHeader: ["Alternatif Rancangan", "Parameter Diubah (Jalur Sinyal)", "Parameter Dipertahankan", "Hasil / Kinerja Waktu Respons", "Pemenuhan Kriteria & Batasan"],
+          tabelRows: [
+            ["Alternatif 1", "Manual penuh (jalur gerak sadar otak)", "Kecepatan kendaraan", "", ""],
+            ["Alternatif 2", "Peringatan audio saja (masih lewat otak)", "Kecepatan kendaraan", "", ""],
+            ["Alternatif 3", "Sensor otomatis bypass ke aktuator rem", "Kecepatan kendaraan", "", ""],
+            ["Alternatif 4", "Sensor otomatis + umpan balik taktil", "Kecepatan kendaraan", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Mengapa Alternatif 3 dan 4 jauh lebih cepat dibandingkan Alternatif 1 dan 2 jika dianalogikan dengan sistem saraf manusia?",
+            "[Terkait Tujuan 2] Pilih alternatif rancangan terbaik dan jelaskan dasar ilmiahnya!"
+          ],
+          improvePrompt:
+            "Bagaimana cara memperbaiki sistem (Improve) agar pengereman otomatis tidak aktif secara keliru (false alarm) saat kendaraan hanya melewati daun kering?"
+        },
+        lintasIlmu:
+          "Hubungkan perpindahan ion bermuatan pada membran sel saraf dengan konsep beda potensial listrik dan kecepatan rambatan sinyal!"
+      },
+      sma: {
+        varBebas: "Kuat stimulus (mV), keberadaan selubung mielin, dan blokade kanal ion Na⁺/K⁺",
+        varTerikat: "Amplitudo & frekuensi potensial aksi (mV) serta kecepatan konduksi saltatori",
+        varKontrol: "Potensial istirahat membran (-70 mV) dan suhu fisiologis",
+        tujuan: {
+          inkuiri: [
+            "Menyelidiki perubahan status kanal ion Na⁺ dan K⁺ serta tegangan membran selama fase depolarisasi, repolarisasi, dan hiperpolarisasi.",
+            "Menguji hipotesis prinsip 'all-or-none' dan pengaruh konduksi saltatori terhadap kecepatan propagasi potensial aksi."
+          ],
+          poe: [
+            "Memprediksi bentuk kurva potensial aksi (mV) dan dampak stimulus di bawah/di atas ambang batas (-55 mV) sebelum menjalankan simulasi.",
+            "Mengamati pergerakan ion Na⁺/K⁺ pada simulasi dan menjelaskan kesesuaian maupun perbedaan dengan prediksi awal."
+          ],
+          miskonsepsi: [
+            "Mengungkap konsepsi awal tentang hubungan antara kekuatan rangsangan dengan tinggi tegangan (mV) satu potensial aksi.",
+            "Mengevaluasi konsepsi awal terhadap bukti simulasi dan merekonstruksi pemahaman tentang hukum 'all-or-none' serta kode frekuensi."
+          ],
+          stem: [
+            "Menganalisis mekanisme kerja anestesi lokal (penghambat kanal Na⁺) dalam memblokir transmisi sinyal nyeri tanpa merusak neuron.",
+            "Mengevaluasi parameter blokade kanal ion pada simulasi untuk merancang dosis/target hambatan konduksi saraf yang aman."
+          ]
+        },
+        inkuiri: {
+          pertanyaanApa:
+            "Apa pengaruh variasi kuat stimulus (di bawah vs di atas nilai ambang -55 mV) dan keberadaan selubung mielin terhadap pembentukan potensial aksi dan kecepatan konduksinya?",
+          langkah: [
+            "Buka simulasi Sistem Saraf melalui QR Code.",
+            "[Selaras Tujuan 1] Uji stimulus di bawah ambang, tepat ambang, dan di atas ambang batas pada simulasi serta catat status kanal Na⁺/K⁺.",
+            "[Selaras Tujuan 2] Bandingkan kecepatan propagasi pada akson bermielin dan tak bermielin untuk menguji hipotesismu."
+          ],
+          tabelHeader: ["Percobaan", "Variabel Bebas (Stimulus & Mielin)", "Variabel Terikat (Puncak mV & Kecepatan)", "Variabel Kontrol", "Hasil Pengamatan"],
+          tabelRows: [
+            ["1", "Stimulus lemah (< -55 mV), Bermielin", "", "Potensial istirahat -70 mV", ""],
+            ["2", "Stimulus ambang (-55 mV), Bermielin", "", "Potensial istirahat -70 mV", ""],
+            ["3", "Stimulus sangat kuat, Bermielin", "", "Potensial istirahat -70 mV", ""],
+            ["4", "Stimulus ambang (-55 mV), Tanpa Mielin", "", "Potensial istirahat -70 mV", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bagaimana perbandingan nilai puncak tegangan potensial aksi pada Percobaan 2 dan Percobaan 3? Apa makna pola tersebut?",
+            "[Terkait Tujuan 2] Apakah data simulasi mendukung hipotesismu tentang peran mielin dan hukum all-or-none? Jelaskan mekanisme ioniknya!"
+          ],
+          transfer:
+            "Jika variabel kontrol konsentrasi ion Na⁺ di cairan ekstraseluler diturunkan drastis, apakah puncak depolarisasi (+30 mV) masih dapat tercapai? Jelaskan batas keberlakuan kesimpulanmu!"
+        },
+        poe: {
+          situasiAwal:
+            "Sebuah akson berada pada potensial istirahat -70 mV, kemudian diberi dua jenis rangsangan: Rangsangan P (mengubah potensial ke -60 mV) dan Rangsangan Q (mencapai -50 mV, lalu dinaikkan lagi 2 kali lipat).",
+          pertanyaanPrediksi:
+            "Prediksikan apa yang terjadi pada grafik potensial membran untuk Rangsangan P maupun saat Rangsangan Q digandakan kekuatannya! Jelaskan alasan ilmiahmu.",
+          langkah: [
+            "Tuliskan prediksimu dan pilih skala keyakinan pada Bagian A sebelum membuka simulasi.",
+            "[Selaras Tujuan 1] Jalankan simulasi untuk memantau pembukaan kanal Na⁺, kanal K⁺, dan transmisi sinapsis.",
+            "[Selaras Tujuan 2] Bandingkan grafik potensial aksi yang muncul dengan prediksi awalmu."
+          ],
+          tabelHeader: ["Kondisi Eksperimen", "Prediksi Awal (Bagian A)", "Hasil Pengamatan Simulasi", "Kesesuaian & Bukti Data"],
+          tabelRows: [
+            ["Stimulus Sub-ambang (-60 mV)", "", "", ""],
+            ["Stimulus Melampaui Ambang (-50 mV)", "", "", ""],
+            ["Stimulus Kuat (2× lipat di atas ambang)", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Pada kondisi manakah prediksimu sesuai atau berbeda dengan grafik potensial aksi pada simulasi?",
+            "[Terkait Tujuan 2] Jelaskan urutan pembukaan kanal Na⁺ dan K⁺ selama depolarisasi dan repolarisasi serta peran ion Ca²⁺ di sinapsis!"
+          ],
+          miniPoe:
+            "Fenomena Baru (Mini-POE): Jika zat penghambat kanal K⁺ diberikan pada akson tepat setelah puncak depolarisasi (+30 mV), prediksikan apa yang terjadi pada fase repolarisasi! Konsistenkah penjelasanmu?"
+        },
+        konflik: {
+          fenomena:
+            "Banyak murid mengira bahwa semakin kuat cubitan atau rangsangan yang diberikan pada saraf, semakin tinggi pula puncak tegangan potensial aksi (mV) yang dihasilkan oleh satu impuls.",
+          pertanyaanDiagnostik:
+            "Jika kekuatan stimulus dinaikkan 3 kali lipat di atas nilai ambang batas, apakah puncak tegangan potensial aksi ikut naik menjadi +90 mV? Tuliskan klaim awal dan alasanmu!",
+          langkah: [
+            "Ungkapkan klaim awalmu pada Bagian A sebelum melihat simulasi.",
+            "[Selaras Tujuan 1] Uji stimulus sedang dan stimulus kuat pada simulasi potensial aksi.",
+            "[Selaras Tujuan 2] Bandingkan tinggi puncak (mV) dan frekuensi impuls pada simulasi dengan konsepsi awalmu."
+          ],
+          tabelHeader: ["Kondisi Simulasi", "Konsepsi Awal (Bagian A)", "Hasil & Bukti Simulasi", "Letak Kesesuaian / Ketidaksesuaian"],
+          tabelRows: [
+            ["Stimulus tepat melewati nilai ambang (-55 mV)", "", "", ""],
+            ["Stimulus diperbesar 3× lipat di atas ambang", "", "", ""],
+            ["Pelepasan neurotransmiter di celah sinapsis", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Mengapa gagasan bahwa 'stimulus lebih kuat menghasilkan puncak mV lebih tinggi' bertentangan dengan bukti simulasi?",
+            "[Terkait Tujuan 2] Rekonstruksi pemahaman baru mengenai bagaimana sistem saraf mengkodekan intensitas rangsangan yang kuat (frekuensi impuls & jumlah neuron)!"
+          ],
+          twoTierSkenario:
+            "Situasi Baru: Seorang murid menyentuh air hangat (40°C) dan kemudian menyentuh air sangat panas (70°C); kedua suhu tersebut sudah melampaui ambang aktivasi reseptor nyeri."
+        },
+        stem: {
+          masalahAutentik:
+            "Dalam prosedur bedah minor gigi, dokter membutuhkan agen anestesi lokal yang dapat menghentikan sinyal nyeri sementara secara terlokalisasi tanpa memengaruhi kesadaran pasien.",
+          sains: "Mekanisme kanal ion Na⁺ bergerbang tegangan pada depolarisasi dan transmisi sinapsis.",
+          teknologi: "Simulasi Potensial Aksi & pemodelan farmakodinamika blokade kanal ion.",
+          rekayasa: "Menentukan tingkat blokade kanal Na⁺ agar potensial membran gagal mencapai ambang -55 mV.",
+          matematika: "Menghitung selisih potensial depolarisasi (ΔV) terhadap nilai ambang batas (-55 mV).",
+          kriteriaBatasan:
+            "Kriteria: Potensial aksi nyeri terblokir sempurna (tidak terjadi depolarisasi penuh). Batasan: Pompa Na⁺/K⁺ tetap menjaga potensial istirahat -70 mV agar sel pulih normal.",
+          langkah: [
+            "Analisis masalah blokade nyeri lokal dan kriteria desain pada Bagian A.",
+            "[Selaras Tujuan 1] Uji 4 skenario intervensi pada kanal ion dan mielin di simulasi.",
+            "[Selaras Tujuan 2] Evaluasi skenario mana yang paling memenuhi kriteria pemblokiran sinyal secara reversibel."
+          ],
+          tabelHeader: ["Alternatif Rancangan", "Parameter Diubah (Target Kanal)", "Parameter Dipertahankan", "Hasil / Kinerja Simulasi", "Pemenuhan Kriteria & Batasan"],
+          tabelRows: [
+            ["Alternatif 1", "Blokade sebagian kecil kanal Na⁺ (20%)", "Potensial istirahat -70 mV", "", ""],
+            ["Alternatif 2", "Blokade mayoritas kanal Na⁺ (>80%)", "Potensial istirahat -70 mV", "", ""],
+            ["Alternatif 3", "Blokade kanal K⁺ (repolarisasi)", "Potensial istirahat -70 mV", "", ""],
+            ["Alternatif 4", "Merusak selubung mielin permanen", "Potensial istirahat -70 mV", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Mengapa Alternatif 2 berhasil mencegah potensial aksi sedangkan Alternatif 3 justru memperpanjang depolarisasi?",
+            "[Terkait Tujuan 2] Pilih alternatif rancangan anestesi lokal terbaik dan jelaskan mekanisme biofisikanya!"
+          ],
+          improvePrompt:
+            "Serabut saraf nyeri (serabut C tak bermielin) lebih tipis dibanding serabut motorik bermielin tebal. Bagaimana prinsip ini dimanfaatkan untuk memperbaiki selektivitas dosis (Improve)?"
+        },
+        lintasIlmu:
+          "Bandingkan distribusi muatan listrik di kedua sisi membran lipid bilayer akson dengan konsep kapasitor keping sejajar dan beda potensial listrik!"
+      },
+      pt: {
+        varBebas: "Densitas selubung mielin, konsentrasi Na⁺ ekstraseluler, dan durasi periode refrakter",
+        varTerikat: "Kecepatan konduksi saltatori, arah propagasi impuls, dan amplitudo potensial aksi",
+        varKontrol: "Suhu membran dan gradien konsentrasi K⁺ intraseluler",
+        tujuan: {
+          inkuiri: [
+            "Menyelidiki dinamika permeabilitas selektif membran terhadap Na⁺/K⁺ serta peran periode refrakter absolut dalam menentukan arah propagasi impuls.",
+            "Menguji hipotesis pengaruh demyelinasi dan perubahan gradien elektrokimia Na⁺ terhadap kegagalan konduksi saltatori."
+          ],
+          poe: [
+            "Memprediksi dampak demyelinasi segmental dan perubahan konsentrasi Na⁺ ekstraseluler terhadap konstanta panjang (λ) dan propagasi impuls.",
+            "Mengamati keluaran simulasi biofisika membran dan menjelaskan kesesuaian maupun penyimpangan prediksi teoretis."
+          ],
+          miskonsepsi: [
+            "Mengungkap konsepsi alternatif mengenai sifat eksitatori/inhibitori neurotransmiter dan arah propagasi potensial aksi.",
+            "Mengevaluasi konsepsi awal terhadap bukti simulasi dan merekonstruksi model mekanistik sinapsis serta periode refrakter."
+          ],
+          stem: [
+            "Menganalisis tantangan rekayasa antarmuka otak-komputer (Brain-Computer Interface / neuroprostetik) untuk memulihkan konduksi saraf yang mengalami demyelinasi.",
+            "Mengoptimalkan parameter stimulasi elektroda eksternal pada simulasi untuk menjembatani segmen akson yang kehilangan mielin."
+          ]
+        },
+        inkuiri: {
+          pertanyaanApa:
+            "Apa pengaruh demyelinasi, penurunan konsentrasi Na⁺ ekstraseluler, dan periode refrakter kanal Na⁺ terhadap kecepatan dan arah propagasi potensial aksi?",
+          langkah: [
+            "Akses simulasi Sistem Saraf melalui QR Code.",
+            "[Selaras Tujuan 1] Uji 4 variasi parameter biofisika membran secara sistematis pada simulasi.",
+            "[Selaras Tujuan 2] Analisis dinamika inaktivasi kanal Na⁺ dan konduksi saltatori untuk menguji hipotesismu."
+          ],
+          tabelHeader: ["Percobaan", "Variabel Bebas (Parameter Biofisika)", "Variabel Terikat (Propagasi & Amplitudo)", "Variabel Kontrol", "Hasil Pengamatan"],
+          tabelRows: [
+            ["1", "Mielin utuh, [Na⁺]ekstra normal", "", "Suhu & [K⁺]intra tetap", ""],
+            ["2", "Demyelinasi, [Na⁺]ekstra normal", "", "Suhu & [K⁺]intra tetap", ""],
+            ["3", "Mielin utuh, [Na⁺]ekstra menurun", "", "Suhu & [K⁺]intra tetap", ""],
+            ["4", "Periode refrakter absolut aktif", "", "Suhu & [K⁺]intra tetap", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bagaimana inaktivasi gerbang-h pada kanal Na⁺ selama periode refrakter absolut menjamin propagasi searah (ortodromik)?",
+            "[Terkait Tujuan 2] Apakah bukti simulasi mendukung hipotesismu mengenai dampak demyelinasi dan gradien Na⁺? Jelaskan menggunakan persamaan Nernst!"
+          ],
+          transfer:
+            "Jika stimulus diberikan tepat di bagian tengah akson yang sedang dalam kondisi istirahat (bukan di bukit akson/axon hillock), ke arah manakah potensial aksi merambat? Jelaskan batas keberlakuan aturan arah rambatan!"
+        },
+        poe: {
+          situasiAwal:
+            "Sebuah akson bermielin mengalami demyelinasi pada ruas internodus tengah, sementara konsentrasi Na⁺ ekstraseluler diturunkan 40% dari nilai fisiologis.",
+          pertanyaanPrediksi:
+            "Prediksikan perubahan potensial kesetimbangan Na⁺ (E_Na), puncak depolarisasi, serta kemampuan arus lokal mencapai nodus Ranvier berikutnya! Sertakan alasan biofisika.",
+          langkah: [
+            "Tuliskan prediksi dan tingkat keyakinan pada Bagian A sebelum membuka simulasi.",
+            "[Selaras Tujuan 1] Jalankan skenario pengujian pada simulasi dan catat bukti pengamatan pada tabel.",
+            "[Selaras Tujuan 2] Jelaskan penyebab kesesuaian atau perbedaan antara prediksi teoretis dan keluaran simulasi."
+          ],
+          tabelHeader: ["Kondisi Eksperimen", "Prediksi Awal (Bagian A)", "Hasil Pengamatan Simulasi", "Kesesuaian & Bukti Data"],
+          tabelRows: [
+            ["Kondisi Fisiologis Normal", "", "", ""],
+            ["Demyelinasi Internodus", "", "", ""],
+            ["Penurunan [Na⁺] Ekstraseluler", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Bandingkan prediksi awalmu dengan keluaran simulasi pada setiap skenario biofisika membran!",
+            "[Terkait Tujuan 2] Jelaskan bagaimana kebocoran arus transmembran akibat hilangnya mielin menurunkan konstanta panjang (λ) membran!"
+          ],
+          miniPoe:
+            "Fenomena Baru (Mini-POE): Jika sebuah sinapsis melepaskan asetilkolin pada otot rangka (reseptor nikotinik) versus pada otot jantung (reseptor muskarinik), prediksikan efek pascasinapsisnya. Konsistenkah penjelasanmu?"
+        },
+        konflik: {
+          fenomena:
+            "Mahasiswa sering beranggapan bahwa satu jenis neurotransmiter (seperti asetilkolin atau dopamin) selalu bersifat eksitatori di seluruh tubuh, dan mengira potensial aksi tidak merambat mundur semata-mata karena ada katup fisik di akson.",
+          pertanyaanDiagnostik:
+            "Apa yang sebenarnya menentukan apakah suatu sinapsis bersifat eksitatori (EPSP) atau inhibitori (IPSP), dan mekanisme molekuler apa yang mencegah rambatan balik potensial aksi?",
+          langkah: [
+            "Nyatakan klaim dan model awalmu pada Bagian A sebelum simulasi.",
+            "[Selaras Tujuan 1] Amati perilaku kanal Na⁺ selama refrakter dan transmisi kimiawi di celah sinapsis pada simulasi.",
+            "[Selaras Tujuan 2] Identifikasi secara spesifik bagian model konseptual awal yang perlu direkonstruksi."
+          ],
+          tabelHeader: ["Kondisi Simulasi", "Konsepsi Awal (Bagian A)", "Hasil & Bukti Simulasi", "Letak Kesesuaian / Ketidaksesuaian"],
+          tabelRows: [
+            ["Status gerbang kanal Na⁺ tepat setelah puncak +30 mV", "", "", ""],
+            ["Interaksi neurotransmiter dengan reseptor pascasinapsis", "", "", ""],
+            ["Peran ion Ca²⁺ pada terminal prasinapsis", "", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Mengapa konsepsi awal tidak memadai untuk menjelaskan arah propagasi impuls dan sifat sinapsis?",
+            "[Terkait Tujuan 2] Rumuskan model konseptual baru yang memadukan konformasi kanal ion dan spesifisitas reseptor pascasinapsis!"
+          ],
+          twoTierSkenario:
+            "Situasi Baru: Peneliti merekayasa neuron dengan kanal Na⁺ yang tidak memiliki mekanisme inaktivasi cepat (gerbang-h tetap terbuka saat depolarisasi)."
+        },
+        stem: {
+          masalahAutentik:
+            "Pasien dengan sklerosis multipel mengalami kegagalan blok konduksi impuls motorik akibat demyelinasi segmental, sehingga memerlukan desain neuroprostetik bypass sinyal berbasis elektroda mikro.",
+          sains: "Konduksi saltatori, konstanta waktu (τ = R_m·C_m), dan konstanta panjang (λ = √(r_m/r_i)) membran.",
+          teknologi: "Simulasi Biofisika Saraf & stimulator mikro-elektroda tertutup (closed-loop).",
+          rekayasa: "Menentukan amplitudo dan frekuensi pulsa stimulasi pada nodus Ranvier distal.",
+          matematika: "Memodelkan peluruhan eksponensial tegangan sepanjang akson V(x) = V₀·e^(-x/λ).",
+          kriteriaBatasan:
+            "Kriteria: Memulihkan propagasi potensial aksi melewati segmen demyelinasi. Batasan: Arus stimulasi tidak boleh memicu eksitotoksisitas atau kelelahan sinaptik.",
+          langkah: [
+            "Rumuskan kebutuhan neuroprostetik, kriteria keberhasilan, dan batasan fisiologis pada Bagian A.",
+            "[Selaras Tujuan 1] Uji 4 alternatif parameter stimulasi pada simulasi untuk mengevaluasi pemulihan sinyal.",
+            "[Selaras Tujuan 2] Analisis trade-off antara keandalan konduksi dan risiko kelelahan kanal/sinapsis."
+          ],
+          tabelHeader: ["Alternatif Rancangan", "Parameter Diubah", "Parameter Dipertahankan", "Hasil / Kinerja Simulasi", "Pemenuhan Kriteria & Batasan"],
+          tabelRows: [
+            ["Alternatif 1", "Pulsa sub-ambang frekuensi rendah", "Lokasi elektroda distal", "", ""],
+            ["Alternatif 2", "Pulsa tepat ambang, frekuensi fisiologis", "Lokasi elektroda distal", "", ""],
+            ["Alternatif 3", "Pulsa super-ambang, frekuensi sangat tinggi", "Lokasi elektroda distal", "", ""],
+            ["Alternatif 4", "Pulsa adaptif sinkron dengan deteksi proksimal", "Lokasi elektroda distal", "", ""]
+          ],
+          analisis: [
+            "[Terkait Tujuan 1] Mengapa Alternatif 3 berisiko gagal akibat periode refrakter absolut dibandingkan Alternatif 4?",
+            "[Terkait Tujuan 2] Tetapkan keputusan desain neuroprostetik terbaik berdasarkan model biofisika membran!"
+          ],
+          improvePrompt:
+            "Bagaimana perbaikan algoritma (Improve) dapat dilakukan agar neuroprostetik menyesuaikan amplitudo pulsa secara otomatis jika terjadi regenerasi mielin parsial?"
+        },
+        lintasIlmu:
+          "Modelkan membran lipid bilayer sebagai rangkaian RC paralel yang bocor dan jelaskan persamaan arus total membran I_m = C_m(dV/dt) + I_ion!"
+      }
+    }
+  };
+
+  // Alias kompatibilitas judul
+  SPECIFIC_PROFILES["Sistem Koordinasi"] = SPECIFIC_PROFILES["Sistem Saraf"];
+
+  // =========================================================================
+  // 2. ANALYZER METADATA DATA_SIMULASI UNTUK KE-38 MODUL (SPESIFIK PER MODUL)
+  // =========================================================================
+  const DOMAIN_TEMPLATES = [
+    {
+      match: /kinematika|glbb|glb|gerak lurus|parabola|proyektil/i,
+      varBebas: "Kecepatan awal (v₀), sudut elevasi, dan percepatan konstan (a)",
+      varTerikat: "Posisi (x, y), kecepatan sesaat (v_t), dan waktu tempuh (t)",
+      varKontrol: "Percepatan gravitasi (g) dan hambatan udara (diabaikan)",
+      poeSituasi: "Sebuah benda bergerak dipercepat beraturan dari keadaan diam dengan percepatan konstan a, kemudian percepatannya digandakan pada selang waktu yang sama.",
+      poePrediksi: "Bagaimana perbandingan jarak tempuh dan bentuk grafik posisi terhadap waktu (x–t) serta kecepatan terhadap waktu (v–t)? Jelaskan alasanmu!",
+      konflikKlaim: "Benda yang bergerak dengan kecepatan lebih besar pasti memiliki percepatan yang lebih besar pula, dan pada puncak lintasan parabola kecepatan benda sama dengan nol.",
+      konflikSituasiBaru: "Sebuah bola dilempar miring ke atas dengan sudut 45°; bola berada tepat di titik tertinggi lintasannya.",
+      stemMasalah: "Perancangan zona pengereman aman pada persimpangan jalan raya agar kendaraan yang melaju pada batas kecepatan kota dapat berhenti sebelum garis henti.",
+      stemSains: "Persamaan kinematika GLBB (v_t² = v₀² + 2as) dan waktu reaksi.",
+      stemTeknologi: "Simulasi Kinematika Gerak & sensor kecepatan radar.",
+      stemRekayasa: "Menentukan jarak minimum marka peringatan sebelum persimpangan.",
+      stemMatematika: "Menghitung jarak henti kuadratik terhadap kecepatan awal (s ∝ v₀²).",
+      stemKriteria: "Kriteria: Kendaraan berhenti total sebelum garis batas (v_akhir = 0). Batasan: Perlambatan maksimum aman bagi penumpang.",
+      t1: "Percepatan kecil (a₁), v₀ = 0",
+      t2: "Percepatan sedang (a₂ = 2a₁), v₀ = 0",
+      t3: "Kecepatan awal v₀ > 0, a = 0 (GLB)",
+      t4: "Perlambatan (a < 0) hingga berhenti"
+    },
+    {
+      match: /newton|dinamika|gaya|gesek|melingkar|sentripetal/i,
+      varBebas: "Resultan gaya luar (ΣF), massa benda (m), dan koefisien gesek / jari-jari lintasan",
+      varTerikat: "Percepatan benda (a) atau gaya sentripetal (F_s)",
+      varKontrol: "Permukaan lintasan dan percepatan gravitasi (g)",
+      poeSituasi: "Sebuah balok bermassa m ditarik dengan gaya mendatar F di atas permukaan datar hingga bergerak dengan percepatan a, lalu massa balok digandakan menjadi 2m dengan gaya tarik tetap F.",
+      poePrediksi: "Apa yang akan terjadi pada percepatan balok dan gaya normal permukaan? Jelaskan alasan ilmiahmu sebelum menjalankan simulasi!",
+      konflikKlaim: "Agar sebuah benda terus bergerak dengan kecepatan konstan, harus selalu ada gaya dorong yang bekerja padanya; jika gaya dihentikan, benda seketika berhenti.",
+      konflikSituasiBaru: "Sebuah wahana meluncur di atas lintasan es sangat licin (gesekan ≈ 0) setelah didorong sesaat lalu gaya dorongnya dilepaskan.",
+      stemMasalah: "Perancangan kemiringan tikungan jalan tol (banking angle) agar kendaraan dapat menikung dengan kecepatan tinggi tanpa tergelincir keluar lintasan.",
+      stemSains: "Hukum I–III Newton, gaya gesek statis, dan gaya sentripetal (F_s = mv²/R).",
+      stemTeknologi: "Simulasi Dinamika & pemodelan lintasan melingkar.",
+      stemRekayasa: "Menentukan batas kecepatan aman dan radius tikungan optimal.",
+      stemMatematika: "Menghitung gaya sentripetal dan gaya gesek maksimum (f_s,max = μ_s·N).",
+      stemKriteria: "Kriteria: Gaya sentripetal terpenuhi tanpa slip. Batasan: Koefisien gesek jalan basah yang rendah.",
+      t1: "Gaya F₁ kecil, massa m tetap",
+      t2: "Gaya F₂ = 2F₁, massa m tetap",
+      t3: "Gaya F₂ tetap, massa digandakan (2m)",
+      t4: "Gaya F seimbang dengan gaya gesek (ΣF = 0)"
+    },
+    {
+      match: /energi|usaha|daya|terbarukan|kinetik|potensial/i,
+      varBebas: "Ketinggian awal (h), massa benda (m), dan koefisien gesekan lintasan",
+      varTerikat: "Energi Potensial (Ep), Energi Kinetik (Ek), Energi Mekanik (Em), dan Energi Termal",
+      varKontrol: "Percepatan gravitasi (g) dan bentuk profil lintasan",
+      poeSituasi: "Sebuah benda dilepaskan dari ketinggian h pada lintasan lengkung tanpa gesekan, kemudian diulang pada lintasan dengan gesekan.",
+      poePrediksi: "Bagaimana perubahan nilai Ep, Ek, dan total Energi Mekanik (Em) di titik terendah pada kedua kondisi lintasan tersebut? Jelaskan alasanmu!",
+      konflikKlaim: "Energi mekanik selalu bernilai tetap dalam keadaan apa pun; ketika benda berhenti akibat gesekan, energinya hilang musnah.",
+      konflikSituasiBaru: "Sebuah kereta luncur meluncur turun dari puncak bukit tinggi melewati lintasan kasar dan akhirnya berhenti di ujung lintasan datar.",
+      stemMasalah: "Perancangan sistem Pembangkit Listrik Tenaga Mikrohidro (PLTMH) pedesaan untuk memaksimalkan konversi energi potensial air menjadi energi listrik.",
+      stemSains: "Hukum Kekekalan Energi, konversi Ep → Ek → E_listrik, dan efisiensi.",
+      stemTeknologi: "Simulasi Energi Mekanik & turbin air.",
+      stemRekayasa: "Memilih ketinggian jatuh air (head) dan meminimalkan rugi gesekan pipa.",
+      stemMatematika: "Menghitung daya keluaran P = η · ρ · g · Q · h.",
+      stemKriteria: "Kriteria: Daya listrik keluaran memenuhi kebutuhan warga. Batasan: Ketinggian terjunan air dan efisiensi turbin.",
+      t1: "Ketinggian h₁, tanpa gesekan",
+      t2: "Ketinggian h₂ = 2h₁, tanpa gesekan",
+      t3: "Ketinggian h₂ = 2h₁, dengan gesekan",
+      t4: "Massa digandakan (2m), ketinggian h₁"
+    },
+    {
+      match: /momentum|impuls|tumbukan/i,
+      varBebas: "Massa benda (m₁, m₂), kecepatan awal (v₁, v₂), dan koefisien restitusi (e)",
+      varTerikat: "Momentum total sistem (p_total), kecepatan setelah tumbukan (v₁', v₂'), dan Ek total",
+      varKontrol: "Sistem terisolasi (resultan gaya luar = 0)",
+      poeSituasi: "Dua benda bermassa berbeda bertumbukan sentral pada kondisi lenting sempurna (e = 1) dibandingkan dengan tidak lenting sama sekali (e = 0).",
+      poePrediksi: "Apakah momentum total dan energi kinetik total keduanya tetap kekal pada masing-masing jenis tumbukan? Jelaskan alasan ilmiahmu!",
+      konflikKlaim: "Dalam tumbukan antara truk besar dan mobil kecil, truk memberikan gaya tumbukan yang jauh lebih besar kepada mobil daripada gaya mobil kepada truk.",
+      konflikSituasiBaru: "Sebuah truk bermassa 4 kali massa sedan bertabrakan secara berhadapan pada kelajuan yang sama dengan koefisien restitusi e = 0.",
+      stemMasalah: "Perancangan zona remuk (crumple zone) dan kantung udara (airbag) kendaraan untuk menurunkan gaya impulsif pada pengemudi saat benturan.",
+      stemSains: "Teorema Impuls–Momentum (F · Δt = Δp) dan Hukum Kekekalan Momentum.",
+      stemTeknologi: "Simulasi Momentum Linear & sensor akselerometer benturan.",
+      stemRekayasa: "Memperpanjang selang waktu kontak benturan (Δt) tanpa merusak kabin.",
+      stemMatematika: "Menghitung gaya rata-rata benturan F = Δp / Δt.",
+      stemKriteria: "Kriteria: Gaya puncak pada penumpang berada di bawah ambang cedera. Batasan: Panjang ruang deformasi depan kendaraan.",
+      t1: "Tumbukan lenting sempurna (e = 1), m₁ = m₂",
+      t2: "Tumbukan lenting sempurna (e = 1), m₁ > m₂",
+      t3: "Tumbukan lenting sebagian (0 < e < 1)",
+      t4: "Tumbukan tidak lenting (e = 0)"
+    },
+    {
+      match: /gelombang|bunyi|getaran|harmonik|bandul|pegas|frekuensi/i,
+      varBebas: "Frekuensi (f), amplitudo (A), dan panjang tali / konstanta pegas / medium rambat",
+      varTerikat: "Periode (T), panjang gelombang (λ), dan cepat rambat gelombang (v)",
+      varKontrol: "Kondisi batas sistem dan percepatan gravitasi",
+      poeSituasi: "Frekuensi sumber getar digandakan menjadi 2 kali lipat pada medium yang sama tanpa mengubah tegangan atau kerapatan medium.",
+      poePrediksi: "Apa yang akan terjadi pada panjang gelombang (λ) dan cepat rambat gelombang (v)? Jelaskan alasan ilmiahmu!",
+      konflikKlaim: "Memperbesar amplitudo getaran (mengayun lebih lebar atau memetik senar lebih keras) akan membuat gelombang merambat jauh lebih cepat.",
+      konflikSituasiBaru: "Sebuah gelombang merambat pada tali tegang dengan amplitudo diperbesar dua kali lipat sementara frekuensi dan tegangan tali dijaga tetap.",
+      stemMasalah: "Perancangan peredam akustik ruang studio rekaman atau isolator getaran bangunan tahan gempa berbasis prinsip resonansi dan redaman.",
+      stemSains: "Hubungan v = λ · f, intensitas gelombang, dan fenomena resonansi.",
+      stemTeknologi: "Simulasi Gelombang / Getaran & analisis spektrum frekuensi.",
+      stemRekayasa: "Mencegah frekuensi pribadi struktur berimpit dengan frekuensi gangguan.",
+      stemMatematika: "Menghitung periode alami T dan rasio redaman energi.",
+      stemKriteria: "Kriteria: Amplitudo transmisi gangguan turun >70%. Batasan: Ketebalan dan massa material peredam.",
+      t1: "Frekuensi rendah, amplitudo kecil",
+      t2: "Frekuensi tinggi (2f), amplitudo kecil",
+      t3: "Frekuensi tetap, amplitudo diperbesar",
+      t4: "Perubahan karakteristik medium / parameter sistem"
+    },
+    {
+      match: /cahaya|optik|lensa|cermin|pembiasan|pemantulan|interferensi|difraksi/i,
+      varBebas: "Jarak benda (s), jarak fokus (f), dan indeks bias medium / lebar celah",
+      varTerikat: "Jarak bayangan (s'), perbesaran (M), sifat bayangan, atau sudut bias",
+      varKontrol: "Panjang gelombang sumber cahaya (monokromatik)",
+      poeSituasi: "Sebuah benda digeser mendekati lensa/cermin hingga berada di antara titik fokus (F) dan pusat optik (O).",
+      poePrediksi: "Bagaimana perubahan posisi, ukuran, dan sifat bayangan (nyata/maya, tegak/terbalik) yang terbentuk? Jelaskan alasanmu!",
+      konflikKlaim: "Jika separuh bagian permukaan lensa cembung ditutup kertas hitam, maka separuh bagian bayangan benda di layar akan hilang terpotong.",
+      konflikSituasiBaru: "Sebuah lilin menyala diletakkan di depan lensa cembung pada jarak s > 2f sehingga terbentuk bayangan tajam di layar, lalu bagian bawah lensa ditutup karton.",
+      stemMasalah: "Perancangan sistem optik instrumen medis (endoskopi / mikroskop portabel) atau pemandu serat optik untuk transmisi sinyal cahaya tanpa rugi pantulan.",
+      stemSains: "Hukum Snellius, pemantulan internal total, dan persamaan lensa tipis (1/f = 1/s + 1/s').",
+      stemTeknologi: "Simulasi Optik / Cahaya & pemandu gelombang optik.",
+      stemRekayasa: "Memilih indeks bias inti-selubung dan jarak fokus sistem optik.",
+      stemMatematika: "Menghitung sudut kritis θ_c = arcsin(n₂/n₁) dan perbesaran bayangan.",
+      stemKriteria: "Kriteria: Bayangan tajam dengan efisiensi transmisi cahaya tinggi. Batasan: Ukuran kompak dan indeks bias bahan tersedia.",
+      t1: "Benda pada jarak jauh (s > 2f)",
+      t2: "Benda tepat di titik kelengkungan (s = 2f)",
+      t3: "Benda di antara F dan 2F (f < s < 2f)",
+      t4: "Benda di ruang I (s < f)"
+    },
+    {
+      match: /listrik|rangkaian|ohm|hambatan|arus|tegangan|kapasitor|magnet|induksi/i,
+      varBebas: "Beda potensial sumber (V), nilai hambatan (R) / susunan seri-paralel, atau fluks magnet",
+      varTerikat: "Kuat arus listrik (I), daya disipasi (P), atau GGL induksi (ε)",
+      varKontrol: "Suhu konduktor dan spesifikasi sumber ideal",
+      poeSituasi: "Dua buah lampu identik yang semula dirangkai secara seri dihubungkan kembali secara paralel pada sumber tegangan V yang sama.",
+      poePrediksi: "Bagaimana perubahan kuat arus total yang keluar dari baterai dan nyala masing-masing lampu? Jelaskan alasan ilmiahmu!",
+      konflikKlaim: "Arus listrik habis terpakai saat melewati lampu pertama, sehingga lampu kedua pada rangkaian seri pasti menyala lebih redup daripada lampu pertama.",
+      konflikSituasiBaru: "Tiga resistor identik dihubungkan secara seri dengan sumber tegangan DC, lalu arus diukur sebelum resistor pertama dan setelah resistor ketiga.",
+      stemMasalah: "Perancangan jaringan distribusi kelistrikan rumah tangga hemat energi dan aman dari beban lebih (overload) menggunakan kombinasi rangkaian.",
+      stemSains: "Hukum Ohm (V = I·R), Hukum Kirchhoff, dan daya listrik (P = V·I).",
+      stemTeknologi: "Simulasi Listrik / Elektromagnetisme & alat ukur multimeter virtual.",
+      stemRekayasa: "Menjaga tegangan tiap beban tetap stabil dan membatasi arus total aman.",
+      stemMatematika: "Menghitung hambatan ekivalen, arus cabang, dan total daya terpakai.",
+      stemKriteria: "Kriteria: Setiap perangkat bekerja pada tegangan nominalnya. Batasan: Arus total tidak melampaui batas sekering/MCB.",
+      t1: "Beban tunggal (1 komponen)",
+      t2: "Susunan Seri (2 komponen)",
+      t3: "Susunan Paralel (2 komponen)",
+      t4: "Variasi tegangan / parameter sumber"
+    },
+    {
+      match: /suhu|kalor|termodinamika|gas|tekanan|fluida|archimedes|bernoulli/i,
+      varBebas: "Suhu (T), tekanan (P), volume (V), atau massa jenis / kecepatan aliran fluida",
+      varTerikat: "Perubahan fase/energi dalam (ΔU), gaya apung (F_a), atau beda tekanan aliran",
+      varKontrol: "Massa/jumlah mol zat dan konstanta lingkungan",
+      poeSituasi: "Gas ideal di dalam silinder berpiston dipanaskan pada kondisi volume tetap dibandingkan dengan pada kondisi tekanan tetap.",
+      poePrediksi: "Pada kondisi manakah kenaikan suhu gas menghasilkan usaha luar (W) dan mengapa kalor yang dibutuhkan berbeda? Jelaskan alasanmu!",
+      konflikKlaim: "Benda yang lebih berat pasti tenggelam di dalam air, dan saat air mendidih suhunya terus naik selama kompor tetap menyala.",
+      konflikSituasiBaru: "Sebuah balok kayu besar bermassa 5 kg dan sebuah kelereng besi kecil bermassa 20 gram dimasukkan ke dalam bak berisi air.",
+      stemMasalah: "Perancangan sistem penukar kalor (heat exchanger) atau lambung kapal/sensor hidrodinamika dengan efisiensi termal dan daya angkat optimal.",
+      stemSains: "Asas Black / Hukum Termodinamika / Hukum Archimedes & Bernoulli.",
+      stemTeknologi: "Simulasi Termodinamika / Fluida & pemantauan variabel keadaan.",
+      stemRekayasa: "Mengoptimalkan transfer energi atau gaya angkat berdasarkan luas dan perbedaan parameter.",
+      stemMatematika: "Menghitung neraca energi Q = ΔU + W atau gaya apung F_a = ρ_f · g · V_celup.",
+      stemKriteria: "Kriteria: Efisiensi perpindahan energi / stabilitas apung tinggi. Batasan: Batas suhu/tekanan kerja material.",
+      t1: "Parameter keadaan rendah (T₁ / P₁ / ρ₁)",
+      t2: "Parameter keadaan menengah (T₂ / P₂ / ρ₂)",
+      t3: "Parameter keadaan tinggi (T₃ / P₃ / ρ₃)",
+      t4: "Kondisi batas / perubahan proses"
+    },
+    {
+      match: /jantung|peredaran darah|pernapasan|pencernaan|ekskresi|ginjal|enzim|sel|genetika|ekosistem/i,
+      varBebas: "Intensitas aktivitas / konsentrasi substrat / faktor lingkungan pada sistem biologis",
+      varTerikat: "Laju respons fisiologis / aktivitas enzim / keseimbangan sistem biologis",
+      varKontrol: "Suhu tubuh/lingkungan normal dan kondisi homeostasis dasar",
+      poeSituasi: "Sistem biologis pada simulasi diuji dari kondisi istirahat/normal menuju kondisi beban tinggi atau gangguan salah satu komponen.",
+      poePrediksi: "Bagaimana mekanisme kompensasi dan perubahan variabel respons biologis yang akan terjadi? Jelaskan alasan ilmiahmu!",
+      konflikKlaim: "Setiap organ atau komponen dalam sistem biologis bekerja secara terpisah satu sama lain sehingga gangguan pada satu bagian tidak memengaruhi bagian lainnya.",
+      konflikSituasiBaru: "Salah satu parameter regulasi utama pada sistem biologis tersebut diubah melampaui rentang homeostasis normalnya.",
+      stemMasalah: "Perancangan perangkat pemantauan kesehatan / bioreaktor biologis berbasis indikator fisiologis kuantitatif untuk menjaga kondisi homeostasis optimal.",
+      stemSains: "Mekanisme fisiologis, regulasi umpan balik, dan prinsip homeostasis.",
+      stemTeknologi: "Simulasi Sistem Biologi & sensor pemantau parameter hayati.",
+      stemRekayasa: "Menetapkan ambang batas peringatan dini dan intervensi korektif.",
+      stemMatematika: "Menganalisis laju perubahan parameter biologis terhadap waktu/konsentrasi.",
+      stemKriteria: "Kriteria: Mempertahankan parameter dalam zona optimal. Batasan: Menghindari kondisi jenuh atau kerusakan fungsi biologis.",
+      t1: "Kondisi basal / istirahat (nilai rendah)",
+      t2: "Kondisi aktivitas sedang (nilai menengah)",
+      t3: "Kondisi beban tinggi (nilai tinggi)",
+      t4: "Kondisi gangguan regulasi / batas"
+    }
+  ];
+
+  // Pembangun profil spesifik otomatis berbasis seluruh metadata DATA_SIMULASI untuk 32+ modul lainnya
+  function buildMetadataDrivenProfile(mod, jenjang) {
+    const judul = mod.judul || "Simulasi Sains";
+    const kategori = mod.kategori || "Sains";
+    const isFisika = kategori === "Fisika";
+    const misi = mod.deskripsi || mod.misi || `Mengamati perubahan fenomena ${judul} ketika parameter simulasi diubah.`;
+    const bridge = mod.bridgeJudul || "Konsep Sains Terkait";
+    const bridgeDesc = mod.bridgeDesc || "";
+
+    const matched = DOMAIN_TEMPLATES.find((tpl) =>
+      tpl.match.test(`${judul} ${misi} ${bridge}`)
+    );
+
+    const ctx = matched || {
+      varBebas: `Parameter kontrol utama pada simulasi ${judul}`,
+      varTerikat: `Besaran/indikator hasil yang teramati pada ${judul}`,
+      varKontrol: `Kondisi batas dan parameter pendukung sistem ${judul}`,
+      poeSituasi: `Pada simulasi ${judul} (${misi}), parameter utama diubah secara bertahap dari kondisi awal menuju nilai maksimum.`,
+      poePrediksi: `Apa yang akan terjadi pada keluaran fenomena ${judul} ketika parameter utama diperbesar? Jelaskan alasan ilmiahmu sebelum menjalankan simulasi!`,
+      konflikKlaim: `Perubahan pada satu parameter di dalam fenomena ${judul} selalu menghasilkan perubahan yang sebanding lurus tanpa batas, dan tidak berkaitan dengan ${bridge}.`,
+      konflikSituasiBaru: `Sistem ${judul} dioperasikan pada kondisi ekstrem dengan mengubah parameter pendukungnya sekaligus.`,
+      stemMasalah: `Penerapan konsep ${judul} dan ${bridge} untuk merancang solusi teknologi tepat guna yang efisien dan terukur.`,
+      stemSains: `Prinsip dan hukum dasar ${kategori.toLowerCase()} pada ${judul}.`,
+      stemTeknologi: `Simulasi interaktif ${judul} sebagai alat uji purwarupa virtual.`,
+      stemRekayasa: `Optimasi pengaturan parameter ${judul} agar memenuhi target kinerja.`,
+      stemMatematika: `Pengukuran kuantitatif hubungan antarparameter pada ${judul}.`,
+      stemKriteria: `Kriteria: Kinerja keluaran optimal dan stabil. Batasan: Beroperasi dalam rentang aman sistem ${judul}.`,
+      t1: `Pengaturan parameter rendah pada ${judul}`,
+      t2: `Pengaturan parameter menengah pada ${judul}`,
+      t3: `Pengaturan parameter tinggi pada ${judul}`,
+      t4: `Pengaturan kondisi batas / ekstrem pada ${judul}`
+    };
+
+    // Kalibrasi kedalaman bahasa & tabel berdasarkan jenjang (SMP, SMA, PT)
+    const levelDepth = {
+      smp: {
+        fokus: "pola perubahan yang teramati secara visual dan penerapannya dalam kehidupan sehari-hari",
+        analisis2: `Jelaskan penyebab perubahan tersebut secara sederhana serta kaitannya dengan konsep ${bridge}!`,
+        transfer: `Jika kondisi lingkungan atau pengaturan pendukung pada simulasi ${judul} ikut diubah, apakah kesimpulanmu masih berlaku? Jelaskan!`
+      },
+      sma: {
+        fokus: `hubungan kuantitatif maupun kualitatif antarvariabel serta mekanisme ${isFisika ? "fisis" : "biologis"}nya`,
+        analisis2: `Jelaskan mekanisme ${isFisika ? "fisis" : "biologis"} yang mendasari pola data tersebut serta keterkaitannya dengan ${bridge}!`,
+        transfer: `Jika variabel kontrol yang sebelumnya dipertahankan ikut diubah pada fenomena ${judul}, prediksikan perubahan hasilnya dan jelaskan batas keberlakuan kesimpulanmu!`
+      },
+      pt: {
+        fokus: `kesesuaian keluaran model simulasi terhadap prediksi teoretis dan analisis kondisi batas (boundary conditions)`,
+        analisis2: `Evaluasi konsistensi data simulasi dengan prinsip fundamental ${isFisika ? "fisika" : "biologi"} serta sintesis lintas disiplinnya dengan ${bridge}!`,
+        transfer: `Analisis deviasi atau keterbatasan idealisasi model pada simulasi ${judul} ketika diuji pada rezim parameter ekstrem!`
+      }
+    }[jenjang];
+
+    return {
+      varBebas: ctx.varBebas,
+      varTerikat: ctx.varTerikat,
+      varKontrol: ctx.varKontrol,
+      tujuan: {
+        inkuiri: [
+          `Menyelidiki pengaruh ${ctx.varBebas.toLowerCase()} terhadap ${ctx.varTerikat.toLowerCase()} pada simulasi ${judul}.`,
+          `Menganalisis ${levelDepth.fokus} dan menguji hipotesis berdasarkan bukti pengamatan.`
+        ],
+        poe: [
+          `Memprediksi perilaku fenomena ${judul} beserta alasan ilmiahnya sebelum menjalankan simulasi.`,
+          `Mengamati hasil eksperimen virtual dan menjelaskan kesesuaian maupun perbedaan dengan prediksi awal.`
+        ],
+        miskonsepsi: [
+          `Mengungkap konsepsi awal tentang ${judul} dan mengevaluasinya menggunakan bukti visual simulasi.`,
+          `Merekonstruksi pemahaman ilmiah yang akurat mengenai ${judul} serta keterkaitannya dengan ${bridge}.`
+        ],
+        stem: [
+          `Menganalisis masalah autentik yang melibatkan ${judul} dan ${bridge} melalui eksplorasi parameter simulasi.`,
+          `Mengevaluasi alternatif konfigurasi parameter berdasarkan kriteria desain dan memilih solusi optimal.`
+        ]
+      },
+      inkuiri: {
+        pertanyaanApa: `Apa pengaruh perubahan ${ctx.varBebas.toLowerCase()} terhadap ${ctx.varTerikat.toLowerCase()} pada fenomena ${judul} ketika ${ctx.varKontrol.toLowerCase()} dijaga tetap?`,
+        langkah: [
+          `Pindai QR Code di pojok kanan atas untuk membuka simulasi ${judul}.`,
+          `[Selaras Tujuan 1] Rancang dan lakukan 4 variasi pengujian parameter secara sistematis pada simulasi sambil menjaga variabel kontrol tetap.`,
+          `[Selaras Tujuan 2] Catat data hasil pengamatan pada tabel penyelidikan untuk menganalisis pola hubungan dan menguji hipotesismu.`
+        ],
+        tabelHeader: ["Percobaan", "Variabel Bebas (X)", "Variabel Terikat (Y)", "Variabel Kontrol", "Hasil Pengamatan / Data"],
+        tabelRows: [
+          ["1", ctx.t1, "", "Tetap", ""],
+          ["2", ctx.t2, "", "Tetap", ""],
+          ["3", ctx.t3, "", "Tetap", ""],
+          ["4", ctx.t4, "", "Tetap", ""]
+        ],
+        analisis: [
+          `[Terkait Tujuan 1] Berdasarkan data tabel penyelidikan pada simulasi ${judul}, bagaimana pola hubungan antara variabel bebas dan variabel terikat?`,
+          `[Terkait Tujuan 2] Apakah data simulasi mendukung atau menolak hipotesis awalmu? ${levelDepth.analisis2}`
+        ],
+        transfer: levelDepth.transfer
+      },
+      poe: {
+        situasiAwal: ctx.poeSituasi,
+        pertanyaanPrediksi: ctx.poePrediksi,
+        langkah: [
+          `Pastikan kamu telah menuliskan prediksi dan memilih tingkat keyakinan pada Bagian A SEBELUM menjalankan simulasi ${judul}.`,
+          `[Selaras Tujuan 1] Jalankan 3 kondisi eksperimen pada simulasi ${judul} dan catat hasil pengamatannya berdampingan dengan prediksi awal.`,
+          `[Selaras Tujuan 2] Bandingkan hasil observasi dengan prediksi untuk membangun penjelasan ilmiah yang utuh.`
+        ],
+        tabelHeader: ["Kondisi Eksperimen", "Prediksi Awal (Bagian A)", "Hasil Pengamatan Simulasi", "Kesesuaian & Bukti Data"],
+        tabelRows: [
+          [ctx.t1, "", "", ""],
+          [ctx.t2, "", "", ""],
+          [ctx.t3, "", "", ""]
+        ],
+        analisis: [
+          `[Terkait Tujuan 1] Bandingkan prediksi awalmu dengan hasil pengamatan simulasi pada Bagian B: bagian mana yang sesuai dan bagian mana yang berbeda?`,
+          `[Terkait Tujuan 2] ${levelDepth.analisis2}`
+        ],
+        miniPoe: `Fenomena Baru (Mini-POE): ${ctx.konflikSituasiBaru} Prediksikan hasil yang terjadi dan jelaskan apakah penjelasanmu pada Bagian C tetap konsisten berlaku di sini!`
+      },
+      konflik: {
+        fenomena: `Dalam mempelajari ${judul}, sering muncul pemahaman intuitif: “${ctx.konflikKlaim}”`,
+        pertanyaanDiagnostik: `Apakah kamu sependapat dengan pernyataan/intuisi tersebut terkait ${judul}? Tuliskan klaim awalmu, alasan atau gambaran yang mendasarinya, serta perkiraanmu jika kondisi pengujian diubah!`,
+        langkah: [
+          `Ungkapkan konsepsi awalmu secara jujur pada Bagian A sebelum membuka simulasi ${judul}.`,
+          `[Selaras Tujuan 1] Jalankan 3 kondisi pengujian pada simulasi untuk menguji validitas konsepsi awalmu.`,
+          `[Selaras Tujuan 2] Identifikasi secara spesifik letak kesesuaian maupun ketidaksesuaian antara konsepsi awal dengan bukti simulasi.`
+        ],
+        tabelHeader: ["Kondisi Simulasi", "Konsepsi Awal (Bagian A)", "Hasil & Bukti Simulasi", "Letak Kesesuaian / Ketidaksesuaian"],
+        tabelRows: [
+          [ctx.t1, "", "", ""],
+          [ctx.t3, "", "", ""],
+          [ctx.t4, "", "", ""]
+        ],
+        analisis: [
+          `[Terkait Tujuan 1] Bagian manakah dari konsepsi awalmu pada Bagian A yang tidak mampu menjelaskan bukti simulasi pada tabel Bagian B? Jelaskan mengapa!`,
+          `[Terkait Tujuan 2] Rekonstruksi konsepsi baru yang lebih tepat mengenai ${judul}! ${levelDepth.analisis2}`
+        ],
+        twoTierSkenario: `Situasi Baru: ${ctx.konflikSituasiBaru}`
+      },
+      stem: {
+        masalahAutentik: `${ctx.stemMasalah} (Konteks misi simulasi: ${misi})`,
+        sains: ctx.stemSains,
+        teknologi: ctx.stemTeknologi,
+        rekayasa: ctx.stemRekayasa,
+        matematika: ctx.stemMatematika,
+        kriteriaBatasan: ctx.stemKriteria,
+        langkah: [
+          `Analisis masalah autentik, keterkaitan fungsional S-T-E-M, serta kriteria dan batasan desain pada Bagian A.`,
+          `[Selaras Tujuan 1] Uji 4 alternatif konfigurasi parameter pada simulasi ${judul} dan catat kinerjanya pada tabel.`,
+          `[Selaras Tujuan 2] Bandingkan kinerja tiap alternatif terhadap kriteria desain untuk menetapkan keputusan solusi terbaik.`
+        ],
+        tabelHeader: ["Alternatif Rancangan", "Parameter Diubah", "Parameter Dipertahankan", "Hasil / Kinerja Simulasi", "Pemenuhan Kriteria & Batasan"],
+        tabelRows: [
+          ["Alternatif 1", ctx.t1, "Parameter kontrol tetap", "", ""],
+          ["Alternatif 2", ctx.t2, "Parameter kontrol tetap", "", ""],
+          ["Alternatif 3", ctx.t3, "Parameter kontrol tetap", "", ""],
+          ["Alternatif 4", ctx.t4, "Parameter kontrol tetap", "", ""]
+        ],
+        analisis: [
+          `[Terkait Tujuan 1] Bandingkan kinerja Alternatif 1–4 pada tabel: alternatif manakah yang memberikan hasil terbaik dan apa trade-off antarparameternya?`,
+          `[Terkait Tujuan 2] Tetapkan keputusan rancangan terbaikmu dan jelaskan justifikasinya menggunakan prinsip ${judul} dan ${bridge}!`
+        ],
+        improvePrompt: `Identifikasi satu keterbatasan atau kelemahan dari alternatif rancangan yang kamu pilih, lalu usulkan langkah perbaikan desain (Improve)!`
+      },
+      lintasIlmu: `Jembatan Lintas Ilmu (${bridge}): ${bridgeDesc ? bridgeDesc + " — " : ""}Analisis keterkaitan prinsip kerja antara ${judul} dengan ${bridge}!`
+    };
+  }
+
+  function getModuleProfile(mod, jenjang) {
+    if (SPECIFIC_PROFILES[mod.judul] && SPECIFIC_PROFILES[mod.judul][jenjang]) {
+      return SPECIFIC_PROFILES[mod.judul][jenjang];
+    }
+    return buildMetadataDrivenProfile(mod, jenjang);
+  }
+
+  // =========================================================================
+  // 3. KONFIGURASI 4 IDENTITAS PEDAGOGIS (DINAMIS SESUAI JENJANG)
+  // =========================================================================
+  function getPedagogyConfig(pedKey, jenjang) {
+    const t = getTerm(jenjang);
+    const configs = {
+      inkuiri: {
+        key: "inkuiri",
+        name: "Inkuiri Terbimbing (Guided Inquiry)",
+        identityBadge: "MENYELIDIKI (INVESTIGATE)",
+        calloutTitle: "Mode Inkuiri Terbimbing Aktif",
+        calloutDesc: `Bagian A menampilkan <strong>rumusan masalah berbasis "Apa..."</strong>, identifikasi variabel, dan <strong>kolom Hipotesis</strong>. Bagian B menggunakan <strong>Tabel Penyelidikan</strong> sistematis, dan Bagian C–E memfokuskan pada analisis pola data serta pengujian hipotesis.`,
+        secA: "BAGIAN A — RUMUSAN MASALAH ('APA') & PERUMUSAN HIPOTESIS",
+        secB: "BAGIAN B — PENYELIDIKAN VARIABEL & PENGUMPULAN DATA",
+        secC: "BAGIAN C — ANALISIS DATA & PENGUJIAN HIPOTESIS",
+        secD: "BAGIAN D — UJI KEBERLAKUAN KONSEP & JEMBATAN LINTAS ILMU",
+        secE: "BAGIAN E — SIMPULAN PENYELIDIKAN BERDASARKAN BUKTI",
+        explicitGuide: {
+          title: "PETUNJUK EKSPLISIT INKUIRI TERBIMBING (MENYELIDIKI)",
+          steps: [
+            `Tahap 1 — Orientasi & Rumusan Masalah ('Apa'): ${t.PengajarCap} memandu ${t.subjek} mencermati fenomena dan rumusan masalah penyelidikan berbasis 'Apa...' pada Bagian A.`,
+            `Tahap 2 — Identifikasi Variabel & Hipotesis: ${t.SubjekCap} menetapkan variabel bebas, terikat, dan kontrol lalu menuliskan dugaan sementara (Hipotesis) beserta alasan ilmiahnya sebelum menjalankan simulasi.`,
+            `Tahap 3 — Penyelidikan & Pengumpulan Data (Bagian B): ${t.SubjekCap} melakukan variasi variabel bebas secara sistematis, menjaga variabel kontrol tetap, dan mencatat data empiris pada Tabel Penyelidikan.`,
+            `Tahap 4 — Analisis, Uji Hipotesis & Transfer (Bagian C–E): ${t.SubjekCap} menganalisis pola data untuk membuktikan apakah hipotesis awal DITERIMA atau DITOLAK, menguji batas keberlakuan konsep, dan menyusun simpulan berbasis bukti.`
+          ]
+        }
+      },
+      poe: {
+        key: "poe",
+        name: "POE (Predict – Observe – Explain)",
+        identityBadge: "MEMPREDIKSI DAN MENJELASKAN",
+        calloutTitle: "Mode POE (Predict – Observe – Explain) Aktif",
+        calloutDesc: `Bagian A mewajibkan ${t.subjek} menuliskan <strong>prediksi awal, alasan ilmiah, dan 4 skala tingkat keyakinan</strong> SEBELUM melihat simulasi. Bagian B menyajikan <strong>Tabel Prediksi–Observasi</strong>, Bagian C membandingkan P–O untuk membangun penjelasan, dan Bagian D memuat <strong>Mini-POE</strong> fenomena baru.`,
+        secA: "BAGIAN A — PREDIKSI AWAL & TINGKAT KEYAKINAN (PREDICT)",
+        secB: "BAGIAN B — PENGAMATAN EKSPERIMEN VIRTUAL (OBSERVE)",
+        secC: "BAGIAN C — PERBANDINGAN PREDIKSI–OBSERVASI & PENJELASAN (EXPLAIN)",
+        secD: "BAGIAN D — MINI-POE: UJI KONSISTENSI PENJELASAN PADA FENOMENA BARU",
+        secE: "BAGIAN E — PENJELASAN AKHIR BERDASARKAN SIKLUS P–O–E",
+        explicitGuide: {
+          title: "PETUNJUK EKSPLISIT PREDICT – OBSERVE – EXPLAIN (POE)",
+          steps: [
+            `Tahap 1 — Predict (Sebelum Simulasi): ${t.SubjekCap} mencermati situasi awal pada Bagian A, lalu menuliskan prediksi perubahan, alasan ilmiah, serta tingkat keyakinannya SEBELUM menjalankan simulasi.`,
+            `Tahap 2 — Observe (Saat Simulasi): ${t.SubjekCap} menjalankan setiap kondisi eksperimen virtual dan mencatat hasil pengamatan nyata berdampingan dengan prediksi awal pada Tabel Prediksi–Observasi (Bagian B).`,
+            `Tahap 3 — Explain (Setelah Simulasi): ${t.SubjekCap} membandingkan prediksi dengan hasil observasi dan membangun penjelasan ilmiah atas kesesuaian maupun perbedaan yang terjadi (Bagian C).`,
+            `Tahap 4 — Uji Konsistensi & Sintesis (Bagian D–E): ${t.SubjekCap} menerapkan penjelasannya pada fenomena baru (Mini-POE) dan merumuskan penjelasan akhir yang mengikat P–O–E.`
+          ]
+        }
+      },
+      miskonsepsi: {
+        key: "miskonsepsi",
+        name: "Konflik Kognitif (Cognitive Conflict)",
+        identityBadge: "MENGEVALUASI DAN MEREKONSTRUKSI",
+        calloutTitle: "Mode Konflik Kognitif Aktif",
+        calloutDesc: `Bagian A mengungkap <strong>klaim & alasan konsepsi awal</strong> ${t.subjek}. Bagian B menyajikan <strong>Tabel Konsepsi–Bukti</strong> untuk melacak ketidaksesuaian dengan bukti simulasi, Bagian C memandu rekonstruksi konsep baru, dan Bagian D memuat <strong>Uji Two-Tier Terbuka</strong>.`,
+        secA: "BAGIAN A — PENGUNGKAPAN KONSEPSI AWAL & PEMICU KONFLIK",
+        secB: "BAGIAN B — PEMBUKTIAN VISUAL & PELACAKAN KONFLIK MELALUI SIMULASI",
+        secC: "BAGIAN C — EVALUASI KETIDAKSESUAIAN & REKONSTRUKSI KONSEPSI",
+        secD: "BAGIAN D — UJI ANTI-MISKONSEPSI (TWO-TIER TERBUKA) & LINTAS ILMU",
+        secE: "BAGIAN E — PERUBAHAN KONSEPSI & BUKTI PENDUKUNG",
+        explicitGuide: {
+          title: "PETUNJUK EKSPLISIT KONFLIK KOGNITIF (EVALUASI & REKONSTRUKSI)",
+          steps: [
+            `Tahap 1 — Ungkap Konsepsi Awal: ${t.SubjekCap} menjawab pertanyaan diagnostik pada Bagian A dengan menuliskan klaim awal beserta alasan yang mendasarinya secara jujur sebelum melihat simulasi.`,
+            `Tahap 2 — Hadapi Bukti Simulasi (Bagian B): ${t.SubjekCap} menguji kondisi pemicu konflik pada simulasi dan mencatat letak kesesuaian maupun ketidaksesuaian pada Tabel Konsepsi–Bukti.`,
+            `Tahap 3 — Evaluasi & Rekonstruksi Konsep (Bagian C): ${t.SubjekCap} mengevaluasi mengapa konsepsi awal tidak mampu menjelaskan bukti simulasi, lalu merumuskan konsepsi baru yang valid.`,
+            `Tahap 4 — Uji Two-Tier & Refleksi Perubahan (Bagian D–E): ${t.SubjekCap} menguji ketahanan konsepsi baru pada situasi baru melalui soal dua tingkat (Two-Tier terbuka) dan membandingkan pemahaman awal vs akhir.`
+          ]
+        }
+      },
+      stem: {
+        key: "stem",
+        name: "STEM (Science, Technology, Engineering, Mathematics)",
+        identityBadge: "MERANCANG DAN MENGOPTIMALKAN (EDP)",
+        calloutTitle: "Mode STEM (Engineering Design Process) Aktif",
+        calloutDesc: `Bagian A menyajikan <strong>masalah autentik lintas bidang, keterkaitan fungsional S-T-E-M, serta kriteria & batasan desain</strong>. Bagian B menggunakan <strong>Tabel Parameter–Kinerja</strong> untuk menguji alternatif rancangan, dan Bagian C–E memandu analisis <em>trade-off</em>, keputusan desain, serta perbaikan (<em>Improve</em>).`,
+        secA: "BAGIAN A — IDENTIFIKASI MASALAH AUTENTIK & KRITERIA DESAIN (DEFINE & IMAGINE)",
+        secB: "BAGIAN B — EKSPLORASI ALTERNATIF PARAMETER & UJI KINERJA (PLAN, CREATE & TEST)",
+        secC: "BAGIAN C — ANALISIS KINERJA, TRADE-OFF & KEPUTUSAN DESAIN",
+        secD: "BAGIAN D — INTEGRASI LINTAS ILMU & EVALUASI KELAYAKAN SOLUSI",
+        secE: "BAGIAN E — SINTESIS SOLUSI STEM & RENCANA PERBAIKAN (IMPROVE)",
+        explicitGuide: {
+          title: "PETUNJUK EKSPLISIT STEM — ENGINEERING DESIGN PROCESS (EDP)",
+          steps: [
+            `Tahap 1 — Define & Imagine (Bagian A): ${t.SubjekCap} menganalisis masalah autentik, keterkaitan fungsional Sains–Teknologi–Rekayasa–Matematika, serta kriteria keberhasilan dan batasan solusi.`,
+            `Tahap 2 — Plan, Create & Test (Bagian B): ${t.SubjekCap} menguji beberapa alternatif kombinasi parameter pada simulasi sebagai purwarupa virtual dan mencatat kinerjanya pada Tabel Parameter–Kinerja.`,
+            `Tahap 3 — Analyze & Decide (Bagian C): ${t.SubjekCap} mengevaluasi kinerja alternatif, mempertimbangkan trade-off antarparameter, dan menetapkan keputusan rancangan terbaik.`,
+            `Tahap 4 — Integrate & Improve (Bagian D–E): ${t.SubjekCap} meninjau kelayakan lintas disiplin ilmu dan merumuskan perbaikan rancangan (Improve) berdasarkan temuan pengujian.`
+          ]
+        }
+      }
+    };
+    return configs[pedKey] || configs.inkuiri;
+  }
+
+  // =========================================================================
+  // 4. STYLE KHUSUS CETAK A4 & MODAL
+  // =========================================================================
+  function injectStyles() {
+    if (document.getElementById("lkpd-addon-styles")) return;
+    const style = document.createElement("style");
+    style.id = "lkpd-addon-styles";
+    style.textContent = `
+      .lkpd-answer-box {
+        border: 1.2px solid #a8a29e;
+        border-radius: 6px;
+        min-height: 62px;
+        background-image: repeating-linear-gradient(to bottom, transparent, transparent 20px, #e7e5e4 21px);
+        padding: 6px 10px;
+      }
+      .lkpd-answer-box-sm {
+        border: 1.2px solid #a8a29e;
+        border-radius: 6px;
+        min-height: 44px;
+        background-image: repeating-linear-gradient(to bottom, transparent, transparent 20px, #e7e5e4 21px);
+        padding: 5px 10px;
+      }
+      @media print {
+        body > *:not(#lkpd-print-root) {
+          display: none !important;
+        }
+        #lkpd-print-root {
+          display: block !important;
+          position: static !important;
+          width: 100% !important;
+          background: #ffffff !important;
+          color: #1c1917 !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        .lkpd-no-print {
+          display: none !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  // =========================================================================
+  // 5. TOMBOL TOOLBAR DI SAMPING GLOSARIUM
+  // =========================================================================
+  function injectToolbarButton() {
+    if (document.getElementById("btn-open-lkpd-generator")) return;
+
+    const buttons = Array.from(document.querySelectorAll("button"));
+    const glosariumBtn = buttons.find(
+      (b) => b.textContent && b.textContent.toLowerCase().includes("glosarium")
+    );
+
+    if (!glosariumBtn) return;
+
+    const btn = document.createElement("button");
+    btn.id = "btn-open-lkpd-generator";
+    btn.type = "button";
+    btn.className =
+      glosariumBtn.className
+        .replace(
+          /bg-rose-\S+|bg-red-\S+|bg-pink-\S+|text-rose-\S+|text-red-\S+|border-rose-\S+|border-red-\S+/g,
+          ""
+        )
+        .trim() +
+      " bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all";
+    btn.innerHTML = `<span aria-hidden="true">📄</span> <span>Contoh Lembar Kerja</span>`;
+    btn.title = "Generator Lembar Kerja Murid / Mahasiswa (SMP, SMA, Perguruan Tinggi)";
+
+    btn.addEventListener("click", () => openLkpdModal());
+    glosariumBtn.insertAdjacentElement("afterend", btn);
+  }
+
+  // =========================================================================
+  // 6. STATE & MODAL GENERATOR LEMBAR KERJA
+  // =========================================================================
+  let state = {
+    selectedIndex: 0,
+    jenjang: "sma",
+    pedagogi: "inkuiri",
+    instansi: "",
+    mapel: "",
+    pengampu: "",
+    customNote: "",
+    customTujuanText: "",
+    customAnalisisText: "",
+    userTouchedVars: false,
+    extraBlocks: {
+      inkuiriVars: true,
+      tokohKonteks: true,
+      grafikModel: false,
+      refleksiMetakognitif: true
+    }
+  };
+
+  function ensureModal() {
+    if (document.getElementById("lkpd-generator-modal")) return;
+
+    const modules = typeof DATA_SIMULASI !== "undefined" ? DATA_SIMULASI : [];
+    const fisikaOpts = modules
+      .map((m, idx) => ({ m, idx }))
+      .filter((x) => x.m.kategori === "Fisika")
+      .map((x) => `<option value="${x.idx}">⚡ ${x.m.judul}</option>`)
+      .join("");
+    const biologiOpts = modules
+      .map((m, idx) => ({ m, idx }))
+      .filter((x) => x.m.kategori === "Biologi")
+      .map((x) => `<option value="${x.idx}">🧬 ${x.m.judul}</option>`)
+      .join("");
+
+    const modal = document.createElement("div");
+    modal.id = "lkpd-generator-modal";
+    modal.className =
+      "lkpd-no-print fixed inset-0 z-[9999] hidden bg-stone-950/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-5";
+    modal.innerHTML = `
+      <div class="max-w-7xl mx-auto bg-[#FAF6F0] text-stone-900 rounded-2xl shadow-2xl border border-stone-300 overflow-hidden my-2">
+        <!-- Header Modal -->
+        <div class="bg-[#1E1B4B] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="bg-amber-400 text-stone-950 font-extrabold text-xs px-2.5 py-1 rounded-lg">PORTASIMUSA</span>
+            <div>
+              <h2 class="font-bold text-base sm:text-lg leading-tight">Generator Lembar Kerja</h2>
+              <p class="text-xs text-indigo-200">Diferensiasi 4 Identitas Pedagogis pada Struktur Tujuan &amp; Bagian A–E</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="lkpd-btn-print" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition">
+              🖨️ Cetak / Simpan PDF (A4)
+            </button>
+            <button type="button" id="lkpd-btn-docx" class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow transition">
+              📥 Unduh .DOCX
+            </button>
+            <button type="button" id="lkpd-btn-close" class="bg-white/15 hover:bg-white/25 text-white font-bold text-sm px-3 py-2 rounded-xl transition" title="Tutup">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Body 2 Kolom -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 p-4 sm:p-6 items-start">
+          <!-- Panel Pengaturan Kiri -->
+          <div class="lg:col-span-4 space-y-4 bg-white p-4 rounded-2xl border border-stone-300 shadow-sm">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">1. Pilih Modul Simulasi</label>
+              <select id="lkpd-select-modul" class="w-full rounded-xl border border-stone-300 bg-[#FAF6F0] px-3 py-2 text-xs sm:text-sm font-semibold">
+                <optgroup label="Kelompok Fisika">${fisikaOpts}</optgroup>
+                <optgroup label="Kelompok Biologi">${biologiOpts}</optgroup>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">2. Jenjang Pendidikan</label>
+              <select id="lkpd-select-jenjang" class="w-full rounded-xl border border-stone-300 bg-[#FAF6F0] px-3 py-2 text-xs sm:text-sm font-semibold">
+                <option value="smp">SMP / MTs (Fase D • IPA Terpadu)</option>
+                <option value="sma">SMA / MA / SMK (Fase E–F)</option>
+                <option value="pt">Perguruan Tinggi</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">3. Pendekatan Pedagogis</label>
+              <select id="lkpd-select-pedagogi" class="w-full rounded-xl border border-stone-300 bg-[#FAF6F0] px-3 py-2 text-xs sm:text-sm font-semibold">
+                <option value="inkuiri">Inkuiri Terbimbing (Guided Inquiry)</option>
+                <option value="poe">POE (Predict – Observe – Explain)</option>
+                <option value="miskonsepsi">Konflik Kognitif (Cognitive Conflict)</option>
+                <option value="stem">STEM (Science, Technology, Engineering, Math)</option>
+              </select>
+            </div>
+
+            <!-- Kotak Petunjuk Dinamis per Pendekatan Pedagogis -->
+            <div id="lkpd-pedagogy-callout" class="rounded-xl border-2 border-indigo-400 bg-indigo-50 p-3 text-xs text-indigo-950 space-y-1.5">
+              <div class="font-extrabold flex items-center gap-1.5 text-indigo-900">
+                <span>🧭</span> <span id="lkpd-callout-title">Mode Inkuiri Terbimbing Aktif</span>
+              </div>
+              <p id="lkpd-callout-desc" class="leading-relaxed"></p>
+            </div>
+
+            <!-- Kustomisasi Pengajar: Tambah Tujuan & Pertanyaan Analisis Bagian C -->
+            <div class="border-t border-stone-200 pt-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span id="lkpd-custom-heading" class="text-xs font-bold text-indigo-950">4. Tambahan Tujuan &amp; Pertanyaan Analisis</span>
+                <span class="text-[10px] font-semibold text-stone-500">1 baris = 1 butir</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Tambah Tujuan Eksplorasi Pembelajaran:</label>
+                <textarea id="lkpd-in-custom-tujuan" rows="2" placeholder="Contoh: Menentukan hubungan antara intensitas cahaya dengan laju pembentukan oksigen..." class="w-full rounded-lg border border-stone-300 bg-[#FAF6F0] px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-stone-700 mb-1">Tambah Pertanyaan Analisis (Bagian C):</label>
+                <textarea id="lkpd-in-custom-analisis" rows="2" placeholder="Contoh: Mengapa perubahan parameter X menyebabkan nilai Y meningkat secara signifikan?" class="w-full rounded-lg border border-stone-300 bg-[#FAF6F0] px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              </div>
+            </div>
+
+            <!-- Struktur Fleksibel Opsional -->
+            <div class="border-t border-stone-200 pt-3">
+              <div class="text-xs font-bold text-stone-800 mb-2">5. Blok Struktur Fleksibel (Opsional)</div>
+              <div class="space-y-1.5 text-xs text-stone-700">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="lkpd-chk-vars" checked class="rounded text-indigo-600" />
+                  <span>Kotak Identifikasi Variabel Eksperimen (Bebas/Kontrol/Terikat)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="lkpd-chk-tokoh" checked class="rounded text-indigo-600" />
+                  <span>Konteks Literasi Sejarah Sains (Profil Tokoh)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="lkpd-chk-grafik" class="rounded text-indigo-600" />
+                  <span>Area Sketsa Grafik / Pemodelan Hubungan Variabel</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="lkpd-chk-refleksi" checked class="rounded text-indigo-600" />
+                  <span>Blok Refleksi Pemahaman Akhir (Setelah Simpulan)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Identitas & Catatan Khusus Pendidik -->
+            <div class="border-t border-stone-200 pt-3 space-y-2">
+              <div class="text-xs font-bold text-stone-800">6. Identitas &amp; Instruksi Tambahan (Opsional)</div>
+              <input id="lkpd-in-instansi" type="text" placeholder="Nama Sekolah / Perguruan Tinggi" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs" />
+              <input id="lkpd-in-mapel" type="text" placeholder="Mata Pelajaran / Mata Kuliah" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs" />
+              <input id="lkpd-in-pengampu" type="text" placeholder="Nama Guru Pengampu" class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs" />
+              <textarea id="lkpd-in-note" rows="2" placeholder="Instruksi khusus guru (opsional, misal: waktu pengerjaan 45 menit)..." class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs"></textarea>
+            </div>
+          </div>
+
+          <!-- Panel Pratinjau Kertas A4 Kanan -->
+          <div class="lg:col-span-8 flex justify-center">
+            <div id="lkpd-a4-preview" class="bg-white w-full max-w-[210mm] min-h-[297mm] p-6 sm:p-10 rounded-xl shadow-lg border border-stone-300 text-stone-900">
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const printRoot = document.createElement("div");
+    printRoot.id = "lkpd-print-root";
+    printRoot.className = "hidden";
+    document.body.appendChild(printRoot);
+
+    document.getElementById("lkpd-btn-close").addEventListener("click", closeLkpdModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeLkpdModal();
+    });
+
+    document.getElementById("lkpd-chk-vars").addEventListener("change", () => {
+      state.userTouchedVars = true;
+    });
+
+    const syncAndRender = () => {
+      const prevPed = state.pedagogi;
+      state.selectedIndex = parseInt(document.getElementById("lkpd-select-modul").value, 10) || 0;
+      state.jenjang = document.getElementById("lkpd-select-jenjang").value;
+      state.pedagogi = document.getElementById("lkpd-select-pedagogi").value;
+
+      // Kalibrasi otomatis kotak variabel agar khas Inkuiri Terbimbing kecuali diubah manual oleh pendidik
+      if (prevPed !== state.pedagogi && !state.userTouchedVars) {
+        const autoVars = state.pedagogi === "inkuiri";
+        document.getElementById("lkpd-chk-vars").checked = autoVars;
+      }
+
+      state.instansi = document.getElementById("lkpd-in-instansi").value.trim();
+      state.mapel = document.getElementById("lkpd-in-mapel").value.trim();
+      state.pengampu = document.getElementById("lkpd-in-pengampu").value.trim();
+      state.customNote = document.getElementById("lkpd-in-note").value.trim();
+      state.customTujuanText = document.getElementById("lkpd-in-custom-tujuan").value;
+      state.customAnalisisText = document.getElementById("lkpd-in-custom-analisis").value;
+      state.extraBlocks.inkuiriVars = document.getElementById("lkpd-chk-vars").checked;
+      state.extraBlocks.tokohKonteks = document.getElementById("lkpd-chk-tokoh").checked;
+      state.extraBlocks.grafikModel = document.getElementById("lkpd-chk-grafik").checked;
+      state.extraBlocks.refleksiMetakognitif = document.getElementById("lkpd-chk-refleksi").checked;
+
+      // Sesuaikan label panel kiri dengan jenjang (Murid/Guru vs Mahasiswa/Dosen)
+      const t = getTerm(state.jenjang);
+      document.getElementById("lkpd-in-pengampu").placeholder = `Nama ${t.PengajarCap} Pengampu`;
+      document.getElementById("lkpd-in-note").placeholder = `Instruksi khusus ${t.pengajar} (opsional, misal: waktu pengerjaan 45 menit)...`;
+
+      const ped = getPedagogyConfig(state.pedagogi, state.jenjang);
+      document.getElementById("lkpd-callout-title").textContent = ped.calloutTitle;
+      document.getElementById("lkpd-callout-desc").innerHTML = ped.calloutDesc;
+
+      renderPreview();
+    };
+
+    [
+      "lkpd-select-modul",
+      "lkpd-select-jenjang",
+      "lkpd-select-pedagogi",
+      "lkpd-chk-vars",
+      "lkpd-chk-tokoh",
+      "lkpd-chk-grafik",
+      "lkpd-chk-refleksi"
+    ].forEach((id) => document.getElementById(id).addEventListener("change", syncAndRender));
+
+    [
+      "lkpd-in-instansi",
+      "lkpd-in-mapel",
+      "lkpd-in-pengampu",
+      "lkpd-in-note",
+      "lkpd-in-custom-tujuan",
+      "lkpd-in-custom-analisis"
+    ].forEach((id) => document.getElementById(id).addEventListener("input", syncAndRender));
+
+    document.getElementById("lkpd-btn-print").addEventListener("click", () => {
+      const printArea = document.getElementById("lkpd-print-root");
+      printArea.innerHTML = document.getElementById("lkpd-a4-preview").innerHTML;
+      window.print();
+    });
+
+    document.getElementById("lkpd-btn-docx").addEventListener("click", exportCurrentToDocx);
+  }
+
+  function openLkpdModal(moduleIndex) {
+    ensureModal();
+    if (typeof moduleIndex === "number" && !isNaN(moduleIndex)) {
+      state.selectedIndex = moduleIndex;
+      document.getElementById("lkpd-select-modul").value = String(moduleIndex);
+    } else if (typeof DATA_SIMULASI !== "undefined") {
+      const fotoIdx = DATA_SIMULASI.findIndex((m) => m.judul.toLowerCase().includes("fotosintesis"));
+      if (fotoIdx >= 0 && state.selectedIndex === 0) {
+        state.selectedIndex = fotoIdx;
+        document.getElementById("lkpd-select-modul").value = String(fotoIdx);
+      }
+    }
+    const ped = getPedagogyConfig(state.pedagogi, state.jenjang);
+    document.getElementById("lkpd-callout-title").textContent = ped.calloutTitle;
+    document.getElementById("lkpd-callout-desc").innerHTML = ped.calloutDesc;
+
+    document.getElementById("lkpd-generator-modal").classList.remove("hidden");
+    renderPreview();
+  }
+
+  function closeLkpdModal() {
+    const modal = document.getElementById("lkpd-generator-modal");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  // =========================================================================
+  // 7. MENGGABUNGKAN PROFIL PENDEKATAN + TAMBAHAN PENGAJAR SECARA KOHEREN
+  // =========================================================================
+  function getActiveData() {
+    const modules = typeof DATA_SIMULASI !== "undefined" ? DATA_SIMULASI : [];
+    const mod = modules[state.selectedIndex] || {
+      judul: "Simulasi Sains PortaSimuSa",
+      kategori: "Fisika",
+      misi: "Amati perubahan fenomena ketika parameter simulasi diubah.",
+      tokoh: "para ilmuwan sains",
+      bridgeJudul: "Konsep Terkait",
+      links: [{ url: "https://eikos-u.github.io/" }]
+    };
+    const simUrl = (mod.links && mod.links[0] && mod.links[0].url) || "https://eikos-u.github.io/";
+    const baseProfile = getModuleProfile(mod, state.jenjang);
+    const ped = getPedagogyConfig(state.pedagogi, state.jenjang);
+    const term = getTerm(state.jenjang);
+    const modeData = baseProfile[state.pedagogi];
+
+    const extraTujuan = parseLines(state.customTujuanText);
+    const extraAnalisis = parseLines(state.customAnalisisText);
+
+    const baseTujuan = baseProfile.tujuan[state.pedagogi] || [];
+    const combinedTujuan = [...baseTujuan, ...extraTujuan];
+    const combinedLangkah = [...modeData.langkah];
+
+    if (extraTujuan.length > 0) {
+      combinedLangkah.push(
+        `[Selaras Tujuan Tambahan ${term.PengajarCap}] Lakukan pengamatan terfokus pada simulasi untuk menjawab tujuan tambahan ke-${baseTujuan.length + 1}${extraTujuan.length > 1 ? ` s.d. ke-${combinedTujuan.length}` : ""}.`
+      );
+    }
+
+    const combinedAnalisis = [
+      ...modeData.analisis,
+      ...extraAnalisis.map((q, idx) => `[Pertanyaan Tambahan ${term.PengajarCap} #${idx + 1}] ${q}`)
+    ];
+
+    const jenjangLabels = {
+      smp: { title: "SMP / MTs (Fase D • IPA Terpadu)", mapel: "Ilmu Pengetahuan Alam (IPA)" },
+      sma: { title: "SMA / MA / SMK (Fase E–F)", mapel: mod.kategori },
+      pt: { title: "Perguruan Tinggi (S1 Sains / Kependidikan)", mapel: `${mod.kategori} Dasar / Lanjut` }
+    };
+    const jMeta = {
+      ...jenjangLabels[state.jenjang],
+      doc: term.doc,
+      idField: term.idField,
+      pesertaLabel: term.pesertaLabel,
+      pengampuLabel: term.pengampuLabel
+    };
+
+    return {
+      mod,
+      simUrl,
+      baseProfile,
+      modeData,
+      combinedTujuan,
+      combinedLangkah,
+      combinedAnalisis,
+      ped,
+      jMeta,
+      term
+    };
+  }
+
+  // =========================================================================
+  // 8. RENDER PRATINJAU A4 (BERBEDA SECARA AUTENTIK UNTUK 4 PENDEKATAN)
+  // =========================================================================
+  function renderPreview() {
+    const {
+      mod,
+      simUrl,
+      baseProfile,
+      modeData,
+      combinedTujuan,
+      combinedLangkah,
+      combinedAnalisis,
+      ped,
+      jMeta,
+      term
+    } = getActiveData();
+    const preview = document.getElementById("lkpd-a4-preview");
+
+    const instansiText = state.instansi || "PORTASIMUSA — PORTAL SIMULASI SAINS";
+    const mapelText = state.mapel || jMeta.mapel;
+    const pengampuText = state.pengampu || "........................................";
+    const namaTokohText = formatTokoh(mod.tokoh, true);
+
+    // Panduan Eksplisit Tahapan Pedagogis
+    const explicitGuideHtml = ped.explicitGuide
+      ? `
+      <div class="mt-3.5 border-2 border-indigo-700 bg-indigo-50/70 rounded-lg p-3">
+        <div class="text-xs font-extrabold text-indigo-950 uppercase tracking-wide">
+          🧭 ${ped.explicitGuide.title}
+        </div>
+        <ul class="mt-1.5 space-y-1 text-[11px] text-stone-800 leading-relaxed list-disc list-inside">
+          ${ped.explicitGuide.steps.map((s) => `<li>${s}</li>`).join("")}
+        </ul>
+      </div>`
+      : "";
+
+    // Blok Konteks Tokoh Sains
+    const tokohBlockHtml = state.extraBlocks.tokohKonteks
+      ? `
+      <div class="mt-3 border border-amber-300 bg-amber-50/60 rounded-lg px-3 py-2 text-[11px] text-stone-800">
+        <strong>🧑‍🔬 Konteks Sejarah Sains:</strong> Kajian pada modul ini berkaitan dengan kontribusi ilmiah <strong>${namaTokohText}</strong>. Amati bagaimana konsep tersebut divisualisasikan secara interaktif di layar simulasi.
+      </div>`
+      : "";
+
+    // --- BAGIAN A (4 STRUKTUR AKTIVITAS BERBEDA) ---
+    let sectionAHtml = "";
+    if (state.pedagogi === "inkuiri") {
+      sectionAHtml = `
+        <p class="text-[11px] italic text-stone-600 mt-1">Cermati fenomena dan rumusan masalah penyelidikan ('Apa...') berikut, identifikasi variabelnya, lalu rumuskan Hipotesis SEBELUM menjalankan simulasi:</p>
+        <div class="mt-1.5 p-2.5 rounded-lg bg-amber-50/70 border border-amber-300">
+          <div class="text-[11px] font-extrabold text-amber-950 uppercase">Rumusan Masalah Penyelidikan ('Apa'):</div>
+          <p class="text-xs font-semibold text-stone-900 mt-0.5 leading-relaxed">“${modeData.pertanyaanApa}”</p>
+        </div>
+        <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+          <div class="border border-stone-300 rounded-lg p-2 bg-stone-50">
+            <span class="font-bold text-stone-900 block">Variabel Bebas (X):</span>
+            <span class="text-stone-700">${baseProfile.varBebas}</span>
+          </div>
+          <div class="border border-stone-300 rounded-lg p-2 bg-stone-50">
+            <span class="font-bold text-stone-900 block">Variabel Terikat (Y):</span>
+            <span class="text-stone-700">${baseProfile.varTerikat}</span>
+          </div>
+          <div class="border border-stone-300 rounded-lg p-2 bg-stone-50">
+            <span class="font-bold text-stone-900 block">Variabel Kontrol:</span>
+            <span class="text-stone-700">${baseProfile.varKontrol}</span>
+          </div>
+        </div>
+        <div class="mt-2">
+          <div class="text-xs font-extrabold text-indigo-950">Hipotesis (Dugaan Sementara &amp; Alasan Ilmiah):</div>
+          <p class="text-[10px] text-stone-500 mb-1">Tuliskan dugaan sementara atas rumusan masalah "Apa" di atas beserta alasan ilmiahnya (Jika ..., maka ..., karena ...):</p>
+          <div class="lkpd-answer-box"></div>
+        </div>`;
+    } else if (state.pedagogi === "poe") {
+      sectionAHtml = `
+        <p class="text-[11px] font-bold text-amber-900 mt-1">⚠️ Wajib diisi SEBELUM membuka atau menjalankan simulasi!</p>
+        <div class="mt-1.5 p-2.5 rounded-lg bg-amber-50/70 border border-amber-300 space-y-1">
+          <div class="text-[11px] font-extrabold text-amber-950 uppercase">Situasi Awal Eksperimen:</div>
+          <p class="text-xs text-stone-800 leading-relaxed">${modeData.situasiAwal}</p>
+          <div class="text-[11px] font-extrabold text-indigo-950 pt-1">Pertanyaan Prediksi:</div>
+          <p class="text-xs font-semibold text-stone-900 leading-relaxed">“${modeData.pertanyaanPrediksi}”</p>
+        </div>
+        <div class="mt-2">
+          <div class="text-xs font-extrabold text-stone-900">Prediksi Awal &amp; Alasan Ilmiah (Justifikasi):</div>
+          <p class="text-[10px] text-stone-500 mb-1">Tuliskan perkiraan perubahan yang akan terjadi beserta alasan ilmiah yang mendasarinya:</p>
+          <div class="lkpd-answer-box"></div>
+        </div>
+        <div class="mt-2 flex flex-wrap items-center gap-3 text-[11px] bg-stone-50 border border-stone-300 rounded-lg px-3 py-2">
+          <span class="font-bold text-stone-900">Tingkat Keyakinan Prediksi:</span>
+          <span>☐ Sangat Yakin</span>
+          <span>☐ Yakin</span>
+          <span>☐ Ragu-ragu</span>
+          <span>☐ Tidak Yakin</span>
+        </div>`;
+    } else if (state.pedagogi === "miskonsepsi") {
+      sectionAHtml = `
+        <p class="text-[11px] italic text-stone-600 mt-1">Ungkapkan pemahaman awalmu secara jujur sebelum mengujinya melalui simulasi:</p>
+        <div class="mt-1.5 p-2.5 rounded-lg bg-rose-50/70 border border-rose-300 space-y-1">
+          <div class="text-[11px] font-extrabold text-rose-950 uppercase">Fenomena &amp; Klaim Intuitif Awal:</div>
+          <p class="text-xs text-stone-800 leading-relaxed">${modeData.fenomena}</p>
+          <div class="text-[11px] font-extrabold text-indigo-950 pt-1">Pertanyaan Diagnostik &amp; Pemicu Konflik:</div>
+          <p class="text-xs font-semibold text-stone-900 leading-relaxed">“${modeData.pertanyaanDiagnostik}”</p>
+        </div>
+        <div class="mt-2">
+          <div class="text-xs font-extrabold text-stone-900">Klaim Konsepsi Awal &amp; Alasan yang Mendasarinya:</div>
+          <p class="text-[10px] text-stone-500 mb-1">Tuliskan jawaban/klaim awalmu, alasan ilmiah atau gambaran yang mendasarinya, serta ekspektasimu saat diuji di simulasi:</p>
+          <div class="lkpd-answer-box"></div>
+        </div>`;
+    } else {
+      // STEM
+      sectionAHtml = `
+        <p class="text-[11px] italic text-stone-600 mt-1">Analisis masalah autentik lintas bidang berikut dan tetapkan kebutuhan serta kriteria desain sebelum menguji alternatif parameter:</p>
+        <div class="mt-1.5 p-2.5 rounded-lg bg-amber-50/70 border border-amber-300 space-y-1.5">
+          <div class="text-[11px] font-extrabold text-amber-950 uppercase">Masalah Autentik &amp; Konteks Rekayasa:</div>
+          <p class="text-xs font-semibold text-stone-900 leading-relaxed">${modeData.masalahAutentik}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10.5px] pt-1">
+            <div class="bg-white/90 border border-stone-300 rounded p-1.5"><strong>🔬 Science:</strong> ${modeData.sains}</div>
+            <div class="bg-white/90 border border-stone-300 rounded p-1.5"><strong>💻 Technology:</strong> ${modeData.teknologi}</div>
+            <div class="bg-white/90 border border-stone-300 rounded p-1.5"><strong>⚙️ Engineering:</strong> ${modeData.rekayasa}</div>
+            <div class="bg-white/90 border border-stone-300 rounded p-1.5"><strong>📐 Mathematics:</strong> ${modeData.matematika}</div>
+          </div>
+          <div class="text-[11px] text-indigo-950 bg-indigo-50 border border-indigo-200 rounded px-2 py-1">
+            <strong>Kriteria &amp; Batasan Desain:</strong> ${modeData.kriteriaBatasan}
+          </div>
+        </div>
+        <div class="mt-2">
+          <div class="text-xs font-extrabold text-stone-900">Identifikasi Masalah Utama, Kebutuhan Solusi &amp; Target Parameter:</div>
+          <div class="lkpd-answer-box mt-1"></div>
+        </div>`;
+    }
+
+    // Kotak Variabel Opsional (Bagian B)
+    const varsBlockHtml = state.extraBlocks.inkuiriVars
+      ? `
+      <div class="mt-3 grid grid-cols-3 gap-2 text-[11px]">
+        <div class="border border-stone-400 rounded p-2 bg-stone-50">
+          <div class="font-bold text-stone-900">Variabel Bebas (Manipulasi):</div>
+          <div class="mt-3 border-b border-dotted border-stone-400"></div>
+        </div>
+        <div class="border border-stone-400 rounded p-2 bg-stone-50">
+          <div class="font-bold text-stone-900">Variabel Kontrol (Tetap):</div>
+          <div class="mt-3 border-b border-dotted border-stone-400"></div>
+        </div>
+        <div class="border border-stone-400 rounded p-2 bg-stone-50">
+          <div class="font-bold text-stone-900">Variabel Terikat (Respons):</div>
+          <div class="mt-3 border-b border-dotted border-stone-400"></div>
+        </div>
+      </div>`
+      : "";
+
+    // Blok Grafik Opsional
+    const grafikBlockHtml = state.extraBlocks.grafikModel
+      ? `
+      <div class="mt-3.5">
+        <div class="text-xs font-extrabold uppercase tracking-wide text-stone-900 bg-stone-100 border-l-4 border-stone-700 px-2.5 py-1">
+          BLOK TAMBAHAN — SKETSA GRAFIK / PEMODELAN HUBUNGAN VARIABEL
+        </div>
+        <p class="text-[11px] text-stone-600 mt-1">Gambarkan sketsa grafik atau model hubungan antarparameter yang teramati pada simulasi:</p>
+        <div class="mt-1.5 border border-stone-400 rounded-lg h-32 bg-[radial-gradient(#d6d3d1_1px,transparent_1px)] [background-size:14px_14px]"></div>
+      </div>`
+      : "";
+
+    // --- BAGIAN D (4 STRUKTUR TRANSFER / MINI-POE / TWO-TIER / INTEGRASI STEM) ---
+    let sectionDHtml = "";
+    if (state.pedagogi === "inkuiri") {
+      sectionDHtml = `
+        <div class="mt-3.5 border border-rose-300 bg-rose-50/50 rounded-lg p-3">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-rose-950">
+            ${ped.secD}
+          </div>
+          <p class="text-xs font-bold text-stone-900 mt-1">1. Uji Keberlakuan Kesimpulan pada Kondisi Baru:</p>
+          <p class="text-xs text-stone-800 mt-0.5 leading-relaxed">${modeData.transfer}</p>
+          <div class="lkpd-answer-box mt-1 bg-white"></div>
+
+          <p class="text-xs text-stone-900 mt-2"><strong>2. ${baseProfile.lintasIlmu}</strong></p>
+          <div class="lkpd-answer-box mt-1 bg-white"></div>
+        </div>`;
+    } else if (state.pedagogi === "poe") {
+      sectionDHtml = `
+        <div class="mt-3.5 border border-rose-300 bg-rose-50/50 rounded-lg p-3">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-rose-950">
+            ${ped.secD}
+          </div>
+          <p class="text-xs font-bold text-stone-900 mt-1">1. ${modeData.miniPoe}</p>
+          <div class="lkpd-answer-box mt-1 bg-white"></div>
+
+          <p class="text-xs text-stone-900 mt-2"><strong>2. Uji Konsistensi Lintas Ilmu — ${baseProfile.lintasIlmu}</strong></p>
+          <div class="lkpd-answer-box mt-1 bg-white"></div>
+        </div>`;
+    } else if (state.pedagogi === "miskonsepsi") {
+      sectionDHtml = `
+        <div class="mt-3.5 border border-rose-300 bg-rose-50/50 rounded-lg p-3 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-rose-950">
+            ${ped.secD}
+          </div>
+          <p class="text-xs font-bold text-stone-900">1. Uji Diagnostik Dua Tingkat (Two-Tier Terstruktur) pada Situasi Baru:</p>
+          <p class="text-xs text-stone-800 bg-white border border-rose-200 rounded p-2 leading-relaxed">${modeData.twoTierSkenario}</p>
+          <div>
+            <div class="text-[11px] font-extrabold text-indigo-950">Tier 1 — Klaim / Prediksi pada Kondisi Baru:</div>
+            <p class="text-[10.5px] text-stone-600 mb-1">Apa yang terjadi pada situasi baru tersebut? Tuliskan klaim/prediksimu:</p>
+            <div class="lkpd-answer-box-sm bg-white"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-extrabold text-indigo-950">Tier 2 — Alasan Ilmiah &amp; Perbandingan dengan Konsepsi Awal (Bagian A):</div>
+            <p class="text-[10.5px] text-stone-600 mb-1">Mengapa demikian? Jelaskan alasan ilmiahmu dan bandingkan dengan konsepsi awalmu di Bagian A (bagian mana yang telah berubah dan mengapa konsepsi awal tidak lagi digunakan):</p>
+            <div class="lkpd-answer-box bg-white"></div>
+          </div>
+          <div>
+            <p class="text-xs text-stone-900"><strong>2. Aplikasi Konsepsi Baru Lintas Ilmu — ${baseProfile.lintasIlmu}</strong></p>
+            <div class="lkpd-answer-box-sm mt-1 bg-white"></div>
+          </div>
+        </div>`;
+    } else {
+      // STEM
+      sectionDHtml = `
+        <div class="mt-3.5 border border-rose-300 bg-rose-50/50 rounded-lg p-3">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-rose-950">
+            ${ped.secD}
+          </div>
+          <p class="text-xs text-stone-900 mt-1"><strong>1. Integrasi Lintas Disiplin — ${baseProfile.lintasIlmu}</strong></p>
+          <div class="lkpd-answer-box mt-1 bg-white"></div>
+
+          <p class="text-xs font-bold text-stone-900 mt-2">2. Evaluasi Kelemahan Rancangan &amp; Strategi Perbaikan (EDP: Improve):</p>
+          <p class="text-xs text-stone-800 mt-0.5 leading-relaxed">${modeData.improvePrompt}</p>
+          <div class="lkpd-answer-box mt-1 bg-white"></div>
+        </div>`;
+    }
+
+    // --- BAGIAN E (SIMPULAN KHAS PER PENDEKATAN) ---
+    const simpulanPrompts = {
+      inkuiri: `Berdasarkan data penyelidikan (Bagian B) dan analisis (Bagian C), tuliskan jawaban rumusan masalah, hubungan antarvariabel, serta nyatakan apakah <strong>Hipotesis</strong> awalmu <em>DITERIMA</em> atau <em>DITOLAK</em> beserta bukti pendukungnya:`,
+      poe: `Susun penjelasan akhir yang menghubungkan secara utuh <strong>Prediksi Awal (Bagian A)</strong>, <strong>Hasil Pengamatan Simulasi (Bagian B)</strong>, dan <strong>Penjelasan Ilmiah (Bagian C)</strong> untuk menjawab seluruh Tujuan Eksplorasi:`,
+      miskonsepsi: `Bandingkan secara eksplisit <strong>Konsepsi Awalmu (Bagian A)</strong> dengan <strong>Konsepsi Akhir Hasil Rekonstruksi (Bagian C–D)</strong>, serta rangkum bukti simulasi yang mendasari perubahan pemahamanmu:`,
+      stem: `Rumuskan rekomendasi <strong>Solusi Rancangan Terbaik</strong> berdasarkan eksplorasi parameter (Bagian B–C), jelaskan integrasi prinsip <strong>STEM</strong> yang mendasarinya, serta ringkas rencana perbaikan (<em>Improve</em>):`
+    };
+
+    const simpulanBlockHtml = `
+      <div class="mt-3.5">
+        <div class="text-xs font-extrabold uppercase tracking-wide text-sky-950 bg-sky-50 border-l-4 border-sky-700 px-2.5 py-1">
+          ${ped.secE}
+        </div>
+        <p class="text-[11px] text-stone-800 mt-1 leading-relaxed">${simpulanPrompts[state.pedagogi]}</p>
+        <div class="lkpd-answer-box mt-1.5"></div>
+      </div>
+    `;
+
+    // Blok Refleksi Metakognitif (Setelah Simpulan)
+    const refleksiBlockHtml = state.extraBlocks.refleksiMetakognitif
+      ? `
+      <div class="mt-3.5 border border-emerald-300 bg-emerald-50/50 rounded-lg p-2.5">
+        <div class="text-[11px] font-extrabold uppercase text-emerald-950">Refleksi Pemahaman Akhir</div>
+        <p class="text-[11px] text-stone-800 mt-0.5">Tuliskan satu konsep terpenting yang baru kamu pahami setelah menggunakan simulasi ini dan satu pertanyaan lanjutan yang ingin kamu selidiki:</p>
+        <div class="lkpd-answer-box-sm mt-1 bg-white"></div>
+      </div>`
+      : "";
+
+    // Catatan Khusus Pengampu
+    const customNoteHtml = state.customNote
+      ? `<div class="mt-2.5 text-[11px] bg-yellow-50 border border-yellow-300 text-stone-900 rounded px-2.5 py-1.5"><strong>📌 Catatan ${term.PengajarCap}:</strong> ${state.customNote}</div>`
+      : "";
+
+    preview.innerHTML = `
+      <!-- 1. Kepala Lembar Kerja & QR Code -->
+      <div class="flex items-start justify-between gap-4 border-b-2 border-stone-900 pb-3">
+        <div class="flex-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">${instansiText}</div>
+          <h1 class="text-lg font-extrabold text-stone-950 mt-0.5">${jMeta.doc}</h1>
+          <div class="text-xs font-semibold text-stone-700">Topik: ${mod.judul} • ${jMeta.title}</div>
+          <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+            <span class="inline-block text-[11px] font-semibold bg-stone-100 border border-stone-300 px-2.5 py-0.5 rounded">
+              Pendekatan: ${ped.name}
+            </span>
+            <span class="inline-block text-[10px] font-extrabold bg-indigo-900 text-white px-2 py-0.5 rounded uppercase tracking-wide">
+              ${ped.identityBadge}
+            </span>
+          </div>
+        </div>
+        <div class="flex flex-col items-center shrink-0 border border-stone-300 rounded-lg p-1.5 bg-white">
+          <div id="lkpd-qr-box"></div>
+          <span class="text-[9px] font-bold text-stone-700 mt-1">Pindai Simulasi</span>
+        </div>
+      </div>
+
+      <!-- Identitas -->
+      <div class="grid grid-cols-2 gap-x-6 gap-y-1 text-xs bg-stone-50 border border-stone-300 rounded-lg p-2.5 mt-3">
+        <div><strong>Mata Pelajaran/Kuliah:</strong> ${mapelText}</div>
+        <div><strong>${jMeta.pengampuLabel}:</strong> ${pengampuText}</div>
+        <div><strong>${jMeta.pesertaLabel}:</strong> ................................................</div>
+        <div><strong>${jMeta.idField}:</strong> ................................................</div>
+      </div>
+
+      ${customNoteHtml}
+      ${explicitGuideHtml}
+      ${tokohBlockHtml}
+
+      <!-- 2. Tujuan Eksplorasi Pembelajaran -->
+      <div class="mt-3.5">
+        <div class="text-xs font-extrabold uppercase tracking-wide text-indigo-950 bg-indigo-50 border-l-4 border-indigo-800 px-2.5 py-1">
+          Tujuan Eksplorasi Pembelajaran
+        </div>
+        <ol class="list-decimal list-inside text-xs text-stone-800 space-y-1 mt-1.5 pl-1 leading-relaxed">
+          ${combinedTujuan.map((t) => `<li>${t}</li>`).join("")}
+        </ol>
+      </div>
+
+      <!-- 3. Bagian A -->
+      <div class="mt-3.5">
+        <div class="text-xs font-extrabold uppercase tracking-wide text-amber-950 bg-amber-50 border-l-4 border-amber-600 px-2.5 py-1">
+          ${ped.secA}
+        </div>
+        ${sectionAHtml}
+      </div>
+
+      <!-- 4. Bagian B: Eksplorasi & Tabel Khas Pendekatan -->
+      <div class="mt-3.5">
+        <div class="text-xs font-extrabold uppercase tracking-wide text-emerald-950 bg-emerald-50 border-l-4 border-emerald-700 px-2.5 py-1">
+          ${ped.secB}
+        </div>
+        <ol class="list-decimal list-inside text-xs text-stone-800 space-y-1 mt-1.5 pl-1 leading-relaxed">
+          ${combinedLangkah.map((l) => `<li>${l}</li>`).join("")}
+        </ol>
+
+        ${varsBlockHtml}
+
+        <table class="w-full border-collapse border border-stone-400 text-[11px] mt-2.5">
+          <thead>
+            <tr class="bg-stone-800 text-white">
+              ${modeData.tabelHeader.map((h) => `<th class="border border-stone-400 px-2 py-1.5 text-left font-bold">${h}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${modeData.tabelRows
+              .map(
+                (r, idx) => `
+              <tr class="${idx % 2 === 1 ? "bg-stone-50" : "bg-white"}">
+                ${r
+                  .map(
+                    (cell, cIdx) =>
+                      `<td class="border border-stone-400 px-2 py-3 align-top ${cIdx <= 1 && cell ? "font-semibold text-stone-800" : ""}">${cell}</td>`
+                  )
+                  .join("")}
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+
+      ${grafikBlockHtml}
+
+      <!-- 5. Bagian C: Analisis Berbasis Penalaran Pendekatan -->
+      <div class="mt-3.5">
+        <div class="text-xs font-extrabold uppercase tracking-wide text-indigo-950 bg-indigo-50 border-l-4 border-indigo-800 px-2.5 py-1">
+          ${ped.secC}
+        </div>
+        <div class="space-y-2 mt-1.5">
+          ${combinedAnalisis
+            .map(
+              (q, i) => `
+            <div>
+              <p class="text-xs font-semibold text-stone-900">${i + 1}. ${q}</p>
+              <div class="lkpd-answer-box mt-1"></div>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <!-- 6. Bagian D: Transfer / Mini-POE / Two-Tier / Integrasi STEM -->
+      ${sectionDHtml}
+
+      <!-- 7. Bagian E: Simpulan -->
+      ${simpulanBlockHtml}
+
+      <!-- 8. Refleksi Pemahaman Akhir -->
+      ${refleksiBlockHtml}
+
+      <!-- Footer -->
+      <div class="mt-3 pt-2 border-t border-stone-300 flex items-center justify-between text-[10px] text-stone-500">
+        <span>PortaSimuSa • Kategori: ${mod.kategori} • Lintas Ilmu: ${mod.bridgeJudul}</span>
+        <span>${simUrl}</span>
+      </div>
+    `;
+
+    const qrBox = document.getElementById("lkpd-qr-box");
+    if (qrBox && typeof QRCode !== "undefined") {
+      qrBox.innerHTML = "";
+      new QRCode(qrBox, {
+        text: simUrl,
+        width: 64,
+        height: 64,
+        colorDark: "#1c1917",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+  }
+
+  // =========================================================================
+  // 9. EKSPOR KE FILE WORD (.DOCX) — SINKRON 100% DENGAN PRATINJAU A4
+  // =========================================================================
+  async function loadDocxLib() {
+    if (window.docx) return window.docx;
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://unpkg.com/docx@8.5.0/build/index.umd.js";
+      s.onload = () => resolve(window.docx);
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function exportCurrentToDocx() {
+    try {
+      notifyUser("Menyiapkan dokumen .DOCX...");
+      const docxLib = await loadDocxLib();
+      const {
+        Document,
+        Packer,
+        Paragraph,
+        TextRun,
+        Table,
+        TableRow,
+        TableCell,
+        WidthType,
+        BorderStyle,
+        ShadingType
+      } = docxLib;
+      const {
+        mod,
+        simUrl,
+        baseProfile,
+        modeData,
+        combinedTujuan,
+        combinedLangkah,
+        combinedAnalisis,
+        ped,
+        jMeta,
+        term
+      } = getActiveData();
+
+      const instansiText = state.instansi || "PORTASIMUSA — PORTAL SIMULASI SAINS";
+      const mapelText = state.mapel || jMeta.mapel;
+      const pengampuText = state.pengampu || "........................................";
+      const namaTokohText = formatTokoh(mod.tokoh, true);
+
+      const heading = (txt, fill) =>
+        new Paragraph({
+          spacing: { before: 160, after: 60 },
+          shading: { type: ShadingType.CLEAR, color: "auto", fill },
+          children: [
+            new TextRun({ text: "  " + txt, bold: true, size: 20, font: "Segoe UI", color: "1E1B4B" })
+          ]
+        });
+
+      const answerBox = (pad = 260) =>
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          rows: [
+            new TableRow({
+              children: [
+                new TableCell({
+                  margins: { top: pad, bottom: pad, left: 120, right: 120 },
+                  borders: {
+                    top: { style: BorderStyle.SINGLE, size: 4, color: "A8A29E" },
+                    bottom: { style: BorderStyle.SINGLE, size: 4, color: "A8A29E" },
+                    left: { style: BorderStyle.SINGLE, size: 4, color: "A8A29E" },
+                    right: { style: BorderStyle.SINGLE, size: 4, color: "A8A29E" }
+                  },
+                  children: [new Paragraph({ children: [new TextRun({ text: " ", size: 20 })] })]
+                })
+              ]
+            })
+          ]
+        });
+
+      const children = [
+        new Paragraph({
+          children: [
+            new TextRun({
+              text: instansiText.toUpperCase(),
+              bold: true,
+              size: 18,
+              color: "065F46",
+              font: "Segoe UI"
+            })
+          ]
+        }),
+        new Paragraph({
+          spacing: { after: 40 },
+          children: [
+            new TextRun({
+              text: jMeta.doc,
+              bold: true,
+              size: 28,
+              color: "1E1B4B",
+              font: "Segoe UI"
+            })
+          ]
+        }),
+        new Paragraph({
+          spacing: { after: 100 },
+          children: [
+            new TextRun({
+              text: `Topik: ${mod.judul} | ${jMeta.title} | Pendekatan: ${ped.name} (${ped.identityBadge})`,
+              size: 19,
+              color: "57534E",
+              font: "Segoe UI"
+            })
+          ]
+        }),
+        new Paragraph({
+          spacing: { after: 40 },
+          children: [
+            new TextRun({
+              text: `Mata Pelajaran/Kuliah: ${mapelText}    |    ${jMeta.pengampuLabel}: ${pengampuText}`,
+              size: 19,
+              font: "Segoe UI"
+            })
+          ]
+        }),
+        new Paragraph({
+          spacing: { after: 100 },
+          children: [
+            new TextRun({
+              text: `${jMeta.pesertaLabel}: ....................................................    |    ${jMeta.idField}: ........................................`,
+              size: 19,
+              font: "Segoe UI"
+            })
+          ]
+        })
+      ];
+
+      if (state.customNote) {
+        children.push(
+          new Paragraph({
+            spacing: { after: 80 },
+            children: [
+              new TextRun({
+                text: `Catatan ${term.PengajarCap}: ${state.customNote}`,
+                bold: true,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+      }
+
+      if (ped.explicitGuide) {
+        children.push(heading(ped.explicitGuide.title, "E0E7FF"));
+        ped.explicitGuide.steps.forEach((st) => {
+          children.push(
+            new Paragraph({
+              spacing: { after: 40 },
+              children: [new TextRun({ text: "• " + st, size: 19, font: "Segoe UI" })]
+            })
+          );
+        });
+      }
+
+      if (state.extraBlocks.tokohKonteks) {
+        children.push(
+          new Paragraph({
+            spacing: { before: 60, after: 80 },
+            children: [
+              new TextRun({
+                text: `Konteks Sejarah Sains: Tokoh ilmiah terkait topik ini adalah ${namaTokohText}.`,
+                italics: true,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+      }
+
+      // Tujuan
+      children.push(heading("TUJUAN EKSPLORASI PEMBELAJARAN", "EEF2FF"));
+      combinedTujuan.forEach((t, i) => {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [new TextRun({ text: `${i + 1}. ${t}`, size: 20, font: "Segoe UI" })]
+          })
+        );
+      });
+
+      // Bagian A sesuai pendekatan
+      children.push(heading(ped.secA, "FEF3C7"));
+      if (state.pedagogi === "inkuiri") {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `Rumusan Masalah Penyelidikan ('Apa'): “${modeData.pertanyaanApa}”`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `Variabel Bebas: ${baseProfile.varBebas} | Variabel Terikat: ${baseProfile.varTerikat} | Variabel Kontrol: ${baseProfile.varKontrol}`,
+                size: 18,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(
+          new Paragraph({
+            spacing: { before: 40, after: 40 },
+            children: [
+              new TextRun({
+                text: "Hipotesis (Dugaan Sementara & Alasan Ilmiah):",
+                bold: true,
+                size: 20,
+                color: "1E1B4B",
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox());
+      } else if (state.pedagogi === "poe") {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `Situasi Awal: ${modeData.situasiAwal}`,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `Pertanyaan Prediksi: “${modeData.pertanyaanPrediksi}”`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: "Prediksi Awal & Alasan Ilmiah (Diisi SEBELUM menjalankan simulasi):",
+                bold: true,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox());
+        children.push(
+          new Paragraph({
+            spacing: { before: 60, after: 40 },
+            children: [
+              new TextRun({
+                text: "Tingkat Keyakinan Prediksi:   [  ] Sangat Yakin    [  ] Yakin    [  ] Ragu-ragu    [  ] Tidak Yakin",
+                bold: true,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+      } else if (state.pedagogi === "miskonsepsi") {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `Fenomena & Klaim Intuitif Awal: ${modeData.fenomena}`,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `Pertanyaan Diagnostik & Pemicu Konflik: “${modeData.pertanyaanDiagnostik}”`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: "Klaim Konsepsi Awal & Alasan yang Mendasarinya:",
+                bold: true,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox());
+      } else {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `Masalah Autentik: ${modeData.masalahAutentik}`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `Keterkaitan STEM — Science: ${modeData.sains} | Technology: ${modeData.teknologi} | Engineering: ${modeData.rekayasa} | Mathematics: ${modeData.matematika}`,
+                size: 18,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `Kriteria & Batasan Desain: ${modeData.kriteriaBatasan}`,
+                bold: true,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox());
+      }
+
+      // Bagian B
+      children.push(heading(ped.secB, "ECFDF5"));
+      combinedLangkah.forEach((l, i) => {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [new TextRun({ text: `${i + 1}. ${l}`, size: 20, font: "Segoe UI" })]
+          })
+        );
+      });
+
+      if (state.extraBlocks.inkuiriVars) {
+        children.push(
+          new Paragraph({
+            spacing: { before: 60, after: 60 },
+            children: [
+              new TextRun({
+                text: "Variabel Bebas: ..........................  |  Variabel Kontrol: ..........................  |  Variabel Terikat: ..........................",
+                bold: true,
+                size: 18,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+      }
+
+      const obsTable = new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        rows: [
+          new TableRow({
+            children: modeData.tabelHeader.map(
+              (h) =>
+                new TableCell({
+                  shading: { type: ShadingType.CLEAR, color: "auto", fill: "292524" },
+                  margins: { top: 80, bottom: 80, left: 80, right: 80 },
+                  children: [
+                    new Paragraph({
+                      children: [
+                        new TextRun({ text: h, bold: true, color: "FFFFFF", size: 18, font: "Segoe UI" })
+                      ]
+                    })
+                  ]
+                })
+            )
+          }),
+          ...modeData.tabelRows.map(
+            (row) =>
+              new TableRow({
+                children: row.map(
+                  (cell, idx) =>
+                    new TableCell({
+                      margins: { top: 130, bottom: 130, left: 80, right: 80 },
+                      children: [
+                        new Paragraph({
+                          children: [
+                            new TextRun({
+                              text: cell || " ",
+                              bold: idx <= 1 && Boolean(cell),
+                              size: 18,
+                              font: "Segoe UI"
+                            })
+                          ]
+                        })
+                      ]
+                    })
+                )
+              })
+          )
+        ]
+      });
+      children.push(obsTable);
+
+      if (state.extraBlocks.grafikModel) {
+        children.push(
+          heading("BLOK TAMBAHAN — SKETSA GRAFIK / PEMODELAN HUBUNGAN VARIABEL", "F5F5F4")
+        );
+        children.push(answerBox(380));
+      }
+
+      // Bagian C
+      children.push(heading(ped.secC, "EEF2FF"));
+      combinedAnalisis.forEach((q, i) => {
+        children.push(
+          new Paragraph({
+            spacing: { before: 70, after: 40 },
+            children: [new TextRun({ text: `${i + 1}. ${q}`, bold: true, size: 20, font: "Segoe UI" })]
+          })
+        );
+        children.push(answerBox());
+      });
+
+      // Bagian D sesuai pendekatan
+      children.push(heading(ped.secD, "FFE4E6"));
+      if (state.pedagogi === "inkuiri") {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `1. Uji Keberlakuan Kesimpulan pada Kondisi Baru: ${modeData.transfer}`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox());
+        children.push(
+          new Paragraph({
+            spacing: { before: 70, after: 40 },
+            children: [
+              new TextRun({ text: `2. ${baseProfile.lintasIlmu}`, bold: true, size: 20, font: "Segoe UI" })
+            ]
+          })
+        );
+        children.push(answerBox());
+      } else if (state.pedagogi === "poe") {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({ text: `1. ${modeData.miniPoe}`, bold: true, size: 20, font: "Segoe UI" })
+            ]
+          })
+        );
+        children.push(answerBox());
+        children.push(
+          new Paragraph({
+            spacing: { before: 70, after: 40 },
+            children: [
+              new TextRun({
+                text: `2. Uji Konsistensi Lintas Ilmu — ${baseProfile.lintasIlmu}`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox());
+      } else if (state.pedagogi === "miskonsepsi") {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `1. Uji Diagnostik Dua Tingkat (Two-Tier Terstruktur) — ${modeData.twoTierSkenario}`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(
+          new Paragraph({
+            spacing: { after: 30 },
+            children: [
+              new TextRun({
+                text: "Tier 1 — Klaim / Prediksi pada Kondisi Baru:",
+                bold: true,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox(200));
+        children.push(
+          new Paragraph({
+            spacing: { before: 50, after: 30 },
+            children: [
+              new TextRun({
+                text: "Tier 2 — Alasan Ilmiah & Perbandingan dengan Konsepsi Awal (Bagian A):",
+                bold: true,
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox());
+        children.push(
+          new Paragraph({
+            spacing: { before: 70, after: 40 },
+            children: [
+              new TextRun({
+                text: `2. Aplikasi Konsepsi Baru Lintas Ilmu — ${baseProfile.lintasIlmu}`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox(200));
+      } else {
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: `1. Integrasi Lintas Disiplin — ${baseProfile.lintasIlmu}`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox());
+        children.push(
+          new Paragraph({
+            spacing: { before: 70, after: 40 },
+            children: [
+              new TextRun({
+                text: `2. Evaluasi Kelemahan Rancangan & Strategi Perbaikan (Improve): ${modeData.improvePrompt}`,
+                bold: true,
+                size: 20,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
+        children.push(answerBox());
+      }
+
+      // Bagian E: Simpulan sesuai pendekatan
+      const simpulanDocxPrompts = {
+        inkuiri:
+          "Berdasarkan data penyelidikan (Bagian B) dan analisis (Bagian C), tuliskan jawaban rumusan masalah, hubungan antarvariabel, serta nyatakan apakah Hipotesis awalmu DITERIMA atau DITOLAK beserta bukti pendukungnya:",
+        poe: "Susun penjelasan akhir yang menghubungkan Prediksi Awal (Bagian A), Hasil Pengamatan Simulasi (Bagian B), dan Penjelasan Ilmiah (Bagian C):",
+        miskonsepsi:
+          "Bandingkan Konsepsi Awalmu (Bagian A) dengan Konsepsi Akhir Hasil Rekonstruksi (Bagian C–D), serta rangkum bukti simulasi yang mendasari perubahan pemahamanmu:",
+        stem: "Rumuskan rekomendasi Solusi Rancangan Terbaik berdasarkan eksplorasi parameter, jelaskan integrasi prinsip STEM, serta ringkas rencana perbaikan (Improve):"
+      };
+
+      children.push(heading(ped.secE, "E0F2FE"));
+      children.push(
+        new Paragraph({
+          spacing: { after: 40 },
+          children: [
+            new TextRun({ text: simpulanDocxPrompts[state.pedagogi], size: 19, font: "Segoe UI" })
+          ]
+        })
+      );
+      children.push(answerBox());
+
+      if (state.extraBlocks.refleksiMetakognitif) {
+        children.push(heading("REFLEKSI PEMAHAMAN AKHIR", "ECFDF5"));
+        children.push(answerBox(200));
+      }
+
+      children.push(
+        new Paragraph({
+          spacing: { before: 120 },
+          children: [
+            new TextRun({
+              text: `Tautan Simulasi: ${simUrl} • Dihasilkan melalui PortaSimuSa`,
+              italics: true,
+              size: 17,
+              color: "78716C",
+              font: "Segoe UI"
+            })
+          ]
+        })
+      );
+
+      const doc = new Document({
+        sections: [
+          {
+            properties: { page: { margin: { top: 850, bottom: 850, left: 950, right: 950 } } },
+            children
+          }
+        ]
+      });
+
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safeName = mod.judul.replace(/[^a-zA-Z0-9]+/g, "_");
+      a.download = `LKPD_${safeName}_${state.pedagogi.toUpperCase()}_${state.jenjang.toUpperCase()}.docx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      notifyUser("File .DOCX berhasil diunduh!");
+    } catch (err) {
+      notifyUser(
+        "Gagal mengunduh .DOCX. Pastikan koneksi internet aktif atau gunakan Cetak / Simpan PDF.",
+        true
+      );
+    }
+  }
+
+  // Jalankan saat DOM siap
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      injectStyles();
+      injectToolbarButton();
+    });
+  } else {
+    injectStyles();
+    injectToolbarButton();
+  }
+})();
