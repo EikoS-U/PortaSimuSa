@@ -1898,7 +1898,7 @@
       diagBtn.className = isInsideCard ? "ps-diag-card-btn" : "ps-diag-trigger-btn";
       diagBtn.setAttribute("data-ps-diag-btn", "1");
       diagBtn.title = "Diagnostik Miskonsepsi Cepat (Two-Tier 02:30)";
-      diagBtn.innerHTML = isInsideCard ? "🔍 Tes Diagnostik" : "🔍 Tes Diagnostik";
+      diagBtn.innerHTML = isInsideCard ? "🔍Tes Diagnostik" : "🔍Tes Diagnostik";
 
       diagBtn.addEventListener("click", function (ev) {
         ev.preventDefault();
