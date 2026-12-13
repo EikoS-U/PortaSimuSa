@@ -1443,7 +1443,7 @@
         '<div class="ps-diag-grid-3">' +
           '<div>' +
             '<label class="ps-diag-label" for="ps-diag-nama" style="font-weight:600;font-size:12px;">Nama Lengkap *</label>' +
-            '<input type="text" id="ps-diag-nama" class="ps-diag-input" placeholder="Contoh: Raka Pratama" value="' + escapeHtml(state.student.nama) + '" />' +
+            '<input type="text" id="ps-diag-nama" class="ps-diag-input" placeholder="Contoh: Izqifa Masyifi" value="' + escapeHtml(state.student.nama) + '" />' +
           '</div>' +
           '<div>' +
             '<label class="ps-diag-label" for="ps-diag-kelas" style="font-weight:600;font-size:12px;">Kelas / NIM</label>' +
@@ -1451,7 +1451,7 @@
           '</div>' +
           '<div>' +
             '<label class="ps-diag-label" for="ps-diag-institusi" style="font-weight:600;font-size:12px;">Sekolah / Perguruan Tinggi</label>' +
-            '<input type="text" id="ps-diag-institusi" class="ps-diag-input" placeholder="Contoh: SMPN / SMAN / UNSIL" value="' + escapeHtml(state.student.institusi) + '" />' +
+            '<input type="text" id="ps-diag-institusi" class="ps-diag-input" placeholder="Contoh: SMPN / SMAN / PT" value="' + escapeHtml(state.student.institusi) + '" />' +
           '</div>' +
         '</div>' +
       '</div>' +
