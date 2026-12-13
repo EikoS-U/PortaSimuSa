@@ -69,7 +69,7 @@
         doc: "LEMBAR KERJA MAHASISWA (LKM)",
         idField: "NIM / Kelompok",
         pesertaLabel: "Nama Mahasiswa",
-        pengampuLabel: "Dosen Pengampu"
+        pengampuLabel: "Pengajar"
       };
     }
     return {
