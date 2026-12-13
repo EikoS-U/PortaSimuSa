@@ -3901,7 +3901,7 @@
     const jenjangLabels = {
       smp: { title: "SMP / MTs (Fase D • IPA Terpadu)", mapel: "Ilmu Pengetahuan Alam (IPA)" },
       sma: { title: "SMA / MA / SMK (Fase E–F)", mapel: mod.kategori },
-      pt: { title: "Perguruan Tinggi (S1 Sains / Kependidikan)", mapel: `${mod.kategori} Dasar / Lanjut` }
+      pt: { title: "Perguruan Tinggi", mapel: `${mod.kategori} Dasar / Lanjut` }
     };
     const jMeta = {
       ...jenjangLabels[state.jenjang],
