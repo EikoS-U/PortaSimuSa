@@ -1872,7 +1872,7 @@
     // Cari seluruh tombol atau tautan LKPD di halaman (header maupun kartu simulasi)
     var candidates = document.querySelectorAll('button, a, [role="button"]');
     candidates.forEach(function (el) {
-      if (el.closest("#ps-diag-overlay")) return;
+      if (el.closest('#ps-diag-overlay, [role="dialog"], [aria-modal="true"], [id*="modal"], [id*="overlay"], [class*="modal"], [class*="overlay"]')) return;
       if (el.getAttribute("data-ps-diag-attached") === "1") {
         placedBesideLkpd++;
         return;
