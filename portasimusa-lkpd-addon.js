@@ -1649,7 +1649,7 @@
         miniPoe: `Fenomena baru: ${transfer} Sebelum menguji, tuliskan prediksi dan alasanmu; kemudian jelaskan apakah model penjelasanmu tetap konsisten.`
       },
       miskonsepsi: {
-        fenomena: `Konsepsi/dugaan intuitif yang perlu diperiksa pada topik ${title}: “${misconception}” Pernyataan ini merupakan pemicu diagnosis, bukan label bahwa semua peserta didik memiliki miskonsepsi tersebut.`,
+        fenomena: `Konsepsi/dugaan intuitif yang perlu diperiksa pada topik ${title}: “${misconception}” Pernyataan ini merupakan pemicu diagnosis.`,
         pertanyaanDiagnostik: `Apakah kamu setuju dengan klaim tersebut? Tuliskan klaim awal, alasan yang mendasarinya, dan bukti apa yang menurutmu dapat menguji klaim itu.`,
         langkah: [
           `UNGKAP — Tuliskan konsepsi awal beserta alasan sebelum menjalankan simulasi. Pada PT, nyatakan konsepsi tersebut sebagai model awal dan prediksi yang dapat diuji.`,
