@@ -478,16 +478,16 @@
               <select id="lkpd-select-jenjang" class="w-full rounded-xl border border-stone-300 bg-[#FAF6F0] px-3 py-2 text-xs sm:text-sm font-semibold">
                 <option value="smp">SMP / MTs (Fase D • IPA Terpadu)</option>
                 <option value="sma">SMA / MA / SMK (Fase E–F)</option>
-                <option value="pt">Perguruan Tinggi (S1 Sains / Kependidikan)</option>
+                <option value="pt">Perguruan Tinggi</option>
               </select>
             </div>
 
             <div>
               <label class="block text-xs font-bold text-stone-700 mb-1">3. Pendekatan Pedagogis</label>
               <select id="lkpd-select-pedagogi" class="w-full rounded-xl border border-stone-300 bg-[#FAF6F0] px-3 py-2 text-xs sm:text-sm font-semibold">
-                <option value="inkuiri">Inkuiri Terbimbing (Pertanyaan "Apa" + Kolom Hipotesis)</option>
+                <option value="inkuiri">Inkuiri Terbimbing</option>
                 <option value="poe">POE (Predict – Observe – Explain)</option>
-                <option value="miskonsepsi">Eksplorasi Konseptual &amp; Anti-Miskonsepsi</option>
+                <option value="miskonsepsi">Eksplorasi Konseptual</option>
                 <option value="stem">Studi Kasus Lintas Ilmu (STEM / Biofisika)</option>
               </select>
             </div>
