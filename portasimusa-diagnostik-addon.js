@@ -1451,7 +1451,7 @@
           '</div>' +
           '<div>' +
             '<label class="ps-diag-label" for="ps-diag-institusi" style="font-weight:600;font-size:12px;">Sekolah / Perguruan Tinggi</label>' +
-            '<input type="text" id="ps-diag-institusi" class="ps-diag-input" placeholder="Contoh: SMPN / SMAN / PT" value="' + escapeHtml(state.student.institusi) + '" />' +
+            '<input type="text" id="ps-diag-institusi" class="ps-diag-input" placeholder="Contoh: SMP/MTs/SMA/MA/PT" value="' + escapeHtml(state.student.institusi) + '" />' +
           '</div>' +
         '</div>' +
       '</div>' +
