@@ -1,5 +1,5 @@
 /**
- * PortaSimuSa — Add-on Generator Lembar Kerja (LKPD / LKM) Mandiri (v5)
+ * PortaSimuSa — Add-on Generator Lembar Kerja (LKPD / LKM) Mandiri (v5.1)
  * Mengimplementasikan 4 Identitas Pedagogis secara penuh pada struktur A–E:
  * 1. Inkuiri Terbimbing (Menyelidiki / Investigate)
  * 2. POE: Predict – Observe – Explain (Memprediksi dan Menjelaskan)
@@ -7,7 +7,7 @@
  * 4. STEM (Merancang dan Mengoptimalkan berbasis Engineering Design Process)
  *
  * Cara pasang tanpa mengubah kode/tampilan lama:
- * Cukup tambahkan <script src="portasimusa-lkpd-addon.js?v=5"></script> tepat sebelum </body> di index.html Anda.
+ * Cukup tambahkan <script src="portasimusa-lkpd-addon.js?v=5.1"></script> tepat sebelum </body> di index.html Anda.
  */
 (function () {
   "use strict";
@@ -156,7 +156,7 @@
           miniPoe:
             "Fenomena Baru (Mini-POE): Jika sehelai daun yang biasanya hijau ditutup kertas hitam rapat selama 3 hari lalu diuji fotosintesisnya, bagaimana prediksimu terhadap produksi glukosa dan O₂? Apakah penjelasanmu pada Bagian C tetap konsisten berlaku di sini?"
         },
-        konflik: {
+        miskonsepsi: {
           fenomena:
             "Banyak orang beranggapan bahwa daun berwarna hijau karena klorofil menyerap cahaya hijau paling banyak, serta tumbuhan memperoleh makanan utamanya dari tanah melalui akar.",
           pertanyaanDiagnostik:
@@ -277,7 +277,7 @@
           miniPoe:
             "Fenomena Baru (Mini-POE): Jika tumbuhan diberi air bertanda isotop oksigen berat (H₂¹⁸O) dan CO₂ biasa, gas O₂ jenis apakah yang terdeteksi keluar dari stomata? Prediksikan dan uji konsistensi penjelasanmu!"
         },
-        konflik: {
+        miskonsepsi: {
           fenomena:
             "Sebagian besar murid meyakini bahwa gas oksigen (O₂) yang dilepaskan tumbuhan berasal dari pemecahan molekul CO₂, serta tumbuhan hanya berfotosintesis di siang hari dan baru bernapas (respirasi) di malam hari.",
           pertanyaanDiagnostik:
@@ -398,7 +398,7 @@
           miniPoe:
             "Fenomena Baru (Mini-POE): Pada tumbuhan C4 yang memiliki selubung berkas pembuluh (bundle sheath) dengan pompa pemekat CO₂, prediksikan responsnya pada kondisi cahaya tinggi & CO₂ atmosfer rendah. Konsistenkah penjelasanmu?"
         },
-        konflik: {
+        miskonsepsi: {
           fenomena:
             "Konsepsi umum (bahkan di tingkat mahasiswa awal) sering menganggap pertambahan massa kering (biomassa) pohon berasal terutama dari mineral tanah, serta mengira efisiensi fotosintesis meningkat linear tanpa batas seiring kenaikan intensitas cahaya.",
           pertanyaanDiagnostik:
@@ -522,7 +522,7 @@
           miniPoe:
             "Fenomena Baru (Mini-POE): Ketika dokter mengetuk lutut bagian bawah dengan palu karet (refleks patela), kaki langsung menendang ke depan sebelum otak menyadari ketukan tersebut. Prediksikan jalur impulsnya dan uji konsistensi penjelasanmu!"
         },
-        konflik: {
+        miskonsepsi: {
           fenomena:
             "Banyak murid membayangkan saraf seperti kabel tembaga tempat listrik mengalir lurus tanpa putus, dan mengira semua perintah bergerak pasti diputuskan oleh otak terlebih dahulu.",
           pertanyaanDiagnostik:
@@ -643,7 +643,7 @@
           miniPoe:
             "Fenomena Baru (Mini-POE): Jika zat penghambat kanal K⁺ diberikan pada akson tepat setelah puncak depolarisasi (+30 mV), prediksikan apa yang terjadi pada fase repolarisasi! Konsistenkah penjelasanmu?"
         },
-        konflik: {
+        miskonsepsi: {
           fenomena:
             "Banyak murid mengira bahwa semakin kuat cubitan atau rangsangan yang diberikan pada saraf, semakin tinggi pula puncak tegangan potensial aksi (mV) yang dihasilkan oleh satu impuls.",
           pertanyaanDiagnostik:
@@ -764,7 +764,7 @@
           miniPoe:
             "Fenomena Baru (Mini-POE): Jika sebuah sinapsis melepaskan asetilkolin pada otot rangka (reseptor nikotinik) versus pada otot jantung (reseptor muskarinik), prediksikan efek pascasinapsisnya. Konsistenkah penjelasanmu?"
         },
-        konflik: {
+        miskonsepsi: {
           fenomena:
             "Mahasiswa sering beranggapan bahwa satu jenis neurotransmiter (seperti asetilkolin atau dopamin) selalu bersifat eksitatori di seluruh tubuh, dan mengira potensial aksi tidak merambat mundur semata-mata karena ada katup fisik di akson.",
           pertanyaanDiagnostik:
@@ -829,7 +829,7 @@
   // =========================================================================
   const DOMAIN_TEMPLATES = [
     {
-      match: /kinematika|glbb|glb|gerak lurus|parabola|proyektil/i,
+      match: /\b(kinematika|glbb|glb|gerak lurus|parabola|proyektil)\b/i,
       varBebas: "Kecepatan awal (v₀), sudut elevasi, dan percepatan konstan (a)",
       varTerikat: "Posisi (x, y), kecepatan sesaat (v_t), dan waktu tempuh (t)",
       varKontrol: "Percepatan gravitasi (g) dan hambatan udara (diabaikan)",
@@ -849,7 +849,7 @@
       t4: "Perlambatan (a < 0) hingga berhenti"
     },
     {
-      match: /newton|dinamika|gaya|gesek|melingkar|sentripetal/i,
+      match: /\b(newton|dinamika|gaya|gesek|melingkar|sentripetal)\b/i,
       varBebas: "Resultan gaya luar (ΣF), massa benda (m), dan koefisien gesek / jari-jari lintasan",
       varTerikat: "Percepatan benda (a) atau gaya sentripetal (F_s)",
       varKontrol: "Permukaan lintasan dan percepatan gravitasi (g)",
@@ -869,7 +869,7 @@
       t4: "Gaya F seimbang dengan gaya gesek (ΣF = 0)"
     },
     {
-      match: /energi|usaha|daya|terbarukan|kinetik|potensial/i,
+      match: /\b(energi|usaha|daya|terbarukan|kinetik|potensial)\b/i,
       varBebas: "Ketinggian awal (h), massa benda (m), dan koefisien gesekan lintasan",
       varTerikat: "Energi Potensial (Ep), Energi Kinetik (Ek), Energi Mekanik (Em), dan Energi Termal",
       varKontrol: "Percepatan gravitasi (g) dan bentuk profil lintasan",
@@ -889,7 +889,7 @@
       t4: "Massa digandakan (2m), ketinggian h₁"
     },
     {
-      match: /momentum|impuls|tumbukan/i,
+      match: /\b(momentum|impuls|tumbukan)\b/i,
       varBebas: "Massa benda (m₁, m₂), kecepatan awal (v₁, v₂), dan koefisien restitusi (e)",
       varTerikat: "Momentum total sistem (p_total), kecepatan setelah tumbukan (v₁', v₂'), dan Ek total",
       varKontrol: "Sistem terisolasi (resultan gaya luar = 0)",
@@ -909,7 +909,7 @@
       t4: "Tumbukan tidak lenting (e = 0)"
     },
     {
-      match: /gelombang|bunyi|getaran|harmonik|bandul|pegas|frekuensi/i,
+      match: /\b(gelombang|bunyi|getaran|harmonik|bandul|pegas|frekuensi)\b/i,
       varBebas: "Frekuensi (f), amplitudo (A), dan panjang tali / konstanta pegas / medium rambat",
       varTerikat: "Periode (T), panjang gelombang (λ), dan cepat rambat gelombang (v)",
       varKontrol: "Kondisi batas sistem dan percepatan gravitasi",
@@ -929,7 +929,7 @@
       t4: "Perubahan karakteristik medium / parameter sistem"
     },
     {
-      match: /cahaya|optik|lensa|cermin|pembiasan|pemantulan|interferensi|difraksi/i,
+      match: /\b(cahaya|optik|lensa|cermin|pembiasan|pemantulan|interferensi|difraksi)\b/i,
       varBebas: "Jarak benda (s), jarak fokus (f), dan indeks bias medium / lebar celah",
       varTerikat: "Jarak bayangan (s'), perbesaran (M), sifat bayangan, atau sudut bias",
       varKontrol: "Panjang gelombang sumber cahaya (monokromatik)",
@@ -949,7 +949,7 @@
       t4: "Benda di ruang I (s < f)"
     },
     {
-      match: /listrik|rangkaian|ohm|hambatan|arus|tegangan|kapasitor|magnet|induksi/i,
+      match: /\b(listrik|rangkaian|ohm|hambatan|arus|tegangan|kapasitor|magnet|induksi)\b/i,
       varBebas: "Beda potensial sumber (V), nilai hambatan (R) / susunan seri-paralel, atau fluks magnet",
       varTerikat: "Kuat arus listrik (I), daya disipasi (P), atau GGL induksi (ε)",
       varKontrol: "Suhu konduktor dan spesifikasi sumber ideal",
@@ -969,7 +969,7 @@
       t4: "Variasi tegangan / parameter sumber"
     },
     {
-      match: /suhu|kalor|termodinamika|gas|tekanan|fluida|archimedes|bernoulli/i,
+      match: /\b(suhu|kalor|termodinamika|gas|tekanan|fluida|archimedes|bernoulli)\b/i,
       varBebas: "Suhu (T), tekanan (P), volume (V), atau massa jenis / kecepatan aliran fluida",
       varTerikat: "Perubahan fase/energi dalam (ΔU), gaya apung (F_a), atau beda tekanan aliran",
       varKontrol: "Massa/jumlah mol zat dan konstanta lingkungan",
@@ -989,7 +989,7 @@
       t4: "Kondisi batas / perubahan proses"
     },
     {
-      match: /jantung|peredaran darah|pernapasan|pencernaan|ekskresi|ginjal|enzim|sel|genetika|ekosistem/i,
+      match: /\b(jantung|peredaran darah|pernapasan|pencernaan|ekskresi|ginjal|enzim|sel|genetika|ekosistem)\b/i,
       varBebas: "Intensitas aktivitas / konsentrasi substrat / faktor lingkungan pada sistem biologis",
       varTerikat: "Laju respons fisiologis / aktivitas enzim / keseimbangan sistem biologis",
       varKontrol: "Suhu tubuh/lingkungan normal dan kondisi homeostasis dasar",
@@ -1010,11 +1010,11 @@
     }
   ];
 
-  // Pembangun profil spesifik otomatis berbasis seluruh metadata DATA_SIMULASI untuk 32+ modul lainnya
+  // Pembangun profil spesifik otomatis berbasis seluruh metadata DATA_SIMULASI untuk modul lainnya
   function buildMetadataDrivenProfile(mod, jenjang) {
     const judul = mod.judul || "Simulasi Sains";
     const kategori = mod.kategori || "Sains";
-    const isFisika = kategori === "Fisika";
+    const isFisika = kategori.toLowerCase() === "fisika";
     const misi = mod.deskripsi || mod.misi || `Mengamati perubahan fenomena ${judul} ketika parameter simulasi diubah.`;
     const bridge = mod.bridgeJudul || "Konsep Sains Terkait";
     const bridgeDesc = mod.bridgeDesc || "";
@@ -1043,7 +1043,6 @@
       t4: `Pengaturan kondisi batas / ekstrem pada ${judul}`
     };
 
-    // Kalibrasi kedalaman bahasa & tabel berdasarkan jenjang (SMP, SMA, PT)
     const levelDepth = {
       smp: {
         fokus: "pola perubahan yang teramati secara visual dan penerapannya dalam kehidupan sehari-hari",
@@ -1124,7 +1123,7 @@
         ],
         miniPoe: `Fenomena Baru (Mini-POE): ${ctx.konflikSituasiBaru} Prediksikan hasil yang terjadi dan jelaskan apakah penjelasanmu pada Bagian C tetap konsisten berlaku di sini!`
       },
-      konflik: {
+      miskonsepsi: {
         fenomena: `Dalam mempelajari ${judul}, sering muncul pemahaman intuitif: “${ctx.konflikKlaim}”`,
         pertanyaanDiagnostik: `Apakah kamu sependapat dengan pernyataan/intuisi tersebut terkait ${judul}? Tuliskan klaim awalmu, alasan atau gambaran yang mendasarinya, serta perkiraanmu jika kondisi pengujian diubah!`,
         langkah: [
@@ -1321,14 +1320,14 @@
   // 5. TOMBOL TOOLBAR DI SAMPING GLOSARIUM
   // =========================================================================
   function injectToolbarButton() {
-    if (document.getElementById("btn-open-lkpd-generator")) return;
+    if (document.getElementById("btn-open-lkpd-generator")) return true;
 
     const buttons = Array.from(document.querySelectorAll("button"));
     const glosariumBtn = buttons.find(
       (b) => b.textContent && b.textContent.toLowerCase().includes("glosarium")
     );
 
-    if (!glosariumBtn) return;
+    if (!glosariumBtn) return false;
 
     const btn = document.createElement("button");
     btn.id = "btn-open-lkpd-generator";
@@ -1346,6 +1345,7 @@
 
     btn.addEventListener("click", () => openLkpdModal());
     glosariumBtn.insertAdjacentElement("afterend", btn);
+    return true;
   }
 
   // =========================================================================
@@ -1376,14 +1376,25 @@
     const modules = typeof DATA_SIMULASI !== "undefined" ? DATA_SIMULASI : [];
     const fisikaOpts = modules
       .map((m, idx) => ({ m, idx }))
-      .filter((x) => x.m.kategori === "Fisika")
+      .filter((x) => (x.m.kategori || "").toLowerCase() === "fisika")
       .map((x) => `<option value="${x.idx}">⚡ ${x.m.judul}</option>`)
       .join("");
     const biologiOpts = modules
       .map((m, idx) => ({ m, idx }))
-      .filter((x) => x.m.kategori === "Biologi")
+      .filter((x) => (x.m.kategori || "").toLowerCase() === "biologi")
       .map((x) => `<option value="${x.idx}">🧬 ${x.m.judul}</option>`)
       .join("");
+    const otherOpts = modules
+      .map((m, idx) => ({ m, idx }))
+      .filter((x) => !["fisika", "biologi"].includes((x.m.kategori || "").toLowerCase()))
+      .map((x) => `<option value="${x.idx}">🔬 ${x.m.judul}</option>`)
+      .join("");
+
+    const modulOptionsHtml = `
+      ${fisikaOpts ? `<optgroup label="Kelompok Fisika">${fisikaOpts}</optgroup>` : ""}
+      ${biologiOpts ? `<optgroup label="Kelompok Biologi">${biologiOpts}</optgroup>` : ""}
+      ${otherOpts ? `<optgroup label="Kelompok Sains Lainnya">${otherOpts}</optgroup>` : ""}
+    `;
 
     const modal = document.createElement("div");
     modal.id = "lkpd-generator-modal";
@@ -1420,8 +1431,7 @@
             <div>
               <label class="block text-xs font-bold text-stone-700 mb-1">1. Pilih Modul Simulasi</label>
               <select id="lkpd-select-modul" class="w-full rounded-xl border border-stone-300 bg-[#FAF6F0] px-3 py-2 text-xs sm:text-sm font-semibold">
-                <optgroup label="Kelompok Fisika">${fisikaOpts}</optgroup>
-                <optgroup label="Kelompok Biologi">${biologiOpts}</optgroup>
+                ${modulOptionsHtml}
               </select>
             </div>
 
@@ -1429,7 +1439,7 @@
               <label class="block text-xs font-bold text-stone-700 mb-1">2. Jenjang Pendidikan</label>
               <select id="lkpd-select-jenjang" class="w-full rounded-xl border border-stone-300 bg-[#FAF6F0] px-3 py-2 text-xs sm:text-sm font-semibold">
                 <option value="smp">SMP / MTs (Fase D • IPA Terpadu)</option>
-                <option value="sma">SMA / MA / SMK (Fase E–F)</option>
+                <option value="sma" selected>SMA / MA / SMK (Fase E–F)</option>
                 <option value="pt">Perguruan Tinggi</option>
               </select>
             </div>
@@ -1580,8 +1590,22 @@
     ].forEach((id) => document.getElementById(id).addEventListener("input", syncAndRender));
 
     document.getElementById("lkpd-btn-print").addEventListener("click", () => {
+      const previewEl = document.getElementById("lkpd-a4-preview");
       const printArea = document.getElementById("lkpd-print-root");
-      printArea.innerHTML = document.getElementById("lkpd-a4-preview").innerHTML;
+      printArea.innerHTML = previewEl.innerHTML;
+
+      // Pastikan QR Code berbasis canvas ikut tercetak sebagai gambar
+      const srcCanvas = previewEl.querySelector("#lkpd-qr-box canvas");
+      const dstQrBox = printArea.querySelector("#lkpd-qr-box");
+      if (srcCanvas && dstQrBox && !dstQrBox.querySelector("img")) {
+        const qrImg = document.createElement("img");
+        qrImg.src = srcCanvas.toDataURL("image/png");
+        qrImg.style.width = "64px";
+        qrImg.style.height = "64px";
+        dstQrBox.innerHTML = "";
+        dstQrBox.appendChild(qrImg);
+      }
+
       window.print();
     });
 
@@ -1630,7 +1654,9 @@
     const baseProfile = getModuleProfile(mod, state.jenjang);
     const ped = getPedagogyConfig(state.pedagogi, state.jenjang);
     const term = getTerm(state.jenjang);
-    const modeData = baseProfile[state.pedagogi];
+    const modeData =
+      baseProfile[state.pedagogi] ||
+      (state.pedagogi === "miskonsepsi" ? baseProfile.konflik : baseProfile.inkuiri);
 
     const extraTujuan = parseLines(state.customTujuanText);
     const extraAnalisis = parseLines(state.customAnalisisText);
@@ -2519,6 +2545,18 @@
         children.push(
           heading("BLOK TAMBAHAN — SKETSA GRAFIK / PEMODELAN HUBUNGAN VARIABEL", "F5F5F4")
         );
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: "Gambarkan sketsa grafik atau model hubungan antarparameter yang teramati pada simulasi:",
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
         children.push(answerBox(380));
       }
 
@@ -2694,6 +2732,18 @@
 
       if (state.extraBlocks.refleksiMetakognitif) {
         children.push(heading("REFLEKSI PEMAHAMAN AKHIR", "ECFDF5"));
+        children.push(
+          new Paragraph({
+            spacing: { after: 40 },
+            children: [
+              new TextRun({
+                text: "Tuliskan satu konsep terpenting yang baru kamu pahami setelah menggunakan simulasi ini dan satu pertanyaan lanjutan yang ingin kamu selidiki:",
+                size: 19,
+                font: "Segoe UI"
+              })
+            ]
+          })
+        );
         children.push(answerBox(200));
       }
 
@@ -2731,6 +2781,7 @@
       URL.revokeObjectURL(url);
       notifyUser("File .DOCX berhasil diunduh!");
     } catch (err) {
+      console.error("Gagal mengekspor .DOCX:", err);
       notifyUser(
         "Gagal mengunduh .DOCX. Pastikan koneksi internet aktif atau gunakan Cetak / Simpan PDF.",
         true
@@ -2738,14 +2789,20 @@
     }
   }
 
-  // Jalankan saat DOM siap
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-      injectStyles();
-      injectToolbarButton();
-    });
-  } else {
+  // Jalankan saat DOM siap (dengan pemantau cadangan bila toolbar dirender dinamis)
+  function initLkpdAddon() {
     injectStyles();
-    injectToolbarButton();
+    if (!injectToolbarButton()) {
+      const obs = new MutationObserver(() => {
+        if (injectToolbarButton()) obs.disconnect();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLkpdAddon);
+  } else {
+    initLkpdAddon();
   }
 })();
