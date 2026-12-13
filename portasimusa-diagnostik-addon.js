@@ -1439,7 +1439,7 @@
       '</div>' +
 
       '<div class="ps-diag-card">' +
-        '<label class="ps-diag-label" style="margin-bottom: 8px;">4. Identitas Peserta Didik (Untuk Laporan PDF)</label>' +
+        '<label class="ps-diag-label" style="margin-bottom: 8px;">4. Identitas Peserta Didik</label>' +
         '<div class="ps-diag-grid-3">' +
           '<div>' +
             '<label class="ps-diag-label" for="ps-diag-nama" style="font-weight:600;font-size:12px;">Nama Lengkap *</label>' +
