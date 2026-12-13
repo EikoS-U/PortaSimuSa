@@ -1446,8 +1446,8 @@
             '<input type="text" id="ps-diag-nama" class="ps-diag-input" placeholder="Contoh: Izqifa Masyifi" value="' + escapeHtml(state.student.nama) + '" />' +
           '</div>' +
           '<div>' +
-            '<label class="ps-diag-label" for="ps-diag-kelas" style="font-weight:600;font-size:12px;">Kelas / NIM</label>' +
-            '<input type="text" id="ps-diag-kelas" class="ps-diag-input" placeholder="Contoh: VIII-A / XI IPA 2" value="' + escapeHtml(state.student.kelas) + '" />' +
+            '<label class="ps-diag-label" for="ps-diag-kelas" style="font-weight:600;font-size:12px;">Kelas/Nomor Absen/NIM</label>' +
+            '<input type="text" id="ps-diag-kelas" class="ps-diag-input" placeholder="Contoh: VIII-A/XI IPA 2" value="' + escapeHtml(state.student.kelas) + '" />' +
           '</div>' +
           '<div>' +
             '<label class="ps-diag-label" for="ps-diag-institusi" style="font-weight:600;font-size:12px;">Sekolah / Perguruan Tinggi</label>' +
